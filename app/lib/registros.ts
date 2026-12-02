@@ -147,7 +147,15 @@ export function mensagemDoRm(resposta: unknown): string {
     .filter((m) => ehObjeto(m))
     .map((m) => {
       const texto = m.detail ?? m.message ?? "";
-      const explicacao = m.code ? EXPLICACOES[m.code] : undefined;
+      // "O Campo SENHA é obrigatório!": o RM já disse o motivo -- a dica vai direto ao ponto.
+      const obrigatorio = /campo\s+(\w+)\s+é\s+obrigat/i.exec(texto);
+      const explicacao = obrigatorio
+        ? obrigatorio[1].toUpperCase() === "SENHA"
+          ? "Informe a \"Senha inicial para usuários novos\" em Opções de envio (ou preencha SENHA no JSON)."
+          : `Preencha o campo ${obrigatorio[1]} no JSON.`
+        : m.code
+          ? EXPLICACOES[m.code]
+          : undefined;
       return [m.code ? `[${m.code}] ${texto}` : texto, explicacao].filter(Boolean).join(" ");
     })
     .filter(Boolean);

@@ -85,6 +85,8 @@ class Modulo:
     id_do_registro: Callable[[dict], Any] | None = None
     # Chaves do GET que nunca vão no envio (POST/PUT): id, credenciais, campos do RM.
     campos_nao_enviar: tuple[str, ...] = field(default_factory=tuple)
+    # Campo de senha: vai só em inclusão (POST), nunca em alteração (PUT).
+    campo_senha: str | None = None
 
     def para_dict(self, config: dict | None = None) -> dict:
         por_campo = {campo: chave for chave, campo in self.listas_config.items()}
@@ -99,6 +101,7 @@ class Modulo:
             "campos": campos,
             "nao_validado": list(self.nao_validado),
             "campos_nao_enviar": list(self.campos_nao_enviar),
+            "campo_senha": self.campo_senha,
             "lote": True,
         }
 

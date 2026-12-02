@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Header } from "../components/Header";
+import { PaginaFerramenta } from "../components/ui";
 import { baixarBlob, nomeLimpo } from "../lib/download";
 
 type Grupo = { codigo: string; label: string | null; descricao?: string | null };
@@ -325,16 +325,10 @@ Ele some das buscas de todo mundo. (A exclusão é registrada e pode ser desfeit
   }
 
   return (
-    <main className="min-h-screen px-6 py-12 md:px-12 lg:px-20">
-      <div className="mx-auto max-w-4xl">
-        <Header />
-        <h1 className="mt-6 font-display text-4xl font-bold text-ink md:text-5xl">
-          Buscador de XML
-        </h1>
-        <p className="mt-3 max-w-xl text-muted">
-          Selecione o tipo de movimento, encontre o template certo e gere a
-          versão limpa pronta para parametrização.
-        </p>
+    <PaginaFerramenta
+      titulo="Buscador de XML" largura="4xl"
+      descricao="Selecione o tipo de movimento, encontre o template certo e gere a versão limpa pronta para parametrização."
+    >
 
         {/* Limpeza avulsa -- pra qualquer XML de qualquer projeto, sem
             salvar em lugar nenhum. Não depende de escolher um grupo. */}
@@ -690,7 +684,6 @@ Ele some das buscas de todo mundo. (A exclusão é registrada e pode ser desfeit
             </div>
           ))}
         </div>
-      </div>
-    </main>
+    </PaginaFerramenta>
   );
 }

@@ -199,15 +199,19 @@ MODULO = Modulo(
     listas_config={"codigos_acesso": "CODACESSO"},
     campos_saida=CAMPOS_GET,
     id_do_registro=lambda payload: payload.get("CODUSUARIO"),
-    campos_nao_enviar=CREDENCIAIS + CONTROLADOS_PELO_RM,
+    # SENHA fica de fora desta lista: o RM exige senha para INCLUIR usuário
+    # ("O Campo SENHA é obrigatório!"). A tela manda a senha só em inclusão e
+    # nunca num PUT (campo_senha); a planilha continua sem coluna de senha.
+    campos_nao_enviar=tuple(c for c in CREDENCIAIS if c != "SENHA") + CONTROLADOS_PELO_RM,
+    campo_senha="SENHA",
     nao_validado=(
         "Tamanhos máximos dos campos não foram confirmados (só há um teto geral de 255 caracteres).",
         "Os formatos de OBRIGAALTERARSENHA (1/0), DIASEXPSENHA, INTEGRADOFLUIG, CONFIRMABTNOK, "
         "ULTIMACOLIGADA, ACESSONET e FULLDETERMINED (inteiros) foram inferidos: o exemplo recebido "
         "só tinha esses campos vazios ou zerados.",
         "Credenciais (SENHA, TOTPSECRETKEY, senhas de redes sociais, ULTIMASSENHAS) e campos que o RM "
-        "controla (último acesso, logins inválidos, CONTROLE, DTAEXPSENHA) saem null no JSON e nunca "
-        "vão no envio.",
+        "controla (último acesso, logins inválidos, CONTROLE, DTAEXPSENHA) saem null no JSON. A SENHA "
+        "vai só na inclusão (o RM exige), pela \"Senha inicial\" da tela ou preenchida no JSON; nunca num PUT.",
         "A URL do REST, a porta e a autenticação são do seu ambiente (placeholders nas instruções).",
         "A alteração (PUT) usa o código do usuário na URL -- confirme no seu ambiente.",
         "O XML (DataSet para SaveRecord) foi inferido do padrão do RM e não foi confirmado: valide em homologação.",

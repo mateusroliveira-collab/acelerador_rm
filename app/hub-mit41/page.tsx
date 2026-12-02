@@ -1,7 +1,7 @@
 "use client";
 
 import { Fragment, useMemo, useState } from "react";
-import { Header } from "../components/Header";
+import { Aviso, PaginaFerramenta, Secao, estilo } from "../components/ui";
 import { baixarBlob, nomeLimpo } from "../lib/download";
 
 type Status = "pronto" | "ajustar" | "criar" | "sem_dados";
@@ -220,7 +220,7 @@ function temGap(gap: string | null | undefined) {
 
 export default function HubMit41Page() {
   const [arquivo, setArquivo] = useState<File | null>(null);
-  const [texto, setTexto] = useState("");
+  const [arrastando, setArrastando] = useState(false);
   const [resultado, setResultado] = useState<Resultado | null>(null);
   const [subprocessos, setSubprocessos] = useState<SubProcesso[] | null>(null);
   const [textoPonte, setTextoPonte] = useState("");
@@ -244,7 +244,7 @@ export default function HubMit41Page() {
   );
 
   async function analisar() {
-    if (!arquivo && !texto.trim()) return;
+    if (!arquivo) return;
     setCarregando(true);
     setErro(null);
     setResultado(null);
@@ -254,18 +254,9 @@ export default function HubMit41Page() {
     setSubAberto(null);
     setFiltro("todos");
     try {
-      let resposta: Response;
-      if (arquivo) {
-        const form = new FormData();
-        form.append("arquivo", arquivo);
-        resposta = await fetch("/api/xml/hub-mit41-pdf", { method: "POST", body: form });
-      } else {
-        resposta = await fetch("/api/xml/hub-mit41", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ texto }),
-        });
-      }
+      const form = new FormData();
+      form.append("arquivo", arquivo);
+      const resposta = await fetch("/api/xml/hub-mit41-pdf", { method: "POST", body: form });
       if (!resposta.ok) {
         const dados = await resposta.json().catch(() => null);
         throw new Error(dados?.detail || "Não foi possível analisar a MIT.");
@@ -320,57 +311,65 @@ export default function HubMit41Page() {
     }
   }
 
-  const botaoSec = "rounded-md border border-line px-3 py-1.5 text-xs text-ink transition hover:border-brand";
+  const botaoSec = estilo.botaoSecundario;
+
+  function escolherPdf(f: File | null) {
+    if (f && !f.name.toLowerCase().endsWith(".pdf")) {
+      setErro("Envie o PDF da MIT 41 (arquivo .pdf).");
+      return;
+    }
+    setErro(null);
+    setArquivo(f);
+    setResultado(null);
+    setSubprocessos(null);
+  }
 
   return (
-    <main className="min-h-screen px-6 py-12 md:px-12 lg:px-20">
-      <div className="mx-auto max-w-5xl">
-        <Header />
-        <h1 className="mt-6 font-display text-4xl font-bold text-ink md:text-5xl">Hub MIT 41</h1>
-        <p className="mt-3 max-w-2xl text-muted">
-          Envie a MIT 041 (Especificação dos Processos) uma vez e tenha tudo num lugar: cada subprocesso
-          como está na MIT (AS IS, TO BE, GAP), o que o movimento pede (estoque, financeiro, fiscal,
-          orçamento...), o XML da biblioteca que atende e, quando não houver, a ficha de criação. Tudo por
-          regras, com a frase da MIT que justifica cada conclusão.
-        </p>
-
-        <div className="mt-8 grid gap-4 md:grid-cols-2">
-          <label className="flex cursor-pointer flex-col items-start gap-2 rounded-lg border border-dashed border-line bg-surface px-4 py-6 hover:border-brand">
-            <span className="text-sm font-medium text-ink">PDF da MIT 41</span>
-            <span className="text-sm text-muted">{arquivo ? arquivo.name : "Clique para escolher o PDF"}</span>
-            <input
-              type="file"
-              accept=".pdf"
-              className="hidden"
-              onChange={(e) => {
-                setArquivo(e.target.files?.[0] ?? null);
-                setTexto("");
-                setResultado(null);
-              }}
-            />
+    <PaginaFerramenta
+      titulo="Hub MIT 41"
+      selo="sem IA, por regras"
+      descricao={
+        <>
+          Envie o PDF da MIT 041 (Especificação dos Processos) e tenha tudo num lugar: cada subprocesso como está na MIT
+          (AS IS, TO BE, GAP), o que o movimento pede (estoque, financeiro, fiscal, orçamento...), o XML da biblioteca que
+          atende e, quando não houver, a ficha de criação -- com a frase da MIT que justifica cada conclusão.
+        </>
+      }
+    >
+        <Secao>
+          <label
+            onDragOver={(e) => {
+              e.preventDefault();
+              setArrastando(true);
+            }}
+            onDragLeave={() => setArrastando(false)}
+            onDrop={(e) => {
+              e.preventDefault();
+              setArrastando(false);
+              escolherPdf(e.dataTransfer.files?.[0] ?? null);
+            }}
+            className={`flex cursor-pointer flex-col items-center gap-2 rounded-xl border-2 border-dashed px-4 py-10 text-center transition ${
+              arrastando ? "border-action bg-action/5" : "border-line bg-paper hover:border-brand"
+            }`}
+          >
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="text-muted">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M12 18v-6M9 15l3-3 3 3" />
+            </svg>
+            <span className="text-sm font-semibold text-ink">
+              {arquivo ? arquivo.name : "Arraste o PDF da MIT 41 aqui ou clique para escolher"}
+            </span>
+            <span className="text-xs text-muted">
+              {arquivo ? `${(arquivo.size / 1024 / 1024).toFixed(1)} MB · clique para trocar` : "PDF com texto selecionável (não escaneado), até 15 MB"}
+            </span>
+            <input type="file" accept=".pdf,application/pdf" className="hidden" onChange={(e) => escolherPdf(e.target.files?.[0] ?? null)} />
           </label>
-          <div className="flex flex-col gap-2">
-            <span className="text-sm font-medium text-ink">…ou cole o texto</span>
-            <textarea
-              value={texto}
-              onChange={(e) => {
-                setTexto(e.target.value);
-                setArquivo(null);
-                setResultado(null);
-              }}
-              rows={5}
-              placeholder="Texto da MIT (subprocessos com TO BE) ou a saída do interpretador com [INICIO_MOVIMENTO]"
-              className="w-full rounded-md border border-line bg-surface px-3 py-2 font-mono text-xs text-ink placeholder:text-muted focus:border-brand focus:outline-none"
-            />
+          <div className="mt-4 flex flex-wrap items-center gap-3">
+            <button onClick={analisar} disabled={!arquivo || carregando} className={estilo.botao}>
+              {carregando ? "Analisando a MIT..." : "Analisar MIT"}
+            </button>
+            {carregando && <span className="text-xs text-muted">Lendo o PDF e cruzando com a biblioteca de XMLs...</span>}
           </div>
-        </div>
-        <button
-          onClick={analisar}
-          disabled={(!arquivo && !texto.trim()) || carregando}
-          className="mt-3 rounded-md bg-action px-4 py-2 text-sm font-medium text-white transition hover:bg-action-hover disabled:opacity-50"
-        >
-          {carregando ? "Analisando..." : "Analisar MIT"}
-        </button>
+        </Secao>
 
         {subprocessos && subprocessos.length > 0 && (
           <div className="mt-8 flex flex-wrap items-center gap-2 border-b border-line">
@@ -404,9 +403,9 @@ export default function HubMit41Page() {
         )}
 
         {erro && (
-          <p className="mt-4 rounded-md border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-300">
+          <Aviso tipo="erro" className="mt-4 text-sm">
             {erro}
-          </p>
+          </Aviso>
         )}
 
         {resultado && aba === "movimentos" && (
@@ -717,8 +716,7 @@ export default function HubMit41Page() {
             </div>
           </div>
         )}
-      </div>
-    </main>
+    </PaginaFerramenta>
   );
 }
 

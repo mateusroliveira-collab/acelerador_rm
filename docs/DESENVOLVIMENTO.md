@@ -30,7 +30,7 @@ variável só no terminal (`$env:DATABASE_URL = "..."`) — nunca em arquivo ver
 | Comando | Quando | O que garante |
 |---|---|---|
 | `python scripts/smoke_test.py` | **Antes de todo commit** (obrigatório) | A API importa e as rotas principais respondem (um import quebrado derruba a função única na Vercel) |
-| `python -m pytest -q tests` | Antes de todo commit | ~190 testes: regras de XML, requisitos e análise da MIT, matcher, DataServer, Excel, conector, segurança |
+| `python -m pytest -q tests` | Antes de todo commit | ~230 testes: regras de XML, requisitos e análise da MIT, matcher, DataServer, Excel, conector (site servido, bases, paralelismo, novas tentativas), segurança |
 | `npx tsc --noEmit` | Ao mexer no frontend | Tipos do Next/React |
 | `npm run build` | Antes de mudanças grandes no frontend | Build de produção (localmente falha só pelo certificado corporativo ao baixar Google Fonts; na Vercel funciona) |
 
@@ -107,9 +107,20 @@ validador `validador_<banco>.py` usando `ErroValidacao` (com `sugestao_rm`) e ro
 
 ### Conector RM
 - Só biblioteca padrão do Python (o analista não instala nada). Python 3.9+.
-- Mudança de comportamento: suba `VERSAO`; a tela mostra a versão conectada.
+- Mudança de comportamento: suba `VERSAO`; a tela mostra a versão conectada e usa `versaoAtende()`
+  para ligar funções novas só em conectores que as têm (ex.: `/rm/varios` a partir da 2.1).
 - Nunca logar usuário, senha ou corpo (há teste para isso).
 - Novos caminhos permitidos: `PREFIXOS_PERMITIDOS` (avalie o risco: o conector não pode virar proxy aberto).
+- POST nunca é repetido automaticamente (duplicaria registro); paralelismo do lote limitado
+  (`PARALELO_PADRAO` 4, `PARALELO_MAXIMO` 8) para não sobrecarregar o RM.
+- **Testar a tela nova pelo conector, em desenvolvimento:** com `uvicorn` e `npm run dev` no ar,
+  `python public/conector/conector_rm.py --site http://localhost:3000 --porta 8799` e abra
+  `http://127.0.0.1:8799` (o conector serve o site local e fala com as bases do RM).
+
+### Interface
+- Use `PaginaFerramenta` (cabeçalho padrão), `Secao`, `Aviso` e as classes `estilo.*` de
+  `app/components/ui.tsx`: assim toda tela fica igual (tema claro/escuro incluído).
+- Cores pelo tema (`text-ink`, `text-muted`, `bg-surface`, `border-line`, `bg-action`...), nunca hex.
 
 ### Cliente com configuração própria
 ```powershell

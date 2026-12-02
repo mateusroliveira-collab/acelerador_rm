@@ -3,7 +3,7 @@
 O **modelo Excel (.xlsx) é gerado pelo próprio site** a partir dos campos do sistema, então nunca fica
 diferente do que o validador espera. Não depende de Google nem de link.
 
-- **Baixar o modelo** (analista): Gerador de DataServer > aba **Em lote** > *Baixar modelo Excel (.xlsx)*.
+- **Baixar o modelo** (analista): Cadastro da GUSUARIO > **Em lote (planilha)** > *Baixar modelo Excel (.xlsx)*.
   Com o campo **Cliente** preenchido, a aba "Listas" já vem com os códigos de acesso dele.
 - **Página para o cliente:** `/planilha-modelo` (o analista copia o endereço pelo botão
   *Copiar link para o cliente*). Lá o cliente baixa o Excel ou o CSV; se houver uma planilha do Google
@@ -99,15 +99,16 @@ Exemplo de linha (colunas A a G; o resto vazio):
 
 ## Como usar
 ### Com o modelo Excel (recomendado)
-1. Gerador de DataServer > **Em lote**: preencha **Cliente** (para vir com os códigos de acesso dele)
-   e clique **Baixar modelo Excel (.xlsx)**. Sem cliente cadastrado, troque os códigos de exemplo da
+1. Cadastro da GUSUARIO > **Em lote (planilha)**: preencha **Cliente** (para vir com os códigos de
+   acesso dele) e, no passo 1, clique **Baixar modelo Excel (.xlsx)**. Sem cliente cadastrado, troque os códigos de exemplo da
    aba **Listas** antes de enviar (Revisão > Desproteger planilha, sem senha).
-2. Envie o arquivo ao cliente (ou o link `/planilha-modelo`, botão *Copiar link para o cliente*).
-3. Quando o cliente devolver: **Enviar planilha preenchida** e **Validar lote**.
+2. Envie o arquivo ao cliente (ou o link `/planilha-modelo`, botão *Copiar link*).
+3. Quando o cliente devolver: no passo 2, arraste a planilha para a área indicada e clique **Validar**.
 4. Erros: **Baixar planilha marcada** (células em vermelho com comentário + aba "Erros"), devolva ao
    cliente, repita.
-5. Tudo válido: **Enviar direto ao RM** pelo conector (comece pelo teste de um registro) ou baixe o
-   JSONL e use o script exibido na tela.
+5. Tudo válido: no passo 3, **Enviar ao RM** pelo conector (Testar login, depois o teste com um
+   registro; para incluir, informe a *Senha inicial para usuários novos*) ou baixe o JSONL e use o
+   script exibido na tela.
 
 ### Com uma planilha do Google Sheets (opcional)
 1. Botão **Abrir planilha modelo** (aparece se `PLANILHA_MODELO_GLB_USUARIO` estiver configurada) →

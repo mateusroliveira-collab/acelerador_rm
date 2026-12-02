@@ -7,25 +7,31 @@ telas, veja o [Guia do analista](GUIA_DO_ANALISTA.md); para trabalhar no código
 ## 1. Visão geral
 
 ```
-                        Navegador do analista
-            ┌──────────────────────────┬──────────────────────────────┐
-            │  Site (Next.js, Vercel)  │  Conector RM (opcional)       │
-            │  app/*                   │  python conector_rm.py        │
-            └────────────┬─────────────┴──────────────┬───────────────┘
-                         │ /api/*                      │ http://127.0.0.1:8765
-                         ▼                             ▼
-          ┌─────────────────────────────┐     ┌──────────────────────┐
-          │ API FastAPI (1 função)      │     │ RM do cliente        │
-          │ api/index.py + api/_lib/*   │     │ REST DataServer      │
-          └──────────────┬──────────────┘     │ (rede interna / VPN) │
-                         │                    └──────────────────────┘
-                         ▼
-          ┌─────────────────────────────┐
-          │ Neon Postgres (ou SQLite)   │
-          │ uso, XMLs contribuídos,     │
-          │ configuração de clientes    │
-          └─────────────────────────────┘
+                 Navegador do analista  ──  http://127.0.0.1:8765
+                              │
+                 ┌────────────▼─────────────────────────────┐
+                 │ Conector (python conector_rm.py, 2.x)     │  máquina do analista
+                 │  - serve as páginas do site oficial       │
+                 │  - /rm, /rm/lote, /rm/varios -> RM        │
+                 │  - bases do RM guardadas e testadas       │
+                 └───────┬───────────────────────┬──────────┘
+          páginas + /api/*│                       │ REST DataServer (Basic Auth)
+                         ▼                       ▼
+     ┌─────────────────────────────┐   ┌──────────────────────────┐
+     │ Site Next.js + API FastAPI  │   │ RM do cliente (1+ bases)  │
+     │ (Vercel, 1 função Python)   │   │ rede interna / VPN /      │
+     └──────────────┬──────────────┘   │ localhost                 │
+                    ▼                  └──────────────────────────┘
+     ┌─────────────────────────────┐
+     │ Neon Postgres (ou SQLite)   │
+     │ uso, XMLs contribuídos,     │
+     │ configuração de clientes    │
+     └─────────────────────────────┘
 ```
+
+O site também funciona direto pela Vercel (sem o conector, ou com o conector por CORS + código de
+pareamento), mas esse modo depende da permissão de "rede local" do navegador. Por isso o caminho
+recomendado é abrir pelo conector.
 
 - **O servidor nunca fala com o RM.** Quem fala é o conector, na máquina do analista.
 - **Arquivos estáticos versionados** (não mudam sem deploy): `data/xml_base/` (biblioteca de XMLs),
@@ -98,7 +104,7 @@ Todas sob `/api`. A documentação interativa fica em `/docs` (local).
 | POST | `/api/registro-online/validar-boleto` | Regras universais do boleto |
 | POST | `/api/registro-online/validar-caixa-xml` | XML do SIGCB (Caixa) |
 
-### Gerador de DataServer (`/api/v1/dataserver`; alias oculto `/api/dataserver`)
+### Gerador de DataServer -- tela Cadastro da GUSUARIO (`/api/v1/dataserver`; alias oculto `/api/dataserver`)
 | Método | Rota | O que faz |
 |---|---|---|
 | GET | `/modulos?cliente=` | Módulos, campos, `campo_chave`, opções do cliente e links da planilha |
@@ -139,16 +145,35 @@ Todas sob `/api`. A documentação interativa fica em `/docs` (local).
   `.xlsm` recusado). Planilhas lidas em modo somente leitura.
 - Nada de credencial no código; `.env` e `*.db` no `.gitignore`.
 
-### Conector RM (`public/conector/conector_rm.py`)
+### Conector RM (`public/conector/conector_rm.py`, versão 2.1)
+
+Rotas do conector:
+
+| Rota | Para quê |
+|---|---|
+| `GET /ping` | Diagnóstico sem código: versão e se o site que chama é aceito (não revela mais nada) |
+| `GET /conector/pareamento` | Código de pareamento, só para a página servida pelo próprio conector (mesma origem) |
+| `GET /status` | Versão, bases (com alias e teste sem senha de cada uma), RM instalado na máquina |
+| `POST /conector/bases`, `/conector/bases/remover` | Bases adicionadas/removidas pela tela; testadas antes de guardar |
+| `POST /rm` | Uma chamada ao RM (GET/POST/PUT/DELETE) |
+| `POST /rm/lote` | Um registro por chamada; até 4 ao mesmo tempo (`paralelo`, máx. 8); `se_existir` pular/alterar; `campos_so_inclusao` (ex.: SENHA nunca vai em PUT) |
+| `POST /rm/varios` | Várias consultas GET ao mesmo tempo (ex.: "trazer completo") |
+| qualquer outra | Página do site oficial (`--site`), buscada e entregue pelo conector |
+
+Desempenho: conexão HTTP(S) com o RM reaproveitada por linha de execução; nova tentativa automática
+(até 3, com espera) em falha de rede ou HTTP 502/503/504 — **só GET/PUT/DELETE**; POST nunca é
+repetido. Resposta 2xx com `messages[].type == "error"` conta como falha.
+
 | Proteção | Como |
 |---|---|
-| Só a própria máquina | Escuta em `127.0.0.1` |
-| Só a tela autorizada | Código de pareamento aleatório por execução (`X-Conector-Token`, comparação em tempo constante) + CORS restrito a `--origem` + `Access-Control-Allow-Private-Network` |
-| Não é proxy aberto | Host fixo (`--rm`); caminhos só em `/rmsrestdataserver/` e `/api/`; recusa `//`, `://`, `..` e `\` |
+| Só a própria máquina | Escuta em `127.0.0.1`; só atende pelos nomes `127.0.0.1`/`localhost` (contra DNS rebinding) |
+| Só a tela autorizada | Página servida pelo conector (mesma origem) ou site em `--origem` (aceita `*` dentro de um nome, para deploys da Vercel) + código de pareamento (`X-Conector-Token`, comparação em tempo constante, guardado em `conector_rm_config.json`) |
+| Não é proxy aberto | Só as bases configuradas (`--rm` ou adicionadas pela tela); caminhos só em `/rmsrestdataserver/` e `/api/`; recusa `//`, `://`, `..` e `\`. As páginas vêm só do site oficial (`--site`) |
 | Credenciais | Chegam a cada chamada, vão em Basic Auth direto ao RM, nunca gravadas |
 | Log | Só método, caminho, status e tempo — sem usuário, senha ou corpo |
 | TLS | Verifica certificado; só aceita autoassinado com `--aceitar-certificado-autoassinado` (avisa na janela) |
-| Limites | Corpo de entrada 5 MB, resposta 2 MB, lote 500 registros, timeout configurável |
+| Limites | Corpo de entrada 5 MB (upload de planilha pelo site servido: 20 MB), resposta 2 MB, lote 500 registros, 300 consultas em `/rm/varios`, timeout configurável |
+| RM local | Lê só `HTTPPort` e `DefaultDB` dos `RM.Host*.exe.config` em `C:\totvs\*\RM.Net` (nunca string de conexão) |
 
 ### Pontos de atenção conhecidos
 - `/api/log/recentes` e `/api/log/resumo` são públicos (expõem termos de busca e nomes de XML).
@@ -172,7 +197,8 @@ Nada é gravado, exceto o log de uso (contagens).
 ### Cadastro em lote (GlbUsuarioData)
 ```
 modelo .xlsx (gerado pelo site) ─► cliente preenche ─► /lote-xlsx (valida; planilha marcada)
-   ─► registros válidos (JSON) ─► navegador ─► conector local ─► RM (POST/PUT, 1 por chamada)
+   ─► registros válidos (JSON) ─► navegador ─► conector local ─► RM (POST/PUT, 1 por chamada,
+                                                                  até 4 ao mesmo tempo, pacotes de 25)
                                └► ou JSONL + script PowerShell (Get-Credential)
 ```
 O servidor recebe a planilha, devolve o resultado e descarta. A senha só existe no navegador
@@ -183,7 +209,7 @@ O servidor recebe a planilha, devolve o resultado e descarta. A senha só existe
 | Rota | Arquivo |
 |---|---|
 | `/` | `app/page.tsx` (cards das ferramentas) |
-| `/hub-mit41` | `app/hub-mit41/page.tsx` (Hub MIT 41: interpretador + análise; API `/api/xml/hub-mit41[-pdf]`) |
+| `/hub-mit41` | `app/hub-mit41/page.tsx` (Hub MIT 41: interpretador + análise; a tela usa `/api/xml/hub-mit41-pdf`; `/api/xml/hub-mit41` aceita texto) |
 | `/buscador-xml` | `app/buscador-xml/page.tsx` |
 | `/validador-cnab` | `app/validador-cnab/page.tsx` |
 | `/gerador-dataserver` | `app/gerador-dataserver/page.tsx` (Cadastro da GUSUARIO) |
@@ -193,9 +219,13 @@ O servidor recebe a planilha, devolve o resultado e descarta. A senha só existe
 Endereços antigos redirecionados em `next.config.mjs`: `/pre-processador-mit41` e `/analise-mit41`
 → `/hub-mit41`; `/conector-rm` → `/evento-contabil-automatico`.
 
-Componentes e utilitários: `app/components/PostmanRm.tsx` (Postman facilitado pelo conector, usado
-no Cadastro da GUSUARIO e no Evento Contábil Automático), `app/lib/registros.ts` (formato do GET do
+Componentes e utilitários: `app/components/ui.tsx` (peças visuais comuns: `PaginaFerramenta` --
+cabeçalho padrão com "← Ferramentas" --, `Secao`, `Aviso`, `Selo`, `BarraProgresso` e as classes
+`estilo.*` de campo e botão), `app/components/PostmanRm.tsx` (Postman facilitado pelo conector, em 3
+etapas -- conexão, requisição, resultado --, usado no Cadastro da GUSUARIO e no Evento Contábil
+Automático), `app/lib/registros.ts` (formato do GET do
 RM: ler envelope, limpar para envio, chave composta `$_$`, trocar coligada, explicar erros do RM),
-`app/lib/download.ts` (download de blob), `app/lib/conector.ts` (porta e código de pareamento na
-sessão da aba — nunca a senha). Em desenvolvimento, `next.config.mjs` redireciona
+`app/lib/download.ts` (download de blob), `app/lib/conector.ts` (endereço do conector -- o mesmo da
+página quando ela é servida pelo conector --, detecção do modo local, porta e código na sessão da aba;
+nunca a senha). O usuário do RM pode ficar lembrado por base no `localStorage`; a senha nunca. Em desenvolvimento, `next.config.mjs` redireciona
 `/api/*` para o uvicorn na porta 8000.

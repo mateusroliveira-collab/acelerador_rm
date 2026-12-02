@@ -43,7 +43,7 @@ Guarde **somente configuração** (códigos de acesso, versão do RM) — nunca 
 
 ## 4. Planilha-modelo (para o cliente preencher)
 **O modelo Excel (.xlsx) é gerado pelo próprio site** e não exige configuração em console nenhum.
-O analista baixa em *Gerador de DataServer > Em lote > Baixar modelo Excel*, e o cliente pode baixar em
+O analista baixa em *Cadastro da GUSUARIO > Em lote (planilha) > Baixar modelo Excel*, e o cliente pode baixar em
 `https://SEU-APP.vercel.app/planilha-modelo` (botão *Copiar link para o cliente* na tela do analista).
 
 **Opcional — planilha do Google Sheets** (para quem prefere trabalhar no Google):

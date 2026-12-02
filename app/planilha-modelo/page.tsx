@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Header } from "../components/Header";
+import { PaginaFerramenta } from "../components/ui";
 
 type Modulo = {
   chave: string;
@@ -34,16 +34,10 @@ export default function PlanilhaModeloPage() {
   const botao = "inline-block rounded-md px-5 py-2.5 text-sm font-medium transition";
 
   return (
-    <main className="min-h-screen px-6 py-12 md:px-12 lg:px-20">
-      <div className="mx-auto max-w-3xl">
-        <Header />
-        <h1 className="mt-6 font-display text-4xl font-bold text-ink md:text-5xl">
-          Planilha de cadastro de usuários
-        </h1>
-        <p className="mt-3 max-w-xl text-muted">
-          Use esta planilha para informar os usuários que serão cadastrados no sistema. Preencha,
-          confira e devolva ao seu analista.
-        </p>
+    <PaginaFerramenta
+      titulo="Planilha de cadastro de usuários" largura="3xl" voltar={false}
+      descricao="Use esta planilha para informar os usuários que serão cadastrados no sistema. Preencha, confira e devolva ao seu analista."
+    >
 
         <div className="mt-8 rounded-lg border border-line bg-surface p-5">
           <h2 className="font-display text-sm font-bold text-ink">Baixe a planilha</h2>
@@ -107,7 +101,6 @@ export default function PlanilhaModeloPage() {
             Esta página só fornece o modelo: nada do que você preencher é enviado para este site.
           </p>
         </div>
-      </div>
-    </main>
+    </PaginaFerramenta>
   );
 }

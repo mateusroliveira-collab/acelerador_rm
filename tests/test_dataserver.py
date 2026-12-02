@@ -183,3 +183,10 @@ def test_log_de_uso_nao_guarda_valores_digitados():
             assert "fulano" not in (linha.detalhes or "") and "exemplo.com" not in (linha.detalhes or "")
     finally:
         db.close()
+
+
+def test_modulo_informa_senha_so_na_inclusao():
+    m = client.get("/api/v1/dataserver/modulos").json()[0]
+    assert m["campo_senha"] == "SENHA"
+    assert "SENHA" not in m["campos_nao_enviar"]  # o RM exige senha para incluir usuário
+    assert {"TOTPSECRETKEY", "ULTIMASSENHAS", "SENHATWITTER", "id"} <= set(m["campos_nao_enviar"])

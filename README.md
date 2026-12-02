@@ -63,7 +63,7 @@ Eventos contábeis: base de origem ──GET──► Evento Contábil Automáti
 | Backend | FastAPI (Python), empacotado como **uma única função** serverless na Vercel (`api/index.py`) |
 | Banco | Neon (Postgres serverless); SQLite automático em desenvolvimento |
 | Hospedagem | Vercel |
-| Conector RM | Script Python (só biblioteca padrão) que roda na máquina do analista: `public/conector/conector_rm.py` |
+| Conector RM | Script Python (só biblioteca padrão) que roda na máquina do analista: `public/conector/conector_rm.py`. Serve o Acelerador em `http://127.0.0.1:8765` e fala com as bases do RM |
 
 Detalhes, rotas, banco e modelo de segurança: [docs/ARQUITETURA.md](docs/ARQUITETURA.md).
 

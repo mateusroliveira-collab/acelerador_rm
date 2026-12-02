@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import {
-  PORTA_PADRAO,
   ENDERECO_LOCAL,
+  PORTA_PADRAO,
   StatusConector,
   atalhoWindows,
   comandoConector,
@@ -28,17 +28,20 @@ import {
   textoEnvelope,
   trocarColigada,
 } from "../lib/registros";
+import { Aviso, BarraProgresso, Secao, Selo, estilo } from "./ui";
 
 /**
  * "Postman facilitado" para o REST DataServer do RM, pelo conector local.
  *
- * - O corpo aceita o JSON no formato do GET ({"messages","length","data"}),
- *   uma lista ou um registro; dá para anexar arquivos .json de outros lugares.
- * - POST/PUT enviam um registro por chamada, já limpos (sem id, sem null, sem
- *   credenciais/campos do RM) e, em POST, pulam ou alteram o que já existe.
- * - Com o conector aberto para várias bases, consulta numa e envia para outra.
+ * 1. Conexão: conecta sozinho quando a página é aberta pelo conector
+ *    (http://127.0.0.1:8765); bases do RM adicionadas e testadas aqui.
+ * 2. Requisição: GET/POST/PUT/DELETE; o corpo aceita o JSON no formato do GET
+ *    ({"messages","length","data"}), uma lista ou um registro, e arquivos .json.
+ * 3. Resultado: progresso por pacotes (o conector manda alguns ao mesmo
+ *    tempo), resposta do RM explicada, e o que deu certo sai da seleção.
  *
- * Usuário e senha ficam só na memória do componente.
+ * Usuário e senha ficam só na memória do componente (o usuário pode ser
+ * lembrado por base; a senha nunca).
  */
 
 type Metodo = "GET" | "POST" | "PUT" | "DELETE";
@@ -67,13 +70,32 @@ type ItemLote = {
   como_corrigir?: string;
 };
 
-type ResultadoLote = { total: number; sucesso: number; falhas: number; pulados: number; itens: ItemLote[] };
+type ResultadoLote = {
+  total: number;
+  sucesso: number;
+  falhas: number;
+  pulados: number;
+  itens: ItemLote[];
+  segundos: number;
+  interrompido: boolean;
+};
+
+type Progresso = { feitos: number; total: number; rotulo: string };
 
 const PREFIXO_DS = "/rmsrestdataserver/rest/";
-const MAX_POR_CHAMADA = 500; // limite do conector por lote
+const TAMANHO_PACOTE = 25; // registros por chamada ao conector (mostra o progresso e permite parar)
+const PARALELO = 4; // o conector manda até 4 ao RM ao mesmo tempo
 const MAX_GET_COMPLETO = 300;
+const CHAVE_USUARIOS = "rm_usuarios_por_base"; // só o usuário, nunca a senha
 
 const ACAO: Record<string, string> = { incluido: "incluído", alterado: "alterado", pulado: "pulado (já existe)" };
+
+const COR_METODO: Record<Metodo, string> = {
+  GET: "text-emerald-700 dark:text-emerald-300",
+  POST: "text-amber-700 dark:text-amber-300",
+  PUT: "text-sky-700 dark:text-sky-300",
+  DELETE: "text-red-700 dark:text-red-300",
+};
 
 function parsearParametros(texto: string): Record<string, string> {
   const saida: Record<string, string> = {};
@@ -86,6 +108,22 @@ function parsearParametros(texto: string): Record<string, string> {
 
 function textoResposta(corpo: unknown) {
   return typeof corpo === "string" ? corpo : JSON.stringify(corpo, null, 2);
+}
+
+function lerUsuariosSalvos(): Record<string, string> {
+  try {
+    return JSON.parse(localStorage.getItem(CHAVE_USUARIOS) || "{}") || {};
+  } catch {
+    return {};
+  }
+}
+
+function lembrarUsuario(rm: string, usuario: string) {
+  try {
+    localStorage.setItem(CHAVE_USUARIOS, JSON.stringify({ ...lerUsuariosSalvos(), [rm]: usuario }));
+  } catch {
+    /* sem armazenamento: só não lembra */
+  }
 }
 
 export type PostmanRmProps = {
@@ -105,6 +143,10 @@ export type PostmanRmProps = {
   /** Trava o DataServer (o caminho ainda pode ser editado à mão). */
   dataserverFixo?: boolean;
   nomeArquivo?: string;
+  /** Campo de senha (ex.: SENHA): vai só em inclusão, nunca num PUT; "Senha inicial" preenche quem vier sem. */
+  campoSenha?: string;
+  /** Numera as etapas 1-2-3 (desligue quando a página já numera os próprios passos). */
+  numerar?: boolean;
 };
 
 export function PostmanRm({
@@ -117,6 +159,8 @@ export function PostmanRm({
   lembrarComo,
   dataserverFixo = false,
   nomeArquivo = "registros",
+  campoSenha,
+  numerar = true,
 }: PostmanRmProps) {
   // Conexão
   const [porta, setPorta] = useState(PORTA_PADRAO);
@@ -124,8 +168,7 @@ export function PostmanRm({
   const [status, setStatus] = useState<StatusConector | null>(null);
   const [conectando, setConectando] = useState(false);
   const [avisoConexao, setAvisoConexao] = useState<string | null>(null);
-  // Página aberta pelo próprio conector (2.0+): conecta sozinha.
-  const [modoLocal, setModoLocal] = useState(false);
+  const [modoLocal, setModoLocal] = useState(false); // página aberta pelo próprio conector (2.0+)
   const [novaBaseNome, setNovaBaseNome] = useState("");
   const [novaBaseEndereco, setNovaBaseEndereco] = useState("");
   const [salvandoBase, setSalvandoBase] = useState(false);
@@ -137,6 +180,8 @@ export function PostmanRm({
   const [senha, setSenha] = useState("");
   const [baseConsulta, setBaseConsulta] = useState("");
   const [baseEnvio, setBaseEnvio] = useState("");
+  const [testeLogin, setTesteLogin] = useState<{ tipo: "ok" | "erro" | "atencao"; texto: string } | null>(null);
+  const [testandoLogin, setTestandoLogin] = useState(false);
 
   // Requisição
   const [metodo, setMetodo] = useState<Metodo>(metodoInicial);
@@ -153,6 +198,7 @@ export function PostmanRm({
   const [seExistir, setSeExistir] = useState<SeExistir>("pular");
   const [removerNulos, setRemoverNulos] = useState(true);
   const [manterId, setManterId] = useState(false);
+  const [senhaInicial, setSenhaInicial] = useState(""); // só na memória desta aba
   const [pararNoErro, setPararNoErro] = useState(false);
   const [soPrimeiro, setSoPrimeiro] = useState(true);
   const [trazerCompleto, setTrazerCompleto] = useState(false);
@@ -160,12 +206,14 @@ export function PostmanRm({
   const [tambemContas, setTambemContas] = useState(true);
 
   // Resultado
-  const [enviando, setEnviando] = useState<string | null>(null);
+  const [progresso, setProgresso] = useState<Progresso | null>(null);
   const [resposta, setResposta] = useState<RespostaRm | null>(null);
   const [lote, setLote] = useState<ResultadoLote | null>(null);
   const [erro, setErro] = useState<string | null>(null);
   const [copiado, setCopiado] = useState<string | null>(null);
   const arquivoRef = useRef<HTMLInputElement>(null);
+  const cancelarRef = useRef(false);
+  const [parando, setParando] = useState(false);
 
   useEffect(() => {
     setOrigem(window.location.origin);
@@ -195,7 +243,11 @@ export function PostmanRm({
 
   useEffect(() => {
     if (!lembrarComo) return;
-    localStorage.setItem(`postman_rm:${lembrarComo}`, JSON.stringify({ dataserver, campoChave }));
+    try {
+      localStorage.setItem(`postman_rm:${lembrarComo}`, JSON.stringify({ dataserver, campoChave }));
+    } catch {
+      /* sem armazenamento */
+    }
   }, [lembrarComo, dataserver, campoChave]);
 
   // Lote novo vindo da tela (ex.: planilha revalidada): recomeça.
@@ -214,13 +266,15 @@ export function PostmanRm({
     if (dataserverFixo) setDataserver(dataserverPadrao);
   }, [dataserverFixo, dataserverPadrao]);
 
+  // JSON grande: a leitura acompanha a digitação sem travar a tela.
+  const corpoAdiado = useDeferredValue(corpo);
   const leitura = useMemo(() => {
     try {
-      return { registros: lerRegistros(corpo), erro: null as string | null };
+      return { registros: lerRegistros(corpoAdiado), erro: null as string | null };
     } catch (e) {
       return { registros: [] as Registro[], erro: e instanceof Error ? e.message : "JSON inválido." };
     }
-  }, [corpo]);
+  }, [corpoAdiado]);
   const registros = leitura.registros;
 
   // Mudou a quantidade de registros: seleciona todos de novo.
@@ -229,9 +283,8 @@ export function PostmanRm({
   }, [registros.length]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const variasBases = (status?.bases?.length ?? 0) > 1;
-  // Conector 2.0+: bases adicionadas/removidas pela tela.
   const suportaBases = !!status && versaoAtende(status.versao, "2.0.0");
-  // Instalações do RM nesta máquina (no ar) que não estão entre as bases abertas no conector.
+  const suportaVarias = !!status && versaoAtende(status.versao, "2.1.0");
   const outrasInstalacoes = (status?.rm_local ?? []).filter(
     (r, i, todos) =>
       r.no_ar &&
@@ -244,11 +297,22 @@ export function PostmanRm({
     chave.trim() && (metodo === "GET" || metodo === "DELETE") ? `${raiz}/${chaveNaUrl(chave.trim())}` : raiz;
   const caminho = caminhoManual ?? caminhoAuto;
   const base = metodo === "GET" ? baseConsulta : baseEnvio;
+  const enderecoBase = status?.bases.find((b) => b.nome === base)?.rm ?? status?.rm ?? "";
   const alvos = registros.map((r, i) => ({ r, i })).filter(({ i }) => selecionados.has(i));
   const enviar = soPrimeiro ? alvos.slice(0, 1) : alvos;
   const opcoesLimpeza = { removerNulos, manterId, camposNaoEnviar };
+  const ocupado = progresso !== null;
 
-  async function chamarConector(rota: "/rm" | "/rm/lote", pedido: Record<string, unknown>) {
+  // Usuário lembrado por base (a senha nunca).
+  useEffect(() => {
+    if (!enderecoBase) return;
+    const salvo = lerUsuariosSalvos()[enderecoBase];
+    if (salvo && !usuario) setUsuario(salvo);
+    setTesteLogin(null);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [enderecoBase]);
+
+  async function chamarConector(rota: "/rm" | "/rm/lote" | "/rm/varios", pedido: Record<string, unknown>) {
     const r = await fetch(`${urlConector(porta)}${rota}`, {
       method: "POST",
       headers: { "Content-Type": "application/json", "X-Conector-Token": token.trim() },
@@ -256,16 +320,21 @@ export function PostmanRm({
     });
     const dados = await r.json().catch(() => null);
     if (!dados) throw new Error("Resposta inválida do conector.");
-    if (rota === "/rm/lote" && (!r.ok || dados.resultados === undefined)) {
-      throw new Error(`${dados.erro ?? "O conector recusou o envio."} ${dados.como_corrigir ?? ""}`.trim());
+    if (rota !== "/rm" && (!r.ok || dados.resultados === undefined)) {
+      throw new Error(`${dados.erro ?? "O conector recusou o pedido."} ${dados.como_corrigir ?? ""}`.trim());
     }
+    if (dados.status && dados.status !== 401 && enderecoBase && usuario.trim()) lembrarUsuario(enderecoBase, usuario.trim());
     return dados;
   }
 
   function tratarFalha(e: unknown) {
     const msg = e instanceof Error ? e.message : "";
     if (!msg || msg === "Failed to fetch" || msg.includes("NetworkError")) {
-      setErro(mensagemConectorInacessivel(porta));
+      setErro(
+        modoLocal
+          ? "Perdi o contato com o conector. A janela dele ainda está aberta? Abra de novo e clique em Reconectar."
+          : mensagemConectorInacessivel(porta)
+      );
       setStatus(null);
     } else {
       setErro(msg);
@@ -352,6 +421,29 @@ export function PostmanRm({
     }
   }
 
+  /** Confere usuário e senha numa consulta pequena: o próprio cadastro do usuário no RM. */
+  async function testarLogin() {
+    setTestandoLogin(true);
+    setTesteLogin(null);
+    setErro(null);
+    try {
+      const r: RespostaRm = await chamarConector("/rm", {
+        metodo: "GET",
+        caminho: `${PREFIXO_DS}GlbUsuarioData/${chaveNaUrl(usuario.trim())}`,
+      });
+      if (r.erro) setTesteLogin({ tipo: "erro", texto: `${r.erro} ${r.como_corrigir ?? ""}`.trim() });
+      else if (r.status === 401) setTesteLogin({ tipo: "erro", texto: "Usuário ou senha incorretos (o RM recusou o login)." });
+      else if (r.status === 403)
+        setTesteLogin({ tipo: "atencao", texto: "Login OK, mas o usuário não tem permissão para ler usuários (GlbUsuarioData)." });
+      else if (r.status && r.status < 500) setTesteLogin({ tipo: "ok", texto: `Login OK na base ${base || "padrão"}.` });
+      else setTesteLogin({ tipo: "atencao", texto: `O RM respondeu HTTP ${r.status}: ${mensagemDoRm(r.corpo) || r.dica || ""}` });
+    } catch (e) {
+      tratarFalha(e);
+    } finally {
+      setTestandoLogin(false);
+    }
+  }
+
   /** O conector está rodando? Um GET simples (sem CORS) chega nele mesmo quando o site não é aceito. */
   async function conectorResponde(p: string) {
     try {
@@ -365,87 +457,94 @@ export function PostmanRm({
   async function diagnosticarFalhaDeConexao() {
     setStatus(null);
     const reabrir =
-      "Feche a janela do conector, baixe de novo os dois arquivos aqui embaixo (conector_rm.py e " +
-      "abrir_conector.bat -- o atalho já vem com o endereço deste site e dos próximos deploys) e abra o atalho novo.";
+      `O jeito mais fácil: dê dois cliques no conector_rm.py e use o Acelerador por ${ENDERECO_LOCAL} -- ele já ` +
+      "abre conectado, sem depender deste endereço.";
 
-    // Conector 1.3+: o /ping diz com certeza se é ele e se aceita este site.
     for (const p of porta === PORTA_PADRAO ? [porta] : [porta, PORTA_PADRAO]) {
       const ping = await pingConector(p);
       if (!ping) continue;
       if (p !== porta) setPorta(p);
-      setComoAbrir(true);
       setErro(
         ping.origem_autorizada
-          ? `O conector está aberto (porta ${p}) e aceita este site, mas o navegador barrou a conexão. Clique no ` +
-              "ícone à esquerda do endereço do site, permita \"Rede local\" (ou \"Dispositivos na rede local\") e " +
-              "recarregue a página. Se não houver essa opção, a política do navegador da empresa pode estar bloqueando."
+          ? `O conector está aberto (porta ${p}) e aceita este site, mas o navegador barrou a conexão (permissão de ` +
+              `"rede local"). ${reabrir}`
           : `O conector está aberto (porta ${p}), mas foi aberto para outro endereço de site, não para ${origem}. ${reabrir}`
       );
       return;
     }
-
-    // Conector antigo (sem /ping) ou nada na porta.
     const portaViva = (await conectorResponde(porta))
       ? porta
       : porta !== PORTA_PADRAO && (await conectorResponde(PORTA_PADRAO))
         ? PORTA_PADRAO
         : null;
     if (!portaViva) {
-      setErro(
-        `${mensagemConectorInacessivel(porta)} Teste: abra ${urlConector(PORTA_PADRAO)}/status numa aba nova -- ` +
-          "se aparecer \"Código de pareamento inválido\", o conector está no ar e o bloqueio é do navegador."
-      );
+      setErro(`${mensagemConectorInacessivel(porta)} ${reabrir}`);
       return;
     }
     if (portaViva !== porta) setPorta(portaViva);
-    setComoAbrir(true);
-    setErro(
-      `Algo responde na porta ${portaViva}, mas não aceitou este site. O mais provável é um conector antigo, ` +
-        `aberto para outro endereço (este site é ${origem}). ${reabrir} Se a porta ${portaViva} for a do RM, ` +
-        `use no campo a porta da linha "Porta:" da janela do conector (padrão ${PORTA_PADRAO}).`
-    );
+    setErro(`Algo responde na porta ${portaViva}, mas não aceitou este site (provável conector antigo). ${reabrir}`);
   }
 
   async function executar() {
     setErro(null);
     setResposta(null);
     setLote(null);
+    cancelarRef.current = false;
+    setParando(false);
     if (metodo === "GET") return consultar();
     if (metodo === "DELETE") return excluir();
     return enviarLote();
   }
 
   async function consultar() {
-    setEnviando("Consultando...");
+    setProgresso({ feitos: 0, total: 1, rotulo: "Consultando..." });
     try {
       const dados: RespostaRm = await chamarConector("/rm", {
-        metodo: "GET", caminho, parametros: parsearParametros(parametros),
+        metodo: "GET",
+        caminho,
+        parametros: parsearParametros(parametros),
       });
       if (dados.ok && trazerCompleto && !chave.trim()) {
         const lista = extrairRegistros(dados.corpo);
         if (lista.length > MAX_GET_COMPLETO) {
           setErro(`A consulta trouxe ${lista.length} registros; o "completo" busca no máximo ${MAX_GET_COMPLETO}. Filtre mais.`);
         } else {
-          const completos: Registro[] = [];
-          for (let n = 0; n < lista.length; n++) {
-            setEnviando(`Trazendo completo ${n + 1}/${lista.length}...`);
-            const k = chaveDoRegistro(lista[n], campoChave);
-            if (!k) {
-              completos.push(lista[n]);
-              continue;
-            }
-            const um: RespostaRm = await chamarConector("/rm", { metodo: "GET", caminho: `${raiz}/${chaveNaUrl(k)}` });
-            completos.push(...(um.ok ? extrairRegistros(um.corpo) : [lista[n]]));
-          }
-          dados.corpo = { messages: [], length: completos.length, data: completos };
+          dados.corpo = { messages: [], length: lista.length, data: await trazerCompletos(lista) };
         }
       }
       setResposta(dados);
     } catch (e) {
       tratarFalha(e);
     } finally {
-      setEnviando(null);
+      setProgresso(null);
     }
+  }
+
+  /** Um GET por registro, com as tabelas filhas. Conector 2.1+: vários ao mesmo tempo. */
+  async function trazerCompletos(lista: Registro[]): Promise<Registro[]> {
+    const completos: Registro[] = [...lista];
+    const comChave = lista.map((r, i) => ({ i, k: chaveDoRegistro(r, campoChave) })).filter((x) => x.k);
+    const pacote = suportaVarias ? 30 : 1;
+    for (let ini = 0; ini < comChave.length; ini += pacote) {
+      if (cancelarRef.current) break;
+      const parte = comChave.slice(ini, ini + pacote);
+      setProgresso({ feitos: ini, total: comChave.length, rotulo: "Trazendo completo (com os itens)..." });
+      if (suportaVarias) {
+        const r = await chamarConector("/rm/varios", {
+          chamadas: parte.map(({ k }) => ({ caminho: `${raiz}/${chaveNaUrl(k)}` })),
+          paralelo: PARALELO,
+        });
+        (r.resultados as { indice: number; ok: boolean; corpo?: unknown }[]).forEach((res) => {
+          const achado = res.ok ? extrairRegistros(res.corpo)[0] : undefined;
+          if (achado) completos[parte[res.indice - 1].i] = achado;
+        });
+      } else {
+        const um: RespostaRm = await chamarConector("/rm", { metodo: "GET", caminho: `${raiz}/${chaveNaUrl(parte[0].k)}` });
+        const achado = um.ok ? extrairRegistros(um.corpo)[0] : undefined;
+        if (achado) completos[parte[0].i] = achado;
+      }
+    }
+    return completos;
   }
 
   async function excluir() {
@@ -454,22 +553,47 @@ export function PostmanRm({
       return;
     }
     if (!window.confirm(`Excluir no RM${base ? ` (base ${base})` : ""}?\n\n${caminho}\n\nNão dá para desfazer pelo Acelerador.`)) return;
-    setEnviando("Excluindo...");
+    setProgresso({ feitos: 0, total: 1, rotulo: "Excluindo..." });
     try {
       setResposta(await chamarConector("/rm", { metodo: "DELETE", caminho }));
     } catch (e) {
       tratarFalha(e);
     } finally {
-      setEnviando(null);
+      setProgresso(null);
     }
+  }
+
+  /** Registro pronto para o envio: limpo e com a senha só na inclusão. */
+  function prepararEnvio(r: Registro): Registro {
+    const limpo = limparParaEnvio(r, opcoesLimpeza);
+    if (!campoSenha) return limpo;
+    const atual = limpo[campoSenha];
+    if (atual === null || atual === undefined || String(atual).trim() === "") delete limpo[campoSenha];
+    if (metodo === "PUT") delete limpo[campoSenha]; // alterar não troca a senha
+    else if (metodo === "POST" && !(campoSenha in limpo) && senhaInicial) limpo[campoSenha] = senhaInicial;
+    return limpo;
+  }
+
+  function mascararSenha(r: Registro): Registro {
+    return campoSenha && campoSenha in r ? { ...r, [campoSenha]: "••••••" } : r;
   }
 
   async function enviarLote() {
     if (leitura.erro) return setErro(leitura.erro);
     if (enviar.length === 0) return setErro("Nenhum registro selecionado no corpo.");
+    if (campoSenha && metodo === "POST") {
+      const semSenha = enviar.filter(({ r }) => !(campoSenha in prepararEnvio(r))).length;
+      if (semSenha > 0) {
+        setAba("opcoes");
+        return setErro(
+          `${semSenha} registro(s) sem ${campoSenha}: o RM exige senha para incluir usuário. Informe a ` +
+            "\"Senha inicial para usuários novos\" em Opções de envio (ou preencha SENHA no JSON)."
+        );
+      }
+    }
     if (!dataserver.trim() && caminhoManual === null) return setErro("Informe o DataServer.");
     const precisaChave = metodo === "PUT" || (seExistir !== "erro" && !conectorAntigo);
-    if (precisaChave && !campoChave.trim()) return setErro("Informe o campo chave (aba Opções).");
+    if (precisaChave && !campoChave.trim()) return setErro("Informe o campo chave.");
     const acao = metodo === "POST" ? "Incluir" : "Alterar";
     const extra =
       metodo === "POST" && !conectorAntigo && seExistir !== "erro"
@@ -478,25 +602,38 @@ export function PostmanRm({
     if (!window.confirm(`${acao} ${enviar.length} registro(s) no RM${base ? ` -- base ${base}` : ""}?\n\n${metodo} ${caminho}${extra}\n\nConfira se é o ambiente certo (de preferência homologação).`)) return;
 
     const itens: ItemLote[] = [];
+    const inicio = performance.now();
+    let interrompido = false;
     try {
-      for (let ini = 0; ini < enviar.length; ini += MAX_POR_CHAMADA) {
-        const parte = enviar.slice(ini, ini + MAX_POR_CHAMADA);
-        setEnviando(`Enviando ${ini + 1}-${ini + parte.length} de ${enviar.length}...`);
+      for (let ini = 0; ini < enviar.length; ini += TAMANHO_PACOTE) {
+        if (cancelarRef.current) {
+          interrompido = true;
+          break;
+        }
+        const parte = enviar.slice(ini, ini + TAMANHO_PACOTE);
+        setProgresso({ feitos: ini, total: enviar.length, rotulo: `${acao === "Incluir" ? "Incluindo" : "Alterando"} no RM...` });
         const dados = await chamarConector("/rm/lote", {
           metodo,
           caminho,
-          registros: parte.map(({ r }) => limparParaEnvio(r, opcoesLimpeza)),
+          registros: parte.map(({ r }) => prepararEnvio(r)),
+          campos_so_inclusao: campoSenha ? [campoSenha] : undefined,
           campo_chave: campoChave.trim() || null,
           parar_no_erro: pararNoErro,
           se_existir: metodo === "POST" && !conectorAntigo ? seExistir : undefined,
+          paralelo: PARALELO,
         });
         for (const it of dados.resultados as ItemLote[]) itens.push({ ...it, indice: parte[it.indice - 1].i + 1 });
         if (pararNoErro && dados.falhas > 0) break;
+        if (dados.nao_enviados > 0 && !pararNoErro) {
+          interrompido = true; // RM fora do ar no meio do pacote
+          break;
+        }
       }
     } catch (e) {
       tratarFalha(e);
+      interrompido = true;
     } finally {
-      setEnviando(null);
+      setProgresso(null);
     }
     if (!itens.length) return;
     setLote({
@@ -505,6 +642,8 @@ export function PostmanRm({
       falhas: itens.filter((x) => !x.ok).length,
       pulados: itens.filter((x) => x.acao === "pulado").length,
       itens,
+      segundos: (performance.now() - inicio) / 1000,
+      interrompido,
     });
     // O que deu certo sai da seleção: o próximo clique manda só o resto.
     const certos = new Set(itens.filter((x) => x.ok).map((x) => x.indice - 1));
@@ -525,7 +664,7 @@ export function PostmanRm({
       }
     }
     if (novos.length) {
-      setCorpo(textoEnvelope([...registros, ...novos]));
+      setCorpo(textoEnvelope([...lerRegistros(corpo || "[]"), ...novos]));
       setMetodo((m) => (m === "GET" || m === "DELETE" ? "POST" : m));
       setAba("corpo");
     }
@@ -564,473 +703,693 @@ export function PostmanRm({
     baixarBlob(new Blob([texto], { type: "application/json;charset=utf-8" }), nome);
   }
 
-  const campo = "w-full rounded-md border border-line bg-paper px-3 py-2 text-sm text-ink focus:border-brand focus:outline-none";
-  const rotulo = "text-xs font-medium text-muted";
-  const botaoSec = "rounded-md border border-line px-3 py-1.5 text-xs text-ink transition hover:border-brand disabled:opacity-50";
-  const podeExecutar = !!status && !!usuario.trim() && !!senha && !enviando && (!!dataserver.trim() || caminhoManual !== null);
-  const previa = enviar[0] ? JSON.stringify(limparParaEnvio(enviar[0].r, opcoesLimpeza), null, 2) : "";
+  const { campo, rotulo, botaoSecundario: botaoSec } = estilo;
+  const podeExecutar =
+    !!status && !!usuario.trim() && !!senha && !ocupado && (!!dataserver.trim() || caminhoManual !== null);
+  const previa = enviar[0] ? JSON.stringify(mascararSenha(prepararEnvio(enviar[0].r)), null, 2) : "";
+  const textoBotao =
+    metodo === "GET"
+      ? "Consultar"
+      : metodo === "DELETE"
+        ? "Excluir"
+        : `${metodo === "POST" ? "Incluir" : "Alterar"} ${enviar.length} registro${enviar.length === 1 ? "" : "s"}`;
+  const pendencia = !status
+    ? "Conecte ao conector (etapa 1)."
+    : status.bases.length === 0
+      ? "Adicione uma base do RM (etapa 1)."
+      : !usuario.trim() || !senha
+        ? "Informe usuário e senha do RM (etapa 1)."
+        : null;
+
+  const seloConexao = conectando ? (
+    <Selo tipo="neutro">Conectando...</Selo>
+  ) : status ? (
+    <Selo tipo="ok">
+      <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" /> Conectado · conector {status.versao}
+    </Selo>
+  ) : (
+    <Selo tipo="erro">Desconectado</Selo>
+  );
 
   return (
-    <div className="rounded-lg border border-brand/40 bg-surface p-4">
-      {/* --- Conexão ---------------------------------------------------- */}
-      {!modoLocal && !status && (
-        <p className="mb-3 rounded-md border border-brand/40 bg-paper px-3 py-2 text-xs text-ink">
-          <strong>Jeito mais fácil:</strong> baixe o{" "}
-          <a href="/conector/conector_rm.py" download className="underline">
-            conector_rm.py
-          </a>{" "}
-          e dê dois cliques. Ele abre o Acelerador em <code>{ENDERECO_LOCAL}</code> <strong>já conectado</strong>: sem
-          código, sem porta e sem bloqueio do navegador. As bases do RM você adiciona aqui mesmo.
-        </p>
-      )}
-      <div className="flex flex-wrap items-end gap-3">
-        {modoLocal ? (
-          <p className="text-xs text-ink">
-            <strong>Aberto pelo conector</strong> (conecta sozinho).
-            {!status && !conectando && (
-              <button onClick={() => conectar()} className={`${botaoSec} ml-2`}>
-                Tentar de novo
-              </button>
-            )}
-          </p>
-        ) : (
-        <>
-        <label className="flex flex-col gap-1">
-          <span className={rotulo} title="A porta do conector na sua máquina (linha 'Porta:' da janela). Não é a porta do RM.">
-            Porta do conector
-          </span>
-          <input
-            value={porta}
-            onChange={(e) => setPorta(e.target.value.replace(/\D/g, ""))}
-            placeholder={PORTA_PADRAO}
-            title="A porta do conector na sua máquina (linha 'Porta:' da janela, padrão 8765). Não é a porta do RM."
-            className={`${campo} w-24`}
-          />
-        </label>
-        <label className="flex flex-col gap-1">
-          <span className={rotulo}>Código de pareamento</span>
-          <input
-            value={token}
-            onChange={(e) => setToken(e.target.value.toUpperCase())}
-            placeholder="da janela do conector"
-            className={`${campo} w-44 font-mono`}
-          />
-        </label>
-        <button
-          onClick={() => conectar()}
-          disabled={!token.trim() || !porta || conectando}
-          className="rounded-md bg-action px-4 py-2 text-sm font-medium text-white transition hover:bg-action-hover disabled:opacity-50"
-        >
-          {conectando ? "Conectando..." : status ? "Reconectar" : "Conectar"}
-        </button>
-        </>
+    <div className="space-y-4">
+      {/* ================================================================ 1. Conexão */}
+      <Secao
+        numero={numerar ? 1 : undefined}
+        titulo="Conexão com o RM"
+        descricao="O conector (na sua máquina) fala com o RM. Usuário e senha vão direto para o RM e não são guardados."
+        direita={seloConexao}
+      >
+        {!modoLocal && !status && (
+          <Aviso tipo="info" className="mb-4">
+            <strong>Jeito mais fácil:</strong> baixe o{" "}
+            <a href="/conector/conector_rm.py" download className="font-medium underline">
+              conector_rm.py
+            </a>{" "}
+            e dê dois cliques. Ele abre o Acelerador em <code>{ENDERECO_LOCAL}</code> <strong>já conectado</strong> --
+            sem código, sem porta e sem bloqueio do navegador.
+          </Aviso>
         )}
-        <label className="flex flex-col gap-1">
-          <span className={rotulo}>Usuário do RM</span>
-          <input value={usuario} onChange={(e) => setUsuario(e.target.value)} autoComplete="off" className={`${campo} w-36`} />
-        </label>
-        <label className="flex flex-col gap-1">
-          <span className={rotulo}>Senha</span>
-          <input
-            type="password"
-            value={senha}
-            onChange={(e) => setSenha(e.target.value)}
-            autoComplete="new-password"
-            className={`${campo} w-36`}
-          />
-        </label>
-        {!modoLocal && (
-          <button onClick={() => setComoAbrir((v) => !v)} className={`${botaoSec} ml-auto`}>
-            {comoAbrir ? "Fechar ajuda" : "Como abrir o conector"}
-          </button>
-        )}
-      </div>
-      {status && (
-        <div className="mt-3 rounded-md border border-line bg-paper p-3 text-xs">
-          <p className="text-emerald-700 dark:text-emerald-300">✓ Conectado ao conector {status.versao}</p>
-          {status.bases.length === 0 && (
-            <p className="mt-1 text-amber-800 dark:text-amber-300">Nenhuma base do RM ainda: adicione abaixo.</p>
-          )}
-          {status.bases.length > 0 && (
-            <ul className="mt-2 space-y-1">
-              {status.bases.map((b) => (
-                <li key={b.nome || b.rm} className="flex flex-wrap items-center gap-2">
-                  <span
-                    className={`inline-block h-2 w-2 rounded-full ${
-                      !b.teste ? "bg-line" : b.teste.rest ? "bg-emerald-500" : "bg-red-500"
-                    }`}
-                  />
-                  <span className="font-mono font-bold text-ink">{b.nome || "base"}</span>
-                  <span className="font-mono text-muted">{b.rm}</span>
-                  {b.alias && <span className="text-muted">· alias {b.alias}</span>}
-                  {b.teste && (
-                    <span className={b.teste.rest ? "text-emerald-700 dark:text-emerald-300" : "text-red-700 dark:text-red-300"}>
-                      · {b.teste.mensagem}
-                      {!b.teste.rest && b.teste.como_corrigir && ` ${b.teste.como_corrigir}`}
-                    </span>
-                  )}
-                  {suportaBases && b.nome && (
-                    <button onClick={() => removerBase(b.nome)} className="ml-auto text-muted underline">
-                      remover
-                    </button>
-                  )}
-                </li>
-              ))}
-            </ul>
-          )}
-          {suportaBases && (
-            <div className="mt-3 flex flex-wrap items-end gap-2 border-t border-line pt-3">
+
+        <div className="flex flex-wrap items-end gap-3">
+          {modoLocal ? (
+            <div className="flex items-center gap-2 self-center text-xs text-ink">
+              <Selo tipo="neutro">Aberto pelo conector</Selo>
+              {!status && !conectando && (
+                <button onClick={() => conectar()} className={botaoSec}>
+                  Reconectar
+                </button>
+              )}
+            </div>
+          ) : (
+            <>
               <label className="flex flex-col gap-1">
-                <span className={rotulo}>Nome da base</span>
+                <span className={rotulo} title="A porta do conector na sua máquina (linha 'Porta:' da janela). Não é a porta do RM.">
+                  Porta do conector
+                </span>
                 <input
-                  value={novaBaseNome}
-                  onChange={(e) => setNovaBaseNome(e.target.value.toLowerCase().replace(/[^a-z0-9_-]/g, "-"))}
-                  placeholder="ex.: cliente-hml"
-                  className={`${campo} w-40 font-mono text-xs`}
+                  value={porta}
+                  onChange={(e) => setPorta(e.target.value.replace(/\D/g, ""))}
+                  placeholder={PORTA_PADRAO}
+                  className={`${campo} w-24`}
                 />
               </label>
-              <label className="flex min-w-[16rem] flex-1 flex-col gap-1">
-                <span className={rotulo}>Endereço do RM (servidor + porta do REST)</span>
+              <label className="flex flex-col gap-1">
+                <span className={rotulo}>Código de pareamento</span>
                 <input
-                  value={novaBaseEndereco}
-                  onChange={(e) => setNovaBaseEndereco(e.target.value)}
-                  placeholder="ex.: https://rm.cliente.com.br:8051 ou http://localhost:8051"
-                  className={`${campo} font-mono text-xs`}
+                  value={token}
+                  onChange={(e) => setToken(e.target.value.toUpperCase())}
+                  placeholder="da janela do conector"
+                  className={`${campo} w-40 font-mono`}
                 />
               </label>
               <button
-                onClick={adicionarBase}
-                disabled={!novaBaseNome.trim() || !novaBaseEndereco.trim() || salvandoBase}
-                className="rounded-md bg-action px-3 py-2 text-xs font-medium text-white transition hover:bg-action-hover disabled:opacity-50"
+                onClick={() => conectar()}
+                disabled={!token.trim() || !porta || conectando}
+                className={estilo.botao}
               >
-                {salvandoBase ? "Testando..." : "Adicionar base do RM"}
+                {conectando ? "Conectando..." : status ? "Reconectar" : "Conectar"}
               </button>
-              <p className="basis-full text-muted">
-                O conector testa se o RM responde nesse endereço antes de guardar (sem enviar senha). Base de cliente
-                na VPN: conecte a VPN antes. A base fica guardada para as próximas vezes.
-              </p>
-            </div>
+            </>
+          )}
+          <label className="flex flex-col gap-1">
+            <span className={rotulo}>Usuário do RM</span>
+            <input
+              value={usuario}
+              onChange={(e) => {
+                setUsuario(e.target.value);
+                setTesteLogin(null);
+              }}
+              autoComplete="off"
+              className={`${campo} w-40`}
+            />
+          </label>
+          <label className="flex flex-col gap-1">
+            <span className={rotulo}>Senha</span>
+            <input
+              type="password"
+              value={senha}
+              onChange={(e) => {
+                setSenha(e.target.value);
+                setTesteLogin(null);
+              }}
+              autoComplete="new-password"
+              className={`${campo} w-40`}
+            />
+          </label>
+          <button
+            onClick={testarLogin}
+            disabled={!status || !status.bases.length || !usuario.trim() || !senha || testandoLogin || ocupado}
+            className={botaoSec}
+            title="Faz uma consulta pequena no RM para conferir usuário e senha"
+          >
+            {testandoLogin ? "Testando..." : "Testar login"}
+          </button>
+          {!modoLocal && (
+            <button onClick={() => setComoAbrir((v) => !v)} className={`${botaoSec} ml-auto`}>
+              {comoAbrir ? "Fechar ajuda" : "Como abrir o conector"}
+            </button>
           )}
         </div>
-      )}
-      {status && outrasInstalacoes.length > 0 && (
-        <p className="mt-1 text-xs text-muted">
-          Também há RM instalado neste computador fora do conector:{" "}
-          {outrasInstalacoes
-            .map((r) => `${r.instalacao} = ${r.endereco}${r.alias ? ` (alias ${r.alias})` : ""}`)
-            .join(" · ")}
-          . Para usar, inclua nas bases e abra o conector de novo.
-        </p>
-      )}
-      {avisoConexao && (
-        <p className="mt-2 rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-xs text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200">
-          {avisoConexao}
-        </p>
-      )}
-      {conectorAntigo && (
-        <p className="mt-2 rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-xs text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200">
-          Este conector é antigo ({status?.versao}): sem várias bases e sem &quot;se já existir&quot;. Baixe o novo em
-          &quot;Como abrir o conector&quot; e abra de novo.
-        </p>
-      )}
-      {!status && (
-        <p className="mt-2 text-xs text-muted">
-          Usuário e senha ficam só na memória desta aba e vão da sua máquina direto para o RM.
-        </p>
-      )}
+        {testeLogin && (
+          <Aviso tipo={testeLogin.tipo === "ok" ? "sucesso" : testeLogin.tipo === "atencao" ? "atencao" : "erro"} className="mt-3">
+            {testeLogin.texto}
+          </Aviso>
+        )}
 
-      {comoAbrir && (
-        <div className="mt-3 rounded-md border border-line bg-paper p-3 text-xs text-muted">
-          <p>
-            O site não enxerga o RM do cliente: quem chama é o <strong>conector</strong>, um programa pequeno que roda na
-            sua máquina (Python 3.9+, nada para instalar).
-          </p>
-          <ol className="mt-2 list-decimal space-y-1 pl-5 text-ink">
-            <li>
-              <strong>RM instalado neste computador?</strong> Deixe as bases em branco: o conector acha sozinho o
-              endereço e o alias e só pergunta &quot;Usar estas bases?&quot;. RM em outro servidor: informe abaixo.
-            </li>
-            <li>
-              Baixe os <strong>dois arquivos</strong> e salve na <strong>mesma pasta</strong>: o{" "}
-              <code>conector_rm.py</code> e o atalho <code>abrir_conector.bat</code>.
-            </li>
-            <li>
-              Dê <strong>dois cliques no abrir_conector.bat</strong>. A janela fica aberta e mostra o{" "}
-              <strong>código de pareamento</strong> em destaque, que já vai copiado: é só colar (Ctrl+V) no campo acima.
-            </li>
-            <li>O código fica guardado: nas próximas vezes é o mesmo. Deixe a janela aberta enquanto usa a tela.</li>
-          </ol>
-          <label className="mt-3 flex flex-col gap-1">
-            <span className={rotulo}>Bases do RM (opcional; uma por linha, nome=endereço)</span>
-            <textarea
-              value={basesTexto}
-              onChange={(e) => setBasesTexto(e.target.value)}
-              rows={2}
-              placeholder={"vazio = o conector procura o RM deste computador\nou: homolog=https://rm-homolog.cliente.com.br:8051"}
-              className={`${campo} font-mono text-xs`}
-            />
-          </label>
-          <details className="mt-2">
-            <summary className="cursor-pointer text-ink">Onde acho o endereço e o alias do RM?</summary>
-            <ul className="mt-1 list-disc space-y-1 pl-5">
-              <li>
-                <strong>Endereço:</strong> é o servidor do RM + a porta HTTP do serviço (a do REST). Ela está no arquivo{" "}
-                <code>RM.Host.Service.exe.config</code>, na pasta <code>RM.Net</code> da instalação (ex.:{" "}
-                <code>C:\totvs\CorporeRM\RM.Net</code>), na linha <code>HTTPPort</code>. RM neste computador:{" "}
-                <code>http://localhost:8051</code> (8051 é o padrão).
-              </li>
-              <li>
-                <strong>Alias (banco):</strong> não se informa aqui nem no conector. Quem decide é o serviço do RM: linha{" "}
-                <code>DefaultDB</code> do mesmo arquivo (ex.: <code>CorporeRM</code>), definido no <code>Alias.dat</code>.
-                Cada instalação/serviço do RM tem o seu; para usar dois bancos, coloque uma base para cada serviço.
-              </li>
-              <li>
-                Para conferir se o endereço está certo: <code>http://localhost:8051/rmsrestdataserver/rest/GlbUsuarioData</code>{" "}
-                no navegador deve pedir usuário e senha (o RM está respondendo).
-              </li>
-              <li>
-                Não use a porta do RM no campo <strong>Porta do conector</strong>: lá vai a do conector (8765).
-              </li>
-            </ul>
-            <button onClick={() => setBasesTexto("http://localhost:8051")} className={`${botaoSec} mt-2`}>
-              Preencher com o RM deste computador (http://localhost:8051)
-            </button>
-          </details>
-          <label className="mt-2 flex items-center gap-2 text-ink">
-            <input type="checkbox" checked={autoassinado} onChange={(e) => setAutoassinado(e.target.checked)} />
-            O RM usa certificado HTTPS próprio (autoassinado)
-          </label>
-          <div className="mt-2 flex flex-wrap gap-2">
-            <a
-              href="/conector/conector_rm.py"
-              download
-              className="rounded-md bg-action px-3 py-1.5 font-medium text-white transition hover:bg-action-hover"
-            >
-              1. Baixar conector_rm.py
-            </a>
-            <button
-              onClick={() =>
-                baixarBlob(
-                  new Blob([atalhoWindows(basesTexto, origem, porta, autoassinado)], { type: "application/x-bat" }),
-                  "abrir_conector.bat"
-                )
-              }
-              className="rounded-md bg-action px-3 py-1.5 font-medium text-white transition hover:bg-action-hover disabled:opacity-50"
-            >
-              2. Baixar atalho abrir_conector.bat (Windows)
-            </button>
+        {status && (
+          <div className="mt-4 rounded-lg border border-line bg-paper p-3">
+            <p className="text-xs font-semibold text-ink">Bases do RM</p>
+            {status.bases.length === 0 ? (
+              <p className="mt-1 text-xs text-amber-800 dark:text-amber-300">Nenhuma base ainda: adicione abaixo.</p>
+            ) : (
+              <ul className="mt-2 divide-y divide-line text-xs">
+                {status.bases.map((b) => (
+                  <li key={b.nome || b.rm} className="flex flex-wrap items-center gap-x-2 gap-y-1 py-1.5">
+                    <span
+                      className={`h-2.5 w-2.5 shrink-0 rounded-full ${
+                        !b.teste ? "bg-line" : b.teste.rest ? "bg-emerald-500" : "bg-red-500"
+                      }`}
+                      title={b.teste?.mensagem}
+                    />
+                    <span className="font-mono font-bold text-ink">{b.nome || "base"}</span>
+                    <span className="font-mono text-muted">{b.rm}</span>
+                    {b.alias && <Selo tipo="neutro">alias {b.alias}</Selo>}
+                    {b.teste && (
+                      <span className={b.teste.rest ? "text-emerald-700 dark:text-emerald-300" : "text-red-700 dark:text-red-300"}>
+                        {b.teste.mensagem}
+                        {!b.teste.rest && b.teste.como_corrigir && ` ${b.teste.como_corrigir}`}
+                      </span>
+                    )}
+                    {suportaBases && b.nome && (
+                      <button onClick={() => removerBase(b.nome)} className="ml-auto text-muted underline hover:text-ink">
+                        remover
+                      </button>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            )}
+            {suportaBases && (
+              <div className="mt-3 flex flex-wrap items-end gap-2 border-t border-line pt-3">
+                <label className="flex flex-col gap-1">
+                  <span className={rotulo}>Nome da base</span>
+                  <input
+                    value={novaBaseNome}
+                    onChange={(e) => setNovaBaseNome(e.target.value.toLowerCase().replace(/[^a-z0-9_-]/g, "-"))}
+                    placeholder="ex.: cliente-hml"
+                    className={`${campo} w-40 font-mono text-xs`}
+                  />
+                </label>
+                <label className="flex min-w-[16rem] flex-1 flex-col gap-1">
+                  <span className={rotulo}>Endereço do RM (servidor + porta do REST)</span>
+                  <input
+                    value={novaBaseEndereco}
+                    onChange={(e) => setNovaBaseEndereco(e.target.value)}
+                    placeholder="ex.: https://rm.cliente.com.br:8051 ou http://localhost:8051"
+                    className={`${campo} font-mono text-xs`}
+                  />
+                </label>
+                <button
+                  onClick={adicionarBase}
+                  disabled={!novaBaseNome.trim() || !novaBaseEndereco.trim() || salvandoBase}
+                  className={estilo.botao}
+                >
+                  {salvandoBase ? "Testando..." : "Adicionar base"}
+                </button>
+                <p className="basis-full text-[11px] text-muted">
+                  O conector testa se o RM responde antes de guardar (sem senha). Cliente em VPN: conecte a VPN antes.
+                  Endereço = servidor + <code>HTTPPort</code> do RM.Host (padrão 8051).
+                </p>
+              </div>
+            )}
+            {outrasInstalacoes.length > 0 && (
+              <p className="mt-2 text-[11px] text-muted">
+                Também há RM neste computador fora do conector:{" "}
+                {outrasInstalacoes.map((r) => `${r.instalacao} = ${r.endereco}${r.alias ? ` (alias ${r.alias})` : ""}`).join(" · ")}.
+              </p>
+            )}
           </div>
-          <details className="mt-3">
-            <summary className="cursor-pointer">Prefere o terminal (ou não usa Windows)?</summary>
+        )}
+
+        {avisoConexao && <Aviso tipo="atencao" className="mt-3">{avisoConexao}</Aviso>}
+        {conectorAntigo && (
+          <Aviso tipo="atencao" className="mt-3">
+            Este conector é antigo ({status?.versao}): sem várias bases e sem &quot;se já existir&quot;. Baixe o novo
+            conector_rm.py e abra de novo.
+          </Aviso>
+        )}
+
+        {comoAbrir && !modoLocal && (
+          <div className="mt-4 rounded-lg border border-line bg-paper p-3 text-xs text-muted">
+            <p className="font-semibold text-ink">Modo alternativo: usar este endereço do site com o conector</p>
             <p className="mt-1">
-              Rode este comando no terminal, na pasta do arquivo. Também dá para dar dois cliques no{" "}
-              <code>conector_rm.py</code>: na primeira vez ele pergunta o endereço do RM e do site e guarda.
+              Depende da permissão de &quot;rede local&quot; do navegador (que a empresa pode bloquear). Se puder, prefira
+              abrir pelo conector em <code>{ENDERECO_LOCAL}</code>.
             </p>
-            <pre className="mt-2 overflow-x-auto rounded-md border border-line bg-surface px-3 py-2 font-mono text-ink">
-              {comandoConector(basesTexto, origem, porta, autoassinado)}
-            </pre>
-            <button
-              onClick={() => copiar(comandoConector(basesTexto, origem, porta, autoassinado), "cmd")}
-              className={`${botaoSec} mt-2`}
-            >
-              {copiado === "cmd" ? "Copiado!" : "Copiar comando"}
-            </button>
-          </details>
-        </div>
-      )}
-
-      {/* --- Barra da requisição (estilo Postman) ------------------------- */}
-      <div className="mt-4 flex flex-wrap items-end gap-2">
-        <select
-          value={metodo}
-          onChange={(e) => {
-            const m = e.target.value as Metodo;
-            setMetodo(m);
-            setAba(m === "GET" ? "parametros" : m === "DELETE" ? "opcoes" : "corpo");
-          }}
-          className={`${campo} w-auto font-mono font-bold`}
-          aria-label="Método"
-        >
-          <option value="GET">GET</option>
-          <option value="POST">POST</option>
-          <option value="PUT">PUT</option>
-          <option value="DELETE">DELETE</option>
-        </select>
-        {variasBases && (
-          <select
-            value={base}
-            onChange={(e) => (metodo === "GET" ? setBaseConsulta : setBaseEnvio)(e.target.value)}
-            className={`${campo} w-auto`}
-            aria-label={metodo === "GET" ? "Base de consulta" : "Base de envio"}
-            title={metodo === "GET" ? "Base onde consultar" : "Base para onde enviar"}
-          >
-            {status?.bases.map((b) => (
-              <option key={b.nome} value={b.nome}>
-                {metodo === "GET" ? "de: " : "para: "}
-                {b.nome}
-              </option>
-            ))}
-          </select>
-        )}
-        <input
-          value={caminho}
-          onChange={(e) => setCaminhoManual(e.target.value)}
-          className={`${campo} min-w-[16rem] flex-1 font-mono text-xs`}
-          aria-label="Caminho no RM"
-        />
-        <button
-          onClick={executar}
-          disabled={!podeExecutar}
-          className={`rounded-md px-5 py-2 text-sm font-medium text-white transition disabled:opacity-50 ${
-            metodo === "DELETE" ? "bg-red-600 hover:bg-red-700" : "bg-action hover:bg-action-hover"
-          }`}
-        >
-          {enviando ??
-            (metodo === "GET"
-              ? "Consultar"
-              : metodo === "DELETE"
-                ? "Excluir"
-                : `${metodo === "POST" ? "Incluir" : "Alterar"} ${enviar.length} registro(s)`)}
-        </button>
-      </div>
-      {caminhoManual !== null && (
-        <button onClick={() => setCaminhoManual(null)} className="mt-1 text-xs text-muted underline">
-          voltar ao caminho automático
-        </button>
-      )}
-      {!status && <p className="mt-1 text-xs text-muted">Conecte para enviar.</p>}
-      {status && (!usuario.trim() || !senha) && <p className="mt-1 text-xs text-muted">Informe usuário e senha do RM.</p>}
-
-      <div className="mt-3 grid gap-3 sm:grid-cols-3">
-        <label className="flex flex-col gap-1">
-          <span className={rotulo}>DataServer</span>
-          <input
-            value={dataserver}
-            onChange={(e) => {
-              setDataserver(e.target.value.trim());
-              setCaminhoManual(null);
-            }}
-            disabled={dataserverFixo}
-            placeholder="nome em /rmsrestdataserver/rest/<NOME>"
-            className={`${campo} font-mono text-xs disabled:opacity-60`}
-          />
-        </label>
-        <label className="flex flex-col gap-1">
-          <span className={rotulo}>Campo(s) chave</span>
-          <input
-            value={campoChave}
-            onChange={(e) => setCampoChave(e.target.value)}
-            placeholder="ex.: CODCOLIGADA,CODEVENTO"
-            className={`${campo} font-mono text-xs`}
-          />
-        </label>
-        {(metodo === "GET" || metodo === "DELETE") && (
-          <label className="flex flex-col gap-1">
-            <span className={rotulo}>Chave {metodo === "GET" ? "(opcional: um registro)" : "(obrigatória)"}</span>
-            <input
-              value={chave}
-              onChange={(e) => {
-                setChave(e.target.value);
-                setCaminhoManual(null);
-              }}
-              placeholder="ex.: maria.silva ou 1$_$1"
-              className={`${campo} font-mono text-xs`}
-            />
-          </label>
-        )}
-      </div>
-
-      {/* --- Abas ---------------------------------------------------------- */}
-      <div className="mt-4 flex gap-1 border-b border-line text-xs">
-        {(
-          [
-            ["corpo", `Corpo${registros.length ? ` (${registros.length})` : ""}`],
-            ["parametros", "Parâmetros (GET)"],
-            ["opcoes", "Opções de envio"],
-          ] as const
-        ).map(([id, texto]) => (
-          <button
-            key={id}
-            onClick={() => setAba(id)}
-            className={`-mb-px rounded-t-md border px-3 py-1.5 ${
-              aba === id ? "border-line border-b-surface bg-surface font-bold text-ink" : "border-transparent text-muted hover:text-ink"
-            }`}
-          >
-            {texto}
-          </button>
-        ))}
-      </div>
-
-      {aba === "corpo" && (
-        <div className="mt-3">
-          <div className="flex flex-wrap gap-2">
-            <label className={`${botaoSec} cursor-pointer`}>
-              Anexar arquivos .json
-              <input
-                ref={arquivoRef}
-                type="file"
-                accept=".json,application/json"
-                multiple
-                className="hidden"
-                onChange={(e) => anexarArquivos(e.target.files)}
+            <label className="mt-3 flex flex-col gap-1">
+              <span className={rotulo}>Bases do RM (opcional; uma por linha, nome=endereço)</span>
+              <textarea
+                value={basesTexto}
+                onChange={(e) => setBasesTexto(e.target.value)}
+                rows={2}
+                placeholder={"vazio = o conector procura o RM deste computador\nou: homolog=https://rm-homolog.cliente.com.br:8051"}
+                className={`${campo} font-mono text-xs`}
               />
             </label>
-            <button onClick={() => !leitura.erro && setCorpo(textoEnvelope(registros))} disabled={!!leitura.erro || !corpo} className={botaoSec}>
-              Formatar (padrão do GET)
-            </button>
-            <button onClick={() => baixarJson(corpo, `${nomeArquivo}.json`)} disabled={!corpo} className={botaoSec}>
-              Baixar corpo
-            </button>
-            <button onClick={() => setCorpo("")} disabled={!corpo} className={botaoSec}>
-              Limpar
-            </button>
+            <label className="mt-2 flex items-center gap-2 text-ink">
+              <input type="checkbox" checked={autoassinado} onChange={(e) => setAutoassinado(e.target.checked)} />
+              O RM usa certificado HTTPS próprio (autoassinado)
+            </label>
+            <div className="mt-2 flex flex-wrap gap-2">
+              <a href="/conector/conector_rm.py" download className={estilo.botao}>
+                Baixar conector_rm.py
+              </a>
+              <button
+                onClick={() =>
+                  baixarBlob(
+                    new Blob([atalhoWindows(basesTexto, origem, porta, autoassinado)], { type: "application/x-bat" }),
+                    "abrir_conector.bat"
+                  )
+                }
+                className={botaoSec}
+              >
+                Baixar atalho abrir_conector.bat
+              </button>
+              <button onClick={() => copiar(comandoConector(basesTexto, origem, porta, autoassinado), "cmd")} className={botaoSec}>
+                {copiado === "cmd" ? "Copiado!" : "Copiar comando (terminal)"}
+              </button>
+            </div>
           </div>
-          <textarea
-            value={corpo}
-            onChange={(e) => setCorpo(e.target.value)}
-            rows={12}
-            spellCheck={false}
-            placeholder={'Cole o JSON no formato do GET: {"messages": [], "length": 1, "data": [ {...} ]}\nou anexe arquivos .json, ou faça um GET e clique "Usar como corpo".'}
-            className={`${campo} mt-2 font-mono text-xs`}
-          />
-          {leitura.erro && <p className="mt-1 text-xs text-red-600 dark:text-red-300">{leitura.erro}</p>}
+        )}
+      </Secao>
 
-          {registros.length > 0 && (
-            <div className="mt-3">
-              <div className="flex flex-wrap items-center gap-3 text-xs text-muted">
-                <span>
-                  {selecionados.size} de {registros.length} selecionado(s)
-                </span>
-                <button onClick={() => setSelecionados(new Set(registros.map((_, i) => i)))} className="underline">
-                  todos
-                </button>
-                <button onClick={() => setSelecionados(new Set())} className="underline">
-                  nenhum
+      {/* ================================================================ 2. Requisição */}
+      <Secao numero={numerar ? 2 : undefined} titulo="Requisição" descricao="Monte a chamada como no Postman: método, base, caminho e corpo.">
+        <div className="flex flex-wrap items-stretch gap-2">
+          <select
+            value={metodo}
+            onChange={(e) => {
+              const m = e.target.value as Metodo;
+              setMetodo(m);
+              setAba(m === "GET" ? "parametros" : m === "DELETE" ? "opcoes" : "corpo");
+            }}
+            className={`${campo} w-auto font-mono font-bold ${COR_METODO[metodo]}`}
+            aria-label="Método"
+          >
+            <option value="GET">GET</option>
+            <option value="POST">POST</option>
+            <option value="PUT">PUT</option>
+            <option value="DELETE">DELETE</option>
+          </select>
+          {variasBases && (
+            <select
+              value={base}
+              onChange={(e) => (metodo === "GET" ? setBaseConsulta : setBaseEnvio)(e.target.value)}
+              className={`${campo} w-auto`}
+              aria-label={metodo === "GET" ? "Base de consulta" : "Base de envio"}
+            >
+              {status?.bases.map((b) => (
+                <option key={b.nome} value={b.nome}>
+                  {metodo === "GET" ? "de: " : "para: "}
+                  {b.nome}
+                </option>
+              ))}
+            </select>
+          )}
+          <input
+            value={caminho}
+            onChange={(e) => setCaminhoManual(e.target.value)}
+            className={`${campo} min-w-[16rem] flex-1 font-mono text-xs`}
+            aria-label="Caminho no RM"
+          />
+          {ocupado ? (
+            <button
+              onClick={() => {
+                cancelarRef.current = true;
+                setParando(true);
+              }}
+              disabled={parando}
+              className={estilo.botaoPerigo}
+            >
+              {parando ? "Parando..." : "Parar"}
+            </button>
+          ) : (
+            <button
+              onClick={executar}
+              disabled={!podeExecutar}
+              className={metodo === "DELETE" ? estilo.botaoPerigo : estilo.botao}
+            >
+              {textoBotao}
+            </button>
+          )}
+        </div>
+        <div className="mt-1 flex flex-wrap gap-3 text-xs text-muted">
+          {pendencia && <span>{pendencia}</span>}
+          {caminhoManual !== null && (
+            <button onClick={() => setCaminhoManual(null)} className="underline">
+              voltar ao caminho automático
+            </button>
+          )}
+        </div>
+
+        <div className="mt-3 grid gap-3 sm:grid-cols-3">
+          <label className="flex flex-col gap-1">
+            <span className={rotulo}>DataServer</span>
+            <input
+              value={dataserver}
+              onChange={(e) => {
+                setDataserver(e.target.value.trim());
+                setCaminhoManual(null);
+              }}
+              disabled={dataserverFixo}
+              placeholder="nome em /rmsrestdataserver/rest/<NOME>"
+              className={`${campo} font-mono text-xs`}
+            />
+          </label>
+          <label className="flex flex-col gap-1">
+            <span className={rotulo}>Campo(s) chave</span>
+            <input
+              value={campoChave}
+              onChange={(e) => setCampoChave(e.target.value)}
+              placeholder="ex.: CODCOLIGADA,CODEVENTO"
+              className={`${campo} font-mono text-xs`}
+            />
+          </label>
+          {(metodo === "GET" || metodo === "DELETE") && (
+            <label className="flex flex-col gap-1">
+              <span className={rotulo}>Chave {metodo === "GET" ? "(opcional: um registro)" : "(obrigatória)"}</span>
+              <input
+                value={chave}
+                onChange={(e) => {
+                  setChave(e.target.value);
+                  setCaminhoManual(null);
+                }}
+                placeholder="ex.: maria.silva ou 1$_$1"
+                className={`${campo} font-mono text-xs`}
+              />
+            </label>
+          )}
+        </div>
+
+        {/* Abas */}
+        <div className="mt-5 flex gap-1 border-b border-line text-xs" role="tablist">
+          {(
+            [
+              ["corpo", `Corpo${registros.length ? ` · ${registros.length}` : ""}`],
+              ["parametros", "Parâmetros (GET)"],
+              ["opcoes", "Opções de envio"],
+            ] as const
+          ).map(([id, texto]) => (
+            <button
+              key={id}
+              role="tab"
+              aria-selected={aba === id}
+              onClick={() => setAba(id)}
+              className={`-mb-px border-b-2 px-3 py-2 font-medium transition ${
+                aba === id ? "border-action text-ink" : "border-transparent text-muted hover:text-ink"
+              }`}
+            >
+              {texto}
+            </button>
+          ))}
+        </div>
+
+        {aba === "corpo" && (
+          <div className="mt-3">
+            <div className="flex flex-wrap gap-2">
+              <label className={`${botaoSec} cursor-pointer`}>
+                Anexar arquivos .json
+                <input
+                  ref={arquivoRef}
+                  type="file"
+                  accept=".json,application/json"
+                  multiple
+                  className="hidden"
+                  onChange={(e) => anexarArquivos(e.target.files)}
+                />
+              </label>
+              <button onClick={() => !leitura.erro && setCorpo(textoEnvelope(registros))} disabled={!!leitura.erro || !corpo} className={botaoSec}>
+                Formatar (padrão do GET)
+              </button>
+              <button onClick={() => baixarJson(corpo, `${nomeArquivo}.json`)} disabled={!corpo} className={botaoSec}>
+                Baixar corpo
+              </button>
+              <button onClick={() => setCorpo("")} disabled={!corpo} className={botaoSec}>
+                Limpar
+              </button>
+            </div>
+            <textarea
+              value={corpo}
+              onChange={(e) => setCorpo(e.target.value)}
+              rows={12}
+              spellCheck={false}
+              placeholder={'Cole o JSON no formato do GET: {"messages": [], "length": 1, "data": [ {...} ]}\nou anexe arquivos .json, ou faça um GET e clique "Usar como corpo".'}
+              className={`${campo} mt-2 font-mono text-xs leading-relaxed`}
+            />
+            {leitura.erro && <p className="mt-1 text-xs text-red-600 dark:text-red-300">{leitura.erro}</p>}
+
+            {registros.length > 0 && (
+              <div className="mt-3">
+                <div className="flex flex-wrap items-center gap-3 text-xs text-muted">
+                  <span>
+                    <strong className="text-ink">{selecionados.size}</strong> de {registros.length} selecionado(s)
+                  </span>
+                  <button onClick={() => setSelecionados(new Set(registros.map((_, i) => i)))} className="underline hover:text-ink">
+                    todos
+                  </button>
+                  <button onClick={() => setSelecionados(new Set())} className="underline hover:text-ink">
+                    nenhum
+                  </button>
+                </div>
+                <div className="mt-1 max-h-56 overflow-auto rounded-lg border border-line">
+                  <table className="w-full text-left text-xs">
+                    <tbody className="divide-y divide-line">
+                      {registros.slice(0, 500).map((r, i) => (
+                        <tr key={i} className={selecionados.has(i) ? "bg-surface" : "bg-paper opacity-70"}>
+                          <td className="w-8 px-2 py-1">
+                            <input
+                              type="checkbox"
+                              checked={selecionados.has(i)}
+                              onChange={(e) =>
+                                setSelecionados((s) => {
+                                  const n = new Set(s);
+                                  if (e.target.checked) n.add(i);
+                                  else n.delete(i);
+                                  return n;
+                                })
+                              }
+                              aria-label={`Selecionar registro ${i + 1}`}
+                            />
+                          </td>
+                          <td className="w-10 px-2 py-1 font-mono text-muted">{i + 1}</td>
+                          <td className="px-2 py-1 font-mono text-ink">{chaveDoRegistro(r, campoChave) || "—"}</td>
+                          <td className="px-2 py-1 text-ink">{descricaoDoRegistro(r)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            )}
+
+            {permitirTrocarColigada && registros.length > 0 && (
+              <div className="mt-3 flex flex-wrap items-end gap-3 rounded-lg border border-line bg-paper p-3 text-xs">
+                <label className="flex flex-col gap-1">
+                  <span className={rotulo}>Trocar para a coligada</span>
+                  <input value={coligadaNova} onChange={(e) => setColigadaNova(e.target.value.replace(/\D/g, ""))} className={`${campo} w-24`} />
+                </label>
+                <label className="flex items-center gap-2 text-ink">
+                  <input type="checkbox" checked={tambemContas} onChange={(e) => setTambemContas(e.target.checked)} />
+                  também a coligada das contas (CODCOLCONTA)
+                </label>
+                <button onClick={aplicarColigada} disabled={!coligadaNova} className={botaoSec}>
+                  Aplicar em todos os registros
                 </button>
               </div>
-              <div className="mt-1 max-h-56 overflow-auto rounded-md border border-line">
+            )}
+          </div>
+        )}
+
+        {aba === "parametros" && (
+          <div className="mt-3">
+            <textarea
+              value={parametros}
+              onChange={(e) => setParametros(e.target.value)}
+              rows={3}
+              placeholder={"um por linha, nome=valor\nfilter=CODCOLIGADA = 1"}
+              className={`${campo} font-mono text-xs`}
+            />
+            <label className="mt-2 flex items-center gap-2 text-xs text-ink">
+              <input type="checkbox" checked={trazerCompleto} onChange={(e) => setTrazerCompleto(e.target.checked)} />
+              Trazer completo, com as tabelas filhas (um GET por registro, até {MAX_GET_COMPLETO}
+              {suportaVarias ? `, ${PARALELO} ao mesmo tempo` : ""})
+            </label>
+          </div>
+        )}
+
+        {aba === "opcoes" && (
+          <div className="mt-3 grid gap-2 text-xs text-ink">
+            <label className="flex flex-wrap items-center gap-2">
+              Em POST, se o registro já existir no RM:
+              <select
+                value={conectorAntigo ? "erro" : seExistir}
+                onChange={(e) => setSeExistir(e.target.value as SeExistir)}
+                disabled={conectorAntigo}
+                className={`${campo} w-auto py-1 text-xs`}
+              >
+                <option value="pular">pular (não envia)</option>
+                <option value="alterar">alterar (envia PUT)</option>
+                <option value="erro">enviar POST mesmo assim</option>
+              </select>
+            </label>
+            <label className="flex items-center gap-2">
+              <input type="checkbox" checked={soPrimeiro} onChange={(e) => setSoPrimeiro(e.target.checked)} />
+              Enviar só o primeiro selecionado (teste)
+            </label>
+            <label className="flex items-center gap-2">
+              <input type="checkbox" checked={pararNoErro} onChange={(e) => setPararNoErro(e.target.checked)} />
+              Parar no primeiro erro (envia um por vez)
+            </label>
+            <label className="flex items-center gap-2">
+              <input type="checkbox" checked={removerNulos} onChange={(e) => setRemoverNulos(e.target.checked)} />
+              Não enviar campos vazios (null) -- num PUT, null apaga o valor que está no RM
+            </label>
+            <label className="flex items-center gap-2">
+              <input type="checkbox" checked={manterId} onChange={(e) => setManterId(e.target.checked)} />
+              Enviar &quot;id&quot; e &quot;parent_id&quot; do GET (normalmente não precisa)
+            </label>
+            {campoSenha && (
+              <div className="rounded-lg border border-line bg-paper p-3">
+                <label className="flex flex-wrap items-center gap-2">
+                  Senha inicial para usuários novos (inclusão):
+                  <input
+                    type="password"
+                    value={senhaInicial}
+                    onChange={(e) => setSenhaInicial(e.target.value)}
+                    autoComplete="new-password"
+                    className={`${campo} w-48 py-1 text-xs`}
+                  />
+                </label>
+                <p className="mt-1 text-muted">
+                  O RM exige {campoSenha} para incluir. Vale para quem vier sem {campoSenha} no JSON; fica só na memória desta
+                  aba. A senha <strong>nunca</strong> vai numa alteração (PUT), então alterar não troca a senha de ninguém.
+                </p>
+              </div>
+            )}
+            {camposNaoEnviar.length > 0 && <p className="text-muted">Nunca enviados: {camposNaoEnviar.join(", ")}.</p>}
+            {previa && (
+              <details>
+                <summary className="cursor-pointer text-muted">Ver como o primeiro registro vai ser enviado (corpo para o Postman)</summary>
+                <p className="mt-1 text-muted">
+                  Um registro por chamada, só este corpo. PUT vai em{" "}
+                  <code>
+                    {raiz}/{chaveNaUrl(chaveDoRegistro(enviar[0]?.r ?? {}, campoChave) || "<chave>")}
+                  </code>
+                  .
+                </p>
+                <pre className="mt-1 max-h-64 overflow-auto rounded-lg border border-line bg-paper p-2 font-mono text-[11px]">{previa}</pre>
+                <button onClick={() => copiar(previa, "previa")} className={`${botaoSec} mt-1`}>
+                  {copiado === "previa" ? "Copiado!" : "Copiar corpo"}
+                </button>
+              </details>
+            )}
+          </div>
+        )}
+      </Secao>
+
+      {erro && (
+        <Aviso tipo="erro">
+          {erro}
+          {!status && modoLocal && (
+            <button onClick={() => conectar()} className={`${botaoSec} ml-2`}>
+              Reconectar
+            </button>
+          )}
+        </Aviso>
+      )}
+
+      {/* ================================================================ 3. Resultado */}
+      {(progresso || resposta || lote) && (
+        <Secao numero={numerar ? 3 : undefined} titulo="Resultado">
+          {progresso && (
+            <div className="mb-3">
+              <BarraProgresso feitos={progresso.feitos} total={progresso.total} rotulo={progresso.rotulo} />
+              {parando && <p className="mt-1 text-xs text-muted">Parando depois do pacote atual...</p>}
+            </div>
+          )}
+
+          {resposta && (
+            <div>
+              <div className="flex flex-wrap items-center gap-2 text-sm">
+                <Selo tipo={resposta.ok ? "ok" : "erro"}>{resposta.status ? `HTTP ${resposta.status}` : "Falhou"}</Selo>
+                {resposta.tempo_ms !== undefined && <span className="text-xs text-muted">{resposta.tempo_ms} ms</span>}
+                {resposta.ok && resposta.corpo !== undefined && extrairRegistros(resposta.corpo).length > 0 && (
+                  <>
+                    <span className="text-xs text-muted">{extrairRegistros(resposta.corpo).length} registro(s)</span>
+                    <button onClick={() => usarResposta(false)} className={`${estilo.botao} ml-auto py-1.5 text-xs`}>
+                      Usar como corpo (para enviar)
+                    </button>
+                    <button onClick={() => usarResposta(true)} className={botaoSec}>
+                      Anexar ao corpo
+                    </button>
+                  </>
+                )}
+                {resposta.corpo !== undefined && (
+                  <>
+                    <button onClick={() => copiar(textoResposta(resposta.corpo), "resp")} className={`${botaoSec} ${resposta.ok ? "" : "ml-auto"}`}>
+                      {copiado === "resp" ? "Copiado!" : "Copiar"}
+                    </button>
+                    <button onClick={() => baixarJson(textoResposta(resposta.corpo), `${nomeArquivo}_resposta.json`)} className={botaoSec}>
+                      Baixar
+                    </button>
+                  </>
+                )}
+              </div>
+              {(resposta.erro || !resposta.ok) && (
+                <Aviso tipo="erro" className="mt-2">
+                  {resposta.erro ?? (mensagemDoRm(resposta.corpo) || resposta.dica)}
+                  {resposta.como_corrigir && <span className="block">Como corrigir: {resposta.como_corrigir}</span>}
+                </Aviso>
+              )}
+              {resposta.corpo !== undefined && (
+                <pre className="mt-2 max-h-96 overflow-auto rounded-lg border border-line bg-paper p-3 font-mono text-xs text-ink">
+                  {textoResposta(resposta.corpo)}
+                </pre>
+              )}
+              {resposta.truncado && <p className="mt-1 text-xs text-muted">Resposta grande: mostrando só o começo.</p>}
+            </div>
+          )}
+
+          {lote && (
+            <div>
+              <div className="grid gap-2 sm:grid-cols-4">
+                {[
+                  ["Com sucesso", lote.sucesso - lote.pulados, "text-emerald-700 dark:text-emerald-300"],
+                  ["Pulados (já existiam)", lote.pulados, "text-muted"],
+                  ["Com erro", lote.falhas, lote.falhas ? "text-red-700 dark:text-red-300" : "text-muted"],
+                  ["Tempo", `${lote.segundos.toFixed(1)} s`, "text-ink"],
+                ].map(([titulo, valor, cor]) => (
+                  <div key={titulo as string} className="rounded-lg border border-line bg-paper p-3">
+                    <p className="text-[11px] text-muted">{titulo}</p>
+                    <p className={`font-display text-2xl font-bold ${cor}`}>{valor}</p>
+                  </div>
+                ))}
+              </div>
+              {lote.interrompido && (
+                <Aviso tipo="atencao" className="mt-2">
+                  O envio parou antes do fim ({lote.itens.length} de {lote.total}). O que deu certo saiu da seleção: clique de
+                  novo para mandar o restante.
+                </Aviso>
+              )}
+              {!lote.interrompido && selecionados.size > 0 && lote.sucesso > 0 && (
+                <p className="mt-2 text-xs text-muted">
+                  Os enviados com sucesso saíram da seleção: o próximo clique manda os outros {selecionados.size}.
+                </p>
+              )}
+              <div className="mt-3 max-h-80 overflow-auto rounded-lg border border-line">
                 <table className="w-full text-left text-xs">
+                  <thead className="sticky top-0 bg-paper text-muted">
+                    <tr>
+                      <th className="px-3 py-2">#</th>
+                      <th className="px-3 py-2">Registro</th>
+                      <th className="px-3 py-2">HTTP</th>
+                      <th className="px-3 py-2">Resultado</th>
+                    </tr>
+                  </thead>
                   <tbody className="divide-y divide-line">
-                    {registros.slice(0, 500).map((r, i) => (
-                      <tr key={i} className="bg-paper">
-                        <td className="w-8 px-2 py-1">
-                          <input
-                            type="checkbox"
-                            checked={selecionados.has(i)}
-                            onChange={(e) =>
-                              setSelecionados((s) => {
-                                const n = new Set(s);
-                                if (e.target.checked) n.add(i);
-                                else n.delete(i);
-                                return n;
-                              })
-                            }
-                            aria-label={`Selecionar registro ${i + 1}`}
-                          />
+                    {lote.itens.map((it) => (
+                      <tr key={it.indice}>
+                        <td className="px-3 py-2 font-mono">{it.indice}</td>
+                        <td className="px-3 py-2 font-mono">
+                          {it.chave ?? (chaveDoRegistro(registros[it.indice - 1] ?? {}, campoChave) || "—")}
                         </td>
-                        <td className="w-10 px-2 py-1 font-mono text-muted">{i + 1}</td>
-                        <td className="px-2 py-1 font-mono text-ink">{chaveDoRegistro(r, campoChave) || "—"}</td>
-                        <td className="px-2 py-1 text-ink">{descricaoDoRegistro(r)}</td>
+                        <td className="px-3 py-2 font-mono">{it.status ?? "—"}</td>
+                        <td className={`px-3 py-2 ${it.ok ? "text-emerald-700 dark:text-emerald-300" : "text-red-700 dark:text-red-300"}`}>
+                          {it.ok
+                            ? ACAO[it.acao ?? ""] ?? "OK"
+                            : [it.erro, it.como_corrigir, mensagemDoRm(it.resposta), it.dica].filter(Boolean).join(" — ")}
+                        </td>
                       </tr>
                     ))}
                   </tbody>
@@ -1038,202 +1397,7 @@ export function PostmanRm({
               </div>
             </div>
           )}
-
-          {permitirTrocarColigada && registros.length > 0 && (
-            <div className="mt-3 flex flex-wrap items-end gap-3 rounded-md border border-line bg-paper p-3 text-xs">
-              <label className="flex flex-col gap-1">
-                <span className={rotulo}>Trocar para a coligada</span>
-                <input
-                  value={coligadaNova}
-                  onChange={(e) => setColigadaNova(e.target.value.replace(/\D/g, ""))}
-                  className={`${campo} w-24`}
-                />
-              </label>
-              <label className="flex items-center gap-2 text-ink">
-                <input type="checkbox" checked={tambemContas} onChange={(e) => setTambemContas(e.target.checked)} />
-                também a coligada das contas (CODCOLCONTA)
-              </label>
-              <button onClick={aplicarColigada} disabled={!coligadaNova} className={botaoSec}>
-                Aplicar em todos os registros
-              </button>
-            </div>
-          )}
-        </div>
-      )}
-
-      {aba === "parametros" && (
-        <div className="mt-3">
-          <textarea
-            value={parametros}
-            onChange={(e) => setParametros(e.target.value)}
-            rows={3}
-            placeholder={"um por linha, nome=valor\nfilter=CODCOLIGADA = 1"}
-            className={`${campo} font-mono text-xs`}
-          />
-          <label className="mt-2 flex items-center gap-2 text-xs text-ink">
-            <input type="checkbox" checked={trazerCompleto} onChange={(e) => setTrazerCompleto(e.target.checked)} />
-            Trazer completo, com as tabelas filhas (um GET por registro, até {MAX_GET_COMPLETO})
-          </label>
-        </div>
-      )}
-
-      {aba === "opcoes" && (
-        <div className="mt-3 grid gap-2 text-xs text-ink">
-          <label className="flex flex-wrap items-center gap-2">
-            Em POST, se o registro já existir no RM:
-            <select
-              value={conectorAntigo ? "erro" : seExistir}
-              onChange={(e) => setSeExistir(e.target.value as SeExistir)}
-              disabled={conectorAntigo}
-              className={`${campo} w-auto py-1 text-xs`}
-            >
-              <option value="pular">pular (não envia)</option>
-              <option value="alterar">alterar (envia PUT)</option>
-              <option value="erro">enviar POST mesmo assim</option>
-            </select>
-          </label>
-          <label className="flex items-center gap-2">
-            <input type="checkbox" checked={soPrimeiro} onChange={(e) => setSoPrimeiro(e.target.checked)} />
-            Enviar só o primeiro selecionado (teste)
-          </label>
-          <label className="flex items-center gap-2">
-            <input type="checkbox" checked={pararNoErro} onChange={(e) => setPararNoErro(e.target.checked)} />
-            Parar no primeiro erro
-          </label>
-          <label className="flex items-center gap-2">
-            <input type="checkbox" checked={removerNulos} onChange={(e) => setRemoverNulos(e.target.checked)} />
-            Não enviar campos vazios (null) -- num PUT, null apaga o valor que está no RM
-          </label>
-          <label className="flex items-center gap-2">
-            <input type="checkbox" checked={manterId} onChange={(e) => setManterId(e.target.checked)} />
-            Enviar &quot;id&quot; e &quot;parent_id&quot; do GET (normalmente não precisa)
-          </label>
-          {camposNaoEnviar.length > 0 && (
-            <p className="text-muted">Nunca enviados: {camposNaoEnviar.join(", ")}.</p>
-          )}
-          {previa && (
-            <details>
-              <summary className="cursor-pointer text-muted">
-                Ver como o primeiro registro vai ser enviado (corpo para usar no Postman)
-              </summary>
-              <p className="mt-1 text-muted">
-                No Postman: um registro por chamada, só este corpo (sem &quot;messages&quot;/&quot;data&quot;, sem id, sem
-                null, sem SENHA). PUT vai em{" "}
-                <code>
-                  {raiz}/{chaveNaUrl(chaveDoRegistro(enviar[0]?.r ?? {}, campoChave) || "<chave>")}
-                </code>
-                .
-              </p>
-              <pre className="mt-1 max-h-64 overflow-auto rounded-md border border-line bg-paper p-2 font-mono text-[11px]">{previa}</pre>
-              <button onClick={() => copiar(previa, "previa")} className={`${botaoSec} mt-1`}>
-                {copiado === "previa" ? "Copiado!" : "Copiar corpo"}
-              </button>
-            </details>
-          )}
-        </div>
-      )}
-
-      {erro && (
-        <p className="mt-3 rounded-md border border-red-300 bg-red-50 px-3 py-2 text-xs text-red-700 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-300">
-          {erro}
-        </p>
-      )}
-
-      {/* --- Resposta ------------------------------------------------------ */}
-      {resposta && (
-        <div className="mt-4 rounded-md border border-line bg-paper p-3">
-          <div className="flex flex-wrap items-center gap-2 text-sm">
-            <span
-              className={`rounded-full px-2 py-0.5 text-xs font-medium ${
-                resposta.ok
-                  ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300"
-                  : "bg-red-100 text-red-800 dark:bg-red-500/15 dark:text-red-300"
-              }`}
-            >
-              {resposta.status ? `HTTP ${resposta.status}` : "Falhou"}
-            </span>
-            {resposta.tempo_ms !== undefined && <span className="text-xs text-muted">{resposta.tempo_ms} ms</span>}
-            {resposta.ok && resposta.corpo !== undefined && extrairRegistros(resposta.corpo).length > 0 && (
-              <>
-                <span className="text-xs text-muted">{extrairRegistros(resposta.corpo).length} registro(s)</span>
-                <button onClick={() => usarResposta(false)} className={`${botaoSec} ml-auto`}>
-                  Usar como corpo (para enviar)
-                </button>
-                <button onClick={() => usarResposta(true)} className={botaoSec}>
-                  Anexar ao corpo
-                </button>
-              </>
-            )}
-            {resposta.corpo !== undefined && (
-              <>
-                <button
-                  onClick={() => copiar(textoResposta(resposta.corpo), "resp")}
-                  className={`${botaoSec} ${resposta.ok ? "" : "ml-auto"}`}
-                >
-                  {copiado === "resp" ? "Copiado!" : "Copiar"}
-                </button>
-                <button onClick={() => baixarJson(textoResposta(resposta.corpo), `${nomeArquivo}_resposta.json`)} className={botaoSec}>
-                  Baixar
-                </button>
-              </>
-            )}
-          </div>
-          {(resposta.erro || !resposta.ok) && (
-            <p className="mt-2 text-sm text-ink">
-              {resposta.erro ?? (mensagemDoRm(resposta.corpo) || resposta.dica)}
-              {resposta.como_corrigir && <span className="block text-muted">Como corrigir: {resposta.como_corrigir}</span>}
-            </p>
-          )}
-          {resposta.corpo !== undefined && (
-            <pre className="mt-2 max-h-96 overflow-auto rounded-md border border-line bg-surface p-2 font-mono text-xs text-ink">
-              {textoResposta(resposta.corpo)}
-            </pre>
-          )}
-          {resposta.truncado && <p className="mt-1 text-xs text-muted">Resposta grande: mostrando só o começo.</p>}
-        </div>
-      )}
-
-      {lote && (
-        <div className="mt-4">
-          <p className="text-sm text-ink">
-            <strong>{lote.sucesso}</strong> de {lote.total} com sucesso
-            {lote.pulados > 0 && <span className="text-muted"> · {lote.pulados} pulado(s) por já existir</span>}
-            {lote.falhas > 0 && <span className="text-red-600 dark:text-red-300"> · {lote.falhas} com erro</span>}
-          </p>
-          {selecionados.size > 0 && lote.sucesso > 0 && (
-            <p className="mt-1 text-xs text-muted">
-              Os enviados com sucesso saíram da seleção: o próximo clique manda os outros {selecionados.size}.
-            </p>
-          )}
-          <div className="mt-2 max-h-72 overflow-auto rounded-md border border-line">
-            <table className="w-full text-left text-xs">
-              <thead className="bg-paper text-muted">
-                <tr>
-                  <th className="px-3 py-2">#</th>
-                  <th className="px-3 py-2">Registro</th>
-                  <th className="px-3 py-2">HTTP</th>
-                  <th className="px-3 py-2">Resultado</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-line">
-                {lote.itens.map((it) => (
-                  <tr key={it.indice}>
-                    <td className="px-3 py-2 font-mono">{it.indice}</td>
-                    <td className="px-3 py-2 font-mono">
-                      {it.chave ?? (chaveDoRegistro(registros[it.indice - 1] ?? {}, campoChave) || "—")}
-                    </td>
-                    <td className="px-3 py-2 font-mono">{it.status ?? "—"}</td>
-                    <td className={`px-3 py-2 ${it.ok ? "text-emerald-700 dark:text-emerald-300" : "text-red-700 dark:text-red-300"}`}>
-                      {it.ok
-                        ? ACAO[it.acao ?? ""] ?? "OK"
-                        : [it.erro, it.como_corrigir, mensagemDoRm(it.resposta), it.dica].filter(Boolean).join(" — ")}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
+        </Secao>
       )}
     </div>
   );

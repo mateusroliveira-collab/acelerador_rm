@@ -9,6 +9,7 @@ import json
 import socket
 import sys
 import threading
+import time
 import urllib.error
 import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -29,6 +30,7 @@ SENHA = "s3nh@-secreta"
 
 class _RmFalso(BaseHTTPRequestHandler):
     recebidos: list = []
+    instavel = 0
 
     def log_message(self, *a):
         pass
@@ -40,7 +42,15 @@ class _RmFalso(BaseHTTPRequestHandler):
             "metodo": self.command, "caminho": self.path,
             "auth": self.headers.get("Authorization"), "corpo": json.loads(corpo) if corpo else None,
         })
-        if "ruim" in self.path or (corpo and b'"ruim"' in corpo):
+        if "/instavel" in self.path:
+            _RmFalso.instavel += 1
+            status, resp = (503, {"message": "ocupado"}) if _RmFalso.instavel == 1 else (200, {"data": [{"ok": 1}]})
+        elif "/lento" in self.path or (corpo and b'"lento"' in corpo):
+            time.sleep(0.3)
+            status, resp = 200, {"data": [{"ok": 1}]}
+        elif "/erro-negocio" in self.path:
+            status, resp = 200, {"messages": [{"code": "0007", "type": "error", "detail": "x"}], "data": None}
+        elif "ruim" in self.path or (corpo and b'"ruim"' in corpo):
             status, resp = 500, {"message": "Campo CODACESSO inválido"}
         elif self.path.endswith("/naoexiste"):
             status, resp = 404, {"message": "Registro não encontrado"}
@@ -65,6 +75,7 @@ def _subir(servidor):
 @pytest.fixture()
 def ambiente():
     _RmFalso.recebidos = []
+    _RmFalso.instavel = 0
     rm = _subir(ThreadingHTTPServer(("127.0.0.1", 0), _RmFalso))
     cfg = conector.Config(rm=f"http://127.0.0.1:{rm.server_address[1]}", token="ABCD1234",
                           origens=(ORIGEM,), timeout=5, detectar_local=False)
@@ -644,3 +655,106 @@ def test_main_sem_bases_e_aceito_e_bases_guardadas_entram(tmp_path, monkeypatch)
     assert criado["cfg"].lista_bases() == {"local": "http://localhost:8051", "guardada": "https://rm-cliente:8051"}
     assert criado["cfg"].site == conector.SITE_PADRAO
     assert conector.main(["--sem-navegador", "--site", ""], arq) == 2  # sem --rm também abre
+
+
+def test_senha_vai_so_na_inclusao_nunca_no_put(ambiente):
+    _, base = ambiente
+    regs = [{"CODUSUARIO": "ana", "SENHA": "inicial"}, {"CODUSUARIO": "naoexiste", "SENHA": "inicial"}]
+    pedido = {"metodo": "POST", "caminho": DS, "campo_chave": "CODUSUARIO", "usuario": "u", "senha": SENHA,
+              "registros": regs, "se_existir": "alterar", "campos_so_inclusao": ["SENHA"]}
+    _, _, r = _chamar(base, LOTE, pedido)
+    assert [x["acao"] for x in r["resultados"]] == ["alterado", "incluido"]
+    enviados = {(x["metodo"], x["caminho"]): x["corpo"] for x in _RmFalso.recebidos if x["metodo"] != "GET"}
+    assert "SENHA" not in enviados[("PUT", f"{DS}/ana")]  # ana já existia: alterada SEM trocar a senha
+    assert enviados[("POST", DS)]["SENHA"] == "inicial"  # usuário novo: vai com a senha
+
+    _RmFalso.recebidos.clear()
+    _chamar(base, LOTE, {**pedido, "metodo": "PUT", "se_existir": None})
+    assert all("SENHA" not in x["corpo"] for x in _RmFalso.recebidos)
+
+
+# --- 2.1: desempenho e robustez -------------------------------------------------------
+
+def test_lote_em_paralelo_e_mais_rapido_e_mantem_a_ordem(ambiente):
+    cfg, base = ambiente
+    regs = [{"CODUSUARIO": f"u{i}", "NOME": "lento"} for i in range(8)]
+    pedido = {"metodo": "POST", "caminho": DS, "usuario": "u", "senha": SENHA, "registros": regs}
+    t = time.monotonic()
+    _, _, um = _chamar(base, LOTE, {**pedido, "paralelo": 1})
+    sequencial = time.monotonic() - t
+    t = time.monotonic()
+    _, _, quatro = _chamar(base, LOTE, {**pedido, "paralelo": 4})
+    paralelo = time.monotonic() - t
+    assert um["sucesso"] == quatro["sucesso"] == 8
+    assert [r["indice"] for r in quatro["resultados"]] == list(range(1, 9))  # ordem preservada
+    assert paralelo < sequencial / 2  # 8 x 0,3 s em sequência vs. 4 ao mesmo tempo
+
+
+def test_parar_no_erro_continua_um_por_vez(ambiente):
+    _, base = ambiente
+    regs = [{"CODUSUARIO": "a"}, {"CODUSUARIO": "ruim"}, {"CODUSUARIO": "c"}, {"CODUSUARIO": "d"}]
+    _, _, r = _chamar(base, LOTE, {"metodo": "POST", "caminho": DS, "usuario": "u", "senha": SENHA,
+                                   "registros": regs, "parar_no_erro": True, "paralelo": 8})
+    assert (r["enviados"], r["nao_enviados"]) == (2, 2)
+
+
+def test_consulta_tenta_de_novo_quando_o_rm_esta_ocupado(ambiente):
+    _, base = ambiente
+    _, _, r = _chamar(base, "/rm", {"metodo": "GET", "caminho": "/rmsrestdataserver/rest/instavel",
+                                    "usuario": "u", "senha": SENHA})
+    assert r["ok"] and r["status"] == 200 and _RmFalso.instavel == 2
+
+
+def test_inclusao_nao_e_repetida(ambiente):
+    _, base = ambiente
+    _, _, r = _chamar(base, "/rm", {"metodo": "POST", "caminho": "/rmsrestdataserver/rest/instavel",
+                                    "corpo": {"x": 1}, "usuario": "u", "senha": SENHA})
+    assert r["status"] == 503 and _RmFalso.instavel == 1  # POST não é repetido (evita duplicar)
+
+
+def test_http_200_com_erro_do_rm_nao_conta_como_sucesso(ambiente):
+    _, base = ambiente
+    _, _, r = _chamar(base, "/rm", {"metodo": "GET", "caminho": "/rmsrestdataserver/rest/erro-negocio",
+                                    "usuario": "u", "senha": SENHA})
+    assert r["status"] == 200 and r["ok"] is False
+
+
+def test_varias_consultas_ao_mesmo_tempo(ambiente):
+    _, base = ambiente
+    chamadas = [{"caminho": f"/rmsrestdataserver/rest/CtbEvento/1$_${i}"} for i in range(1, 6)] + \
+               [{"caminho": "/rmsrestdataserver/rest/X/naoexiste"}, {"caminho": "//fora"}]
+    status, _, r = _chamar(base, "/rm/varios", {"chamadas": chamadas, "usuario": "u", "senha": SENHA})
+    assert status == 200 and r["total"] == 7 and r["sucesso"] == 5
+    assert [x["indice"] for x in r["resultados"]] == list(range(1, 8))
+    assert r["resultados"][5]["status"] == 404 and "erro" in r["resultados"][6]
+    assert _chamar(base, "/rm/varios", {"chamadas": [], "usuario": "u", "senha": SENHA})[0] == 400
+
+
+def test_conexao_com_o_rm_e_reaproveitada():
+    """Servidor HTTP/1.1 que mantém a conexão: várias chamadas, uma conexão só."""
+    conexoes = set()
+
+    class RmKeepAlive(BaseHTTPRequestHandler):
+        protocol_version = "HTTP/1.1"
+
+        def log_message(self, *a):
+            pass
+
+        def do_GET(self):
+            conexoes.add(self.client_address)
+            dados = b'{"data": []}'
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(dados)))
+            self.end_headers()
+            self.wfile.write(dados)
+
+    rm = _subir(ThreadingHTTPServer(("127.0.0.1", 0), RmKeepAlive))
+    try:
+        cfg = conector.Config(rm=f"http://127.0.0.1:{rm.server_address[1]}", token="X", timeout=5,
+                              detectar_local=False)
+        for _ in range(5):
+            assert conector.chamar_rm(cfg, "GET", "/rmsrestdataserver/rest/X", "u", "s")["ok"]
+        assert len(conexoes) == 1
+    finally:
+        rm.shutdown()

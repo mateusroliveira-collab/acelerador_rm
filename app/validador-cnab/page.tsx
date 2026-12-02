@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Header } from "../components/Header";
+import { PaginaFerramenta } from "../components/ui";
 import { baixarBlob } from "../lib/download";
 
 type ErroValidacao = {
@@ -142,15 +142,10 @@ export default function ValidadorCnabPage() {
   const avisosParaMostrar = resultado?.avisos ?? [];
 
   return (
-    <main className="min-h-screen px-6 py-12 md:px-12 lg:px-20">
-      <div className="mx-auto max-w-4xl">
-        <Header />
-        <h1 className="mt-6 font-display text-4xl font-bold text-ink md:text-5xl">
-          Validador de CNAB e Registro Online
-        </h1>
-        <p className="mt-3 max-w-xl text-muted">
-          Diagnóstico cirúrgico para arquivos de remessa/retorno (240 e 400) e Registro Online via API.
-        </p>
+    <PaginaFerramenta
+      titulo="Validador de CNAB e Registro Online" largura="4xl"
+      descricao="Diagnóstico cirúrgico para arquivos de remessa/retorno (240 e 400) e Registro Online via API."
+    >
 
         {/* Seletor de Tipo */}
         <div className="mt-10 flex flex-wrap gap-3">
@@ -325,8 +320,7 @@ export default function ValidadorCnabPage() {
             ))}
           </div>
         )}
-      </div>
-    </main>
+    </PaginaFerramenta>
   );
 }
 

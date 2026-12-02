@@ -54,6 +54,7 @@ from __future__ import annotations
 import argparse
 import base64
 import concurrent.futures
+import http.client
 import json
 import os
 import secrets
@@ -70,13 +71,18 @@ from dataclasses import dataclass, field
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-VERSAO = "2.0.0"
+VERSAO = "2.1.0"
 PORTA_PADRAO = 8765
 PREFIXOS_PERMITIDOS = ("/rmsrestdataserver/", "/api/")
 METODOS = ("GET", "POST", "PUT", "DELETE")
 MAX_CORPO_ENTRADA = 5_000_000  # bytes que a tela pode mandar numa chamada
 MAX_CORPO_RESPOSTA = 2_000_000  # bytes da resposta do RM devolvidos à tela
 MAX_REGISTROS_LOTE = 500
+PARALELO_PADRAO = 4  # chamadas simultâneas ao RM num lote (sem sobrecarregar o servidor)
+PARALELO_MAXIMO = 8
+TENTATIVAS = 3  # consultas e alterações: tenta de novo em falha passageira (inclusão não repete)
+STATUS_PASSAGEIROS = (502, 503, 504)
+MAX_CHAMADAS_VARIAS = 300
 SEPARADOR_CHAVE = "$_$"  # chave composta no REST do RM (ex.: CODCOLIGADA$_$CODEVENTO = "1$_$1")
 SE_EXISTIR = ("erro", "pular", "alterar")
 SITE_PADRAO = "https://acelerador-rm.vercel.app"
@@ -295,6 +301,60 @@ DICAS_HTTP = {
 }
 
 
+_conexoes = threading.local()  # conexões abertas com o RM, por linha de execução (reaproveitadas)
+
+
+def _conexao(cfg: Config, url: str) -> tuple:
+    partes = urllib.parse.urlsplit(url)
+    chave = (partes.scheme, partes.hostname, partes.port, cfg.aceitar_autoassinado)
+    abertas = getattr(_conexoes, "abertas", None)
+    if abertas is None:
+        abertas = _conexoes.abertas = {}
+    conexao = abertas.get(chave)
+    reaproveitada = conexao is not None
+    if conexao is None:
+        if partes.scheme == "https":
+            conexao = http.client.HTTPSConnection(partes.hostname, partes.port, timeout=cfg.timeout,
+                                                  context=_contexto_ssl(cfg, url))
+        else:
+            conexao = http.client.HTTPConnection(partes.hostname, partes.port, timeout=cfg.timeout)
+        abertas[chave] = conexao
+    return chave, conexao, reaproveitada
+
+
+def _descartar_conexao(chave) -> None:
+    conexao = getattr(_conexoes, "abertas", {}).pop(chave, None)
+    if conexao is not None:
+        conexao.close()
+
+
+def _http(cfg: Config, metodo: str, url: str, cabecalhos: dict, dados: bytes | None) -> tuple:
+    """
+    Uma chamada HTTP reaproveitando a conexão (sem refazer o HTTPS a cada
+    registro -- faz diferença em VPN). Conexão velha que o RM fechou: refaz e
+    repete uma vez (o pedido não chegou a ser respondido).
+    """
+    partes = urllib.parse.urlsplit(url)
+    caminho = (partes.path or "/") + (f"?{partes.query}" if partes.query else "")
+    while True:
+        chave, conexao, reaproveitada = _conexao(cfg, url)
+        try:
+            conexao.request(metodo, caminho, body=dados, headers=cabecalhos)
+            resp = conexao.getresponse()
+            bruto = resp.read(MAX_CORPO_RESPOSTA + 1)
+            if resp.will_close or len(bruto) > MAX_CORPO_RESPOSTA:
+                _descartar_conexao(chave)
+            return resp.status, bruto, resp.getheader("Content-Type", "") or ""
+        except (http.client.RemoteDisconnected, ConnectionResetError, BrokenPipeError,
+                http.client.CannotSendRequest, http.client.ResponseNotReady):
+            _descartar_conexao(chave)
+            if not reaproveitada:
+                raise
+        except Exception:
+            _descartar_conexao(chave)
+            raise
+
+
 def chamar_rm(cfg: Config, metodo: str, caminho: str, usuario: str, senha: str,
               corpo: object = None, parametros: dict | None = None, base: str | None = None) -> dict:
     metodo = (metodo or "").upper()
@@ -313,22 +373,28 @@ def chamar_rm(cfg: Config, metodo: str, caminho: str, usuario: str, senha: str,
         dados = json.dumps(corpo, ensure_ascii=False).encode("utf-8")
         cabecalhos["Content-Type"] = "application/json; charset=utf-8"
 
-    req = urllib.request.Request(url, data=dados, method=metodo, headers=cabecalhos)
+    # Consulta, alteração e exclusão podem ser repetidas sem efeito colateral; inclusão não.
+    tentativas = 1 if metodo == "POST" else TENTATIVAS
     inicio = time.monotonic()
-    try:
-        with urllib.request.urlopen(req, timeout=cfg.timeout, context=_contexto_ssl(cfg, url)) as resp:
-            status, bruto, tipo = resp.status, resp.read(MAX_CORPO_RESPOSTA + 1), resp.headers.get("Content-Type", "")
-    except urllib.error.HTTPError as e:
-        status, bruto, tipo = e.code, e.read(MAX_CORPO_RESPOSTA + 1), e.headers.get("Content-Type", "") if e.headers else ""
-    except (urllib.error.URLError, OSError) as e:
-        raise traduzir_erro_rede(e, cfg) from None
+    for tentativa in range(1, tentativas + 1):
+        try:
+            status, bruto, tipo = _http(cfg, metodo, url, cabecalhos, dados)
+        except (OSError, http.client.HTTPException) as e:
+            if tentativa < tentativas:
+                time.sleep(0.5 * tentativa)
+                continue
+            raise traduzir_erro_rede(e, cfg) from None
+        if status in STATUS_PASSAGEIROS and tentativa < tentativas:
+            time.sleep(0.5 * tentativa)
+            continue
+        break
     ms = int((time.monotonic() - inicio) * 1000)
 
     corpo_resp, truncado = _ler_corpo(bruto)
     rotulo_base = f"[{base}] " if base else ""
     _log(cfg, f"{rotulo_base}{metodo} {urllib.parse.urlsplit(url).path} -> {status} ({ms} ms)")
     return {
-        "ok": 200 <= status < 300,
+        "ok": 200 <= status < 300 and not _erro_de_negocio(corpo_resp),
         "status": status,
         "tempo_ms": ms,
         "content_type": tipo,
@@ -336,6 +402,39 @@ def chamar_rm(cfg: Config, metodo: str, caminho: str, usuario: str, senha: str,
         "truncado": truncado,
         "dica": None if 200 <= status < 300 else DICAS_HTTP.get(status, "Veja a mensagem devolvida pelo RM."),
     }
+
+
+def _erro_de_negocio(corpo: object) -> bool:
+    """HTTP 200 não basta: o RM pode responder 2xx com messages[].type == "error"."""
+    if not isinstance(corpo, dict):
+        return False
+    mensagens = corpo.get("messages")
+    return isinstance(mensagens, list) and any(
+        isinstance(m, dict) and str(m.get("type", "")).lower() == "error" for m in mensagens)
+
+
+def chamar_varias(cfg: Config, chamadas: list, usuario: str, senha: str, base: str | None = None,
+                  paralelo: int = PARALELO_PADRAO) -> dict:
+    """Várias consultas (GET) ao mesmo tempo -- ex.: "trazer completo" um registro por chave."""
+    if not isinstance(chamadas, list) or not chamadas:
+        raise ErroConector(400, "Nenhuma consulta informada.")
+    if len(chamadas) > MAX_CHAMADAS_VARIAS:
+        raise ErroConector(400, f"Mais de {MAX_CHAMADAS_VARIAS} consultas de uma vez.", "Filtre a consulta.")
+    cfg.url_da_base(base)
+
+    def uma(item):
+        i, c = item
+        try:
+            r = chamar_rm(cfg, "GET", (c or {}).get("caminho"), usuario, senha,
+                          parametros=(c or {}).get("parametros"), base=base)
+            return {"indice": i, "ok": r["ok"], "status": r["status"], "corpo": r["corpo"], "dica": r["dica"]}
+        except ErroConector as e:
+            return {"indice": i, "ok": False, "status": None, "erro": e.mensagem, "como_corrigir": e.como_corrigir}
+
+    paralelo = max(1, min(int(paralelo or PARALELO_PADRAO), PARALELO_MAXIMO))
+    with concurrent.futures.ThreadPoolExecutor(max_workers=paralelo) as ex:
+        resultados = list(ex.map(uma, enumerate(chamadas, start=1)))
+    return {"total": len(chamadas), "sucesso": sum(1 for r in resultados if r["ok"]), "resultados": resultados}
 
 
 def chave_do_registro(reg: object, campo_chave: str | None) -> str:
@@ -366,8 +465,13 @@ def _existe(resposta: dict) -> bool:
 
 def enviar_lote(cfg: Config, metodo: str, caminho: str, registros: list, usuario: str, senha: str,
                 campo_chave: str | None = None, parar_no_erro: bool = False,
-                base: str | None = None, se_existir: str = "erro") -> dict:
+                base: str | None = None, se_existir: str = "erro",
+                campos_so_inclusao: list | None = None, paralelo: int = PARALELO_PADRAO) -> dict:
     """
+    `campos_so_inclusao` (ex.: ["SENHA"]): vão só em inclusão (POST); são
+    retirados de todo PUT -- inclusive quando "se já existir: alterar" troca o
+    POST por PUT --, para alterar um registro não trocar a senha sem querer.
+
     Um registro por chamada (o REST DataServer recebe um por vez). PUT usa
     caminho/<chave>. Em POST, `se_existir` decide o que fazer com registro que
     já está no RM (consulta antes pela chave): "erro" (manda o POST mesmo),
@@ -388,42 +492,57 @@ def enviar_lote(cfg: Config, metodo: str, caminho: str, registros: list, usuario
         raise ErroConector(400, "Informe o campo chave (ex.: CODUSUARIO ou CODCOLIGADA,CODEVENTO).")
     cfg.url_da_base(base)  # base desconhecida: recusa antes de chamar qualquer coisa
 
-    resultados = []
     raiz = caminho.rstrip("/")
-    for i, reg in enumerate(registros, start=1):
+    parar = threading.Event()  # RM fora do ar (ou "parar no primeiro erro"): não manda o resto
+
+    def processar(item):
+        i, reg = item
+        if parar.is_set():
+            return None
         chave = chave_do_registro(reg, campo_chave) if campo_chave else ""
         if precisa_chave and not chave:
-            resultados.append({"indice": i, "chave": None, "ok": False, "status": None, "acao": None,
-                               "erro": f"Registro sem {campo_chave}."})
             if parar_no_erro:
-                break
-            continue
+                parar.set()
+            return {"indice": i, "chave": None, "ok": False, "status": None, "acao": None,
+                    "erro": f"Registro sem {campo_chave}."}
         url_chave = f"{raiz}/{urllib.parse.quote(chave, safe='$_')}" if chave else raiz
         try:
             metodo_reg, acao = metodo, ("alterado" if metodo == "PUT" else "incluido")
             if metodo == "POST" and se_existir != "erro":
                 if _existe(chamar_rm(cfg, "GET", url_chave, usuario, senha, base=base)):
                     if se_existir == "pular":
-                        resultados.append({"indice": i, "chave": chave, "ok": True, "status": None,
-                                           "acao": "pulado", "resposta": "Já existe no RM: não foi enviado."})
-                        continue
+                        return {"indice": i, "chave": chave, "ok": True, "status": None,
+                                "acao": "pulado", "resposta": "Já existe no RM: não foi enviado."}
                     metodo_reg, acao = "PUT", "alterado"
+            corpo = reg
+            if metodo_reg == "PUT" and campos_so_inclusao and isinstance(reg, dict):
+                corpo = {k: v for k, v in reg.items() if k not in set(campos_so_inclusao)}
             r = chamar_rm(cfg, metodo_reg, url_chave if metodo_reg == "PUT" else raiz, usuario, senha,
-                          corpo=reg, base=base)
-            item = {"indice": i, "chave": chave or None, "ok": r["ok"], "status": r["status"],
-                    "acao": acao if r["ok"] else None, "resposta": r["corpo"], "dica": r["dica"]}
+                          corpo=corpo, base=base)
+            item_r = {"indice": i, "chave": chave or None, "ok": r["ok"], "status": r["status"],
+                      "acao": acao if r["ok"] else None, "resposta": r["corpo"], "dica": r["dica"]}
         except ErroConector as e:
-            item = {"indice": i, "chave": chave or None, "ok": False, "status": None, "acao": None,
+            if e.status in (502, 504) or parar_no_erro:  # RM fora do ar: não adianta continuar
+                parar.set()
+            return {"indice": i, "chave": chave or None, "ok": False, "status": None, "acao": None,
                     "erro": e.mensagem, "como_corrigir": e.como_corrigir}
-            resultados.append(item)
-            if e.status in (502, 504):  # RM fora do ar: não adianta continuar
+        if parar_no_erro and not item_r["ok"]:
+            parar.set()
+        return item_r
+
+    # "Parar no primeiro erro" precisa de ordem: um por vez. Senão, alguns ao mesmo tempo.
+    paralelo = 1 if parar_no_erro else max(1, min(int(paralelo or PARALELO_PADRAO), PARALELO_MAXIMO))
+    itens = list(enumerate(registros, start=1))
+    if paralelo == 1:
+        resultados = []
+        for item in itens:
+            r = processar(item)
+            if r is None:
                 break
-            if parar_no_erro:
-                break
-            continue
-        resultados.append(item)
-        if parar_no_erro and not item["ok"]:
-            break
+            resultados.append(r)
+    else:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=paralelo) as ex:
+            resultados = [r for r in ex.map(processar, itens) if r is not None]
     enviados = len(resultados)
     sucesso = sum(1 for r in resultados if r["ok"])
     return {"total": len(registros), "enviados": enviados, "sucesso": sucesso,
@@ -759,18 +878,20 @@ def criar_servidor(cfg: Config, porta: int = PORTA_PADRAO) -> ThreadingHTTPServe
             if not self._host_valido():
                 return self._responder(403, ErroConector(403, "Use http://127.0.0.1 para abrir o conector.").para_dict())
             rota = self.path.split("?")[0]
-            if rota not in ("/rm", "/rm/lote", "/conector/bases", "/conector/bases/remover"):
+            if rota not in ("/rm", "/rm/lote", "/rm/varios", "/conector/bases", "/conector/bases/remover"):
                 return self._site("POST")
-            if not self._checar_acesso():
-                return
             try:
                 tamanho = int(self.headers.get("Content-Length") or 0)
             except ValueError:
                 tamanho = -1
             if tamanho < 0 or tamanho > MAX_CORPO_ENTRADA:
                 return self._responder(413, ErroConector(413, "Chamada grande demais.").para_dict())
+            # Lê o corpo ANTES de recusar: responder sem ler derruba a conexão no Windows.
+            bruto = self.rfile.read(tamanho)
+            if not self._checar_acesso():
+                return
             try:
-                pedido = json.loads(self.rfile.read(tamanho) or b"{}")
+                pedido = json.loads(bruto or b"{}")
                 if not isinstance(pedido, dict):
                     raise ValueError
             except ValueError:
@@ -780,6 +901,9 @@ def criar_servidor(cfg: Config, porta: int = PORTA_PADRAO) -> ThreadingHTTPServe
                     r = self._adicionar_base(pedido)
                 elif rota == "/conector/bases/remover":
                     r = self._remover_base(pedido)
+                elif rota == "/rm/varios":
+                    r = chamar_varias(cfg, pedido.get("chamadas"), pedido.get("usuario"), pedido.get("senha"),
+                                      pedido.get("base"), pedido.get("paralelo") or PARALELO_PADRAO)
                 elif rota == "/rm":
                     r = chamar_rm(cfg, pedido.get("metodo"), pedido.get("caminho"), pedido.get("usuario"),
                                   pedido.get("senha"), pedido.get("corpo"), pedido.get("parametros"),
@@ -788,7 +912,9 @@ def criar_servidor(cfg: Config, porta: int = PORTA_PADRAO) -> ThreadingHTTPServe
                     r = enviar_lote(cfg, pedido.get("metodo"), pedido.get("caminho"), pedido.get("registros"),
                                     pedido.get("usuario"), pedido.get("senha"), pedido.get("campo_chave"),
                                     bool(pedido.get("parar_no_erro")), pedido.get("base"),
-                                    pedido.get("se_existir") or "erro")
+                                    pedido.get("se_existir") or "erro",
+                                    pedido.get("campos_so_inclusao") or None,
+                                    pedido.get("paralelo") or PARALELO_PADRAO)
                     _log(cfg, f"lote {pedido.get('metodo')}: {r['sucesso']}/{r['total']} com sucesso")
             except ErroConector as e:
                 _log(cfg, f"recusado: {e.mensagem}")

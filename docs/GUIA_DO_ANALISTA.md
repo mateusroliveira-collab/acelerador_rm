@@ -17,8 +17,8 @@ Sumário:
 ## 1. Hub MIT 41
 
 **Tela:** `/hub-mit41` (os endereços antigos `/pre-processador-mit41` e `/analise-mit41` levam para
-cá) · **Entrada:** PDF da MIT 41 (com texto selecionável), texto colado da MIT, ou a saída do
-interpretador (`[INICIO_MOVIMENTO]...`).
+cá) · **Entrada:** o PDF da MIT 41 (com texto selecionável, não escaneado, até 15 MB) — arraste
+para a área da tela ou clique para escolher.
 
 Junta o antigo Interpretador e a antiga Análise: o PDF é lido **uma vez** e a tela mostra duas abas.
 
@@ -210,7 +210,7 @@ JSON do GET do RM. O mesmo quadro aparece no Cadastro da GUSUARIO.
 Por que um conector: o site roda na nuvem e não enxerga o RM do cliente (rede interna/VPN). O
 conector é um pequeno programa Python que roda na sua máquina e repassa as chamadas.
 
-### Como conectar (conector 2.0)
+### Como conectar (conector 2.x)
 1. Tenha **Python 3.9+** instalado (nada mais para instalar).
 2. Baixe o `conector_rm.py` (link na tela de envio) e dê **dois cliques** nele.
 3. Na primeira vez, se houver RM instalado no seu computador, ele mostra as instalações achadas
@@ -222,7 +222,9 @@ conector é um pequeno programa Python que roda na sua máquina e repassa as cha
    **Adicionar base do RM**. O conector testa se o RM responde nesse endereço (sem senha) antes de
    guardar e mostra o resultado em cada base (bolinha verde/vermelha + motivo). Base em VPN: conecte a
    VPN antes. As bases ficam guardadas para as próximas vezes; *remover* tira só do conector.
-6. Informe usuário e senha do RM (ficam só na memória da aba) e use a tela normalmente.
+6. Informe usuário e senha do RM (ficam só na memória da aba) e clique **Testar login**: a tela
+   consulta o seu próprio cadastro no RM e diz se o login está certo (ou se falta permissão). O
+   usuário fica lembrado por base; a senha nunca.
 
 **Endereço da base** = servidor do RM + porta HTTP do serviço (a do REST): linha `HTTPPort` do
 `RM.Host.Service.exe.config`, na pasta `RM.Net` da instalação (padrão 8051). Exemplos:
@@ -293,6 +295,18 @@ Se algo der errado, a janela não fecha sozinha: mostra o erro e espera um Enter
 4. Coligada diferente no destino? **Trocar para a coligada** muda `CODCOLIGADA` no evento e nos itens
    (e, se marcado, `CODCOLCONTA`), inclusive `id`/`parent_id`.
 5. **Envie**: método **POST**, base de destino ("para: ..."). Marque/desmarque os registros na lista.
+
+### Desempenho (conector 2.1)
+- **Envio em lote:** a tela manda pacotes de 25 registros, com barra de progresso e botão **Parar**
+  (para depois do pacote atual; o que deu certo sai da seleção). Dentro de cada pacote o conector
+  envia até **4 ao mesmo tempo** — sem sobrecarregar o RM. "Parar no primeiro erro" envia um por vez.
+- **Conexão reaproveitada:** o conector não refaz a conexão (HTTPS) a cada registro — faz diferença
+  em VPN.
+- **Nova tentativa automática** em falha de rede ou RM ocupado (HTTP 502/503/504) para consultas,
+  alterações e exclusões. **Inclusão (POST) nunca é repetida**, para não duplicar registro.
+- **HTTP 200 não basta:** se o RM responder 2xx com erro em `messages`, a tela mostra como erro.
+- **Trazer completo** (GET com tabelas filhas) busca vários registros ao mesmo tempo.
+- Ao fim do lote, a tela mostra sucesso, pulados, erros e o **tempo total**.
 
 ### Opções de envio (aba "Opções de envio")
 - **Se já existir** (só POST): *pular* (padrão), *alterar* (manda PUT) ou *enviar POST mesmo assim*.
