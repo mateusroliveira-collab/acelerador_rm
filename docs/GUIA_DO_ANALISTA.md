@@ -222,15 +222,40 @@ conector é um pequeno programa Python que roda na sua máquina e repassa as cha
    **Adicionar base do RM**. O conector testa se o RM responde nesse endereço (sem senha) antes de
    guardar e mostra o resultado em cada base (bolinha verde/vermelha + motivo). Base em VPN: conecte a
    VPN antes. As bases ficam guardadas para as próximas vezes; *remover* tira só do conector.
-6. Informe usuário e senha do RM (ficam só na memória da aba) e clique **Testar login**: a tela
-   consulta o seu próprio cadastro no RM e diz se o login está certo (ou se falta permissão). O
-   usuário fica lembrado por base; a senha nunca.
+6. Informe usuário e senha do RM (ficam só na memória da aba), escolha a base em **Testar na base**
+   e clique **Testar login** — ou use o link *testar login* na linha da base, na lista. A tela
+   consulta o seu próprio cadastro naquela base e diz **em qual base e endereço** testou e o que o RM
+   respondeu (ex.: `[FE005] Usuário ou Senha inválidos`, ou que falta permissão). Uma base recém-
+   adicionada já vem selecionada para o teste e para a consulta; depois de um login OK, as consultas
+   vão para a base testada. A **base de envio nunca muda sozinha**. O usuário fica lembrado por base;
+   a senha nunca.
 
 **Endereço da base** = servidor do RM + porta HTTP do serviço (a do REST): linha `HTTPPort` do
 `RM.Host.Service.exe.config`, na pasta `RM.Net` da instalação (padrão 8051). Exemplos:
 `http://localhost:8051` (RM no seu computador), `https://rm.cliente.com.br:8051` (servidor do
 cliente). **Alias (banco):** não se informa — é o `DefaultDB` do serviço do RM; a tela mostra o alias
-das bases locais.
+das bases locais. Duas bases com o mesmo endereço aparecem com o aviso *mesmo endereço de outra
+base*: são o mesmo RM, pode remover uma.
+
+### RM na nuvem (TOTVS Cloud)
+Funciona como uma base de cliente qualquer, desde que o REST esteja acessível da sua máquina.
+Validado em 12/2026 num ambiente `https://<ambiente>.rm.cloudtotvs.com.br:8051`: REST publicado na
+raiz e login usuário/senha (Basic), sem ajuste no conector.
+
+- **Endereço:** o que o cliente/TOTVS passar, até a porta. Se vier com caminho (ex.: `.../wsupdate/`,
+  que é o serviço de atualização do RM), pode colar assim: o conector corta o caminho.
+- **Usuário:** tem de ser **desse ambiente** (o login do seu RM local não vale lá) e ter **senha do
+  RM** — usuário que entra só por OIDC/TOTVS Identity não loga pela API. Peça um usuário de
+  integração, sem OIDC, com permissão no DataServer.
+- **Teste rápido sem a ferramenta** (PowerShell, sem senha): 401 = REST publicado e alcançável;
+  tempo esgotado/não conecta = rede (IP não liberado ou VPN).
+  ```powershell
+  [Net.ServicePointManager]::SecurityProtocol = 'Tls12'
+  try { (Invoke-WebRequest "https://ENDERECO:8051/rmsrestdataserver/rest/GlbUsuarioData" -UseBasicParsing -TimeoutSec 15).StatusCode }
+  catch { if ($_.Exception.Response) { [int]$_.Exception.Response.StatusCode } else { $_.Exception.Message } }
+  ```
+- Ambiente de cliente costuma ser **produção**: comece só com GET e confirme com o cliente antes de
+  gravar.
 
 Para conferir se o conector está no ar: `http://127.0.0.1:8765/ping`. Não teste na porta do RM
 (ex.: `localhost:8051`): a página inicial do RM fica em branco mesmo.
@@ -335,6 +360,7 @@ inexistente na base ou campo obrigatório faltando).
 | Certificado não confiável | RM com HTTPS autoassinado | Reabra com `--aceitar-certificado-autoassinado` |
 | RM recusou a conexão / não encontrei o endereço | Porta errada, serviço parado ou VPN desligada | Confira `--rm`, a VPN e o serviço do RM |
 | HTTP 401 / 403 | Senha errada / usuário sem permissão no DataServer | Confira usuário e perfil de acesso no RM |
+| Login recusado (`[FE005] Usuário ou Senha inválidos`) com um usuário que existe | Teste feito em **outra base** (confira a base e o endereço na mensagem), usuário de outro ambiente, usuário só com login OIDC ou bloqueado | Escolha a base certa em *Testar na base* (ou *testar login* na linha da base); use um usuário com senha do RM desse ambiente |
 | [0007] Falha ao ativar restrições | Já existe, código ligado inexistente na base ou campo obrigatório | Use "se já existir: pular/alterar"; confira contas, fórmulas, coligada |
 
 Segurança: o conector só escuta na própria máquina (`127.0.0.1`), exige o código de pareamento, só

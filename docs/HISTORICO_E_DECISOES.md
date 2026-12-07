@@ -66,11 +66,17 @@ que ainda falta validar. Atualizado em 19/11/2026. Os hashes entre parênteses s
 ### Fase 6 — Desempenho da conexão e interface (02/12/2026)
 | Entrega | Commit |
 |---|---|
-| SENHA na inclusão de usuário (o RM exige), "Senha inicial", senha nunca em PUT | (este commit) |
-| Conector 2.1: lote em paralelo controlado (4), conexão reaproveitada, nova tentativa em falha passageira (exceto POST), `/rm/varios`, HTTP 200 com erro do RM = falha | (este commit) |
-| Tela de envio em 3 etapas, Testar login, usuário lembrado por base, progresso por pacote com Parar, resumo com tempo | (este commit) |
-| Interface: cabeçalho padrão das páginas, página inicial agrupada com ícones, componentes visuais comuns | (este commit) |
-| Hub MIT 41 só com PDF (área de arrastar e soltar) | (este commit) |
+| SENHA na inclusão de usuário (o RM exige), "Senha inicial", senha nunca em PUT | `06b2319` |
+| Conector 2.1: lote em paralelo controlado (4), conexão reaproveitada, nova tentativa em falha passageira (exceto POST), `/rm/varios`, HTTP 200 com erro do RM = falha | `06b2319` |
+| Tela de envio em 3 etapas, Testar login, usuário lembrado por base, progresso por pacote com Parar, resumo com tempo | `06b2319` |
+| Interface: cabeçalho padrão das páginas, página inicial agrupada com ícones, componentes visuais comuns | `06b2319` |
+| Hub MIT 41 só com PDF (área de arrastar e soltar) | `06b2319` |
+
+### Fase 6.1 — Teste de login por base e RM na nuvem (07/12/2026)
+| Entrega | Commit |
+|---|---|
+| **Testar login com base própria** (seletor *Testar na base* e link *testar login* por base); a base recém-adicionada já vem selecionada; mensagem diz base, endereço e o texto do RM (ex.: FE005); aviso de bases com o mesmo endereço | (este commit) |
+| RM na nuvem (TOTVS Cloud) validado: REST na raiz, login Basic, sem mudança no conector; guia com o passo a passo | (este commit) |
 
 ## 2. Decisões
 
@@ -95,6 +101,7 @@ que ainda falta validar. Atualizado em 19/11/2026. Os hashes entre parênteses s
 | 25/11 | Bases do RM adicionadas pela tela, testadas antes de guardar | Apontar para qualquer base de cliente sem reabrir o conector nem montar comando | Bases só por argumento `--rm` |
 | 25/11 | Código de pareamento guardado ao lado do conector (não muda a cada abertura) | Analistas não conseguiam ler o código (janela fechava); a proteção principal continua sendo a origem do site + só 127.0.0.1 | Código novo a cada abertura |
 | 25/11 | Nome do DataServer de eventos contábeis editável e lembrado no navegador | Não estava confirmado; a tela serve para qualquer DataServer | Fixar um nome deduzido |
+| 07/12 | Testar login escolhe a própria base; base nova vira a de teste e de consulta, **nunca a de envio** | O teste usava a base da requisição (a 1ª da lista): um usuário do cloud foi testado no RM local e parecia senha errada; gravar numa base nova deve ser decisão explícita | Seguir a base do seletor da requisição |
 
 ## 3. Pendências
 

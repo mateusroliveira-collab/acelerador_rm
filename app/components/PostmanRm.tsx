@@ -180,6 +180,8 @@ export function PostmanRm({
   const [senha, setSenha] = useState("");
   const [baseConsulta, setBaseConsulta] = useState("");
   const [baseEnvio, setBaseEnvio] = useState("");
+  // Base do "Testar login": escolhida ao lado do botão (não depende do método da requisição).
+  const [baseLogin, setBaseLogin] = useState("");
   const [testeLogin, setTesteLogin] = useState<{ tipo: "ok" | "erro" | "atencao"; texto: string } | null>(null);
   const [testandoLogin, setTestandoLogin] = useState(false);
 
@@ -308,22 +310,31 @@ export function PostmanRm({
     if (!enderecoBase) return;
     const salvo = lerUsuariosSalvos()[enderecoBase];
     if (salvo && !usuario) setUsuario(salvo);
-    setTesteLogin(null);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [enderecoBase]);
 
-  async function chamarConector(rota: "/rm" | "/rm/lote" | "/rm/varios", pedido: Record<string, unknown>) {
+  // Trocou a base do teste: o resultado anterior era de outra base.
+  useEffect(() => {
+    setTesteLogin(null);
+  }, [baseLogin]);
+
+  async function chamarConector(
+    rota: "/rm" | "/rm/lote" | "/rm/varios",
+    pedido: Record<string, unknown>,
+    baseAlvo: string = base
+  ) {
     const r = await fetch(`${urlConector(porta)}${rota}`, {
       method: "POST",
       headers: { "Content-Type": "application/json", "X-Conector-Token": token.trim() },
-      body: JSON.stringify({ ...pedido, usuario, senha, base: base || undefined }),
+      body: JSON.stringify({ ...pedido, usuario, senha, base: baseAlvo || undefined }),
     });
     const dados = await r.json().catch(() => null);
     if (!dados) throw new Error("Resposta inválida do conector.");
     if (rota !== "/rm" && (!r.ok || dados.resultados === undefined)) {
       throw new Error(`${dados.erro ?? "O conector recusou o pedido."} ${dados.como_corrigir ?? ""}`.trim());
     }
-    if (dados.status && dados.status !== 401 && enderecoBase && usuario.trim()) lembrarUsuario(enderecoBase, usuario.trim());
+    const enderecoAlvo = status?.bases.find((b) => b.nome === baseAlvo)?.rm ?? status?.rm ?? "";
+    if (dados.status && dados.status !== 401 && enderecoAlvo && usuario.trim()) lembrarUsuario(enderecoAlvo, usuario.trim());
     return dados;
   }
 
@@ -369,6 +380,7 @@ export function PostmanRm({
       const nomes = bases.map((b: { nome: string }) => b.nome);
       setBaseConsulta((atual) => (nomes.includes(atual) ? atual : nomes[0] ?? ""));
       setBaseEnvio((atual) => (nomes.includes(atual) ? atual : nomes[nomes.length > 1 ? 1 : 0] ?? ""));
+      setBaseLogin((atual) => (nomes.includes(atual) ? atual : nomes[0] ?? ""));
       salvarConexao({ porta: portaUsada, token: tokenUsar.trim() });
     } catch (e) {
       setStatus(null);
@@ -395,9 +407,15 @@ export function PostmanRm({
       });
       const dados = await r.json().catch(() => ({}));
       if (!r.ok) throw new Error(`${dados.erro ?? "O conector recusou a base."} ${dados.como_corrigir ?? ""}`.trim());
+      // A base recém-adicionada é a que a pessoa quer testar e consultar agora
+      // (a de envio não muda sozinha: gravar numa base nova é decisão explícita).
+      const nova = novaBaseNome.trim();
       setNovaBaseNome("");
       setNovaBaseEndereco("");
       await conectar();
+      setBaseLogin(nova);
+      setBaseConsulta(nova);
+      setTesteLogin(null);
     } catch (e) {
       tratarFalha(e);
     } finally {
@@ -422,21 +440,40 @@ export function PostmanRm({
   }
 
   /** Confere usuário e senha numa consulta pequena: o próprio cadastro do usuário no RM. */
-  async function testarLogin() {
+  async function testarLogin(nomeBase: string = baseLogin) {
     setTestandoLogin(true);
     setTesteLogin(null);
     setErro(null);
+    setBaseLogin(nomeBase);
+    const dadosBase = status?.bases.find((b) => b.nome === nomeBase);
+    const onde = `${nomeBase || "base padrão"}${dadosBase?.rm ? ` (${dadosBase.rm})` : ""}`;
     try {
-      const r: RespostaRm = await chamarConector("/rm", {
-        metodo: "GET",
-        caminho: `${PREFIXO_DS}GlbUsuarioData/${chaveNaUrl(usuario.trim())}`,
-      });
-      if (r.erro) setTesteLogin({ tipo: "erro", texto: `${r.erro} ${r.como_corrigir ?? ""}`.trim() });
-      else if (r.status === 401) setTesteLogin({ tipo: "erro", texto: "Usuário ou senha incorretos (o RM recusou o login)." });
+      const r: RespostaRm = await chamarConector(
+        "/rm",
+        { metodo: "GET", caminho: `${PREFIXO_DS}GlbUsuarioData/${chaveNaUrl(usuario.trim())}` },
+        nomeBase
+      );
+      const doRm = mensagemDoRm(r.corpo);
+      if (r.erro) setTesteLogin({ tipo: "erro", texto: `Em ${onde}: ${r.erro} ${r.como_corrigir ?? ""}`.trim() });
+      else if (r.status === 401)
+        setTesteLogin({
+          tipo: "erro",
+          texto:
+            `O RM de ${onde} recusou o login${doRm ? `: ${doRm}` : "."} ` +
+            "Confira se é um usuário desta base (cada ambiente tem os seus), se tem senha do RM (usuário só com " +
+            "login OIDC/Identity não entra pela API) e se não está bloqueado.",
+        });
       else if (r.status === 403)
-        setTesteLogin({ tipo: "atencao", texto: "Login OK, mas o usuário não tem permissão para ler usuários (GlbUsuarioData)." });
-      else if (r.status && r.status < 500) setTesteLogin({ tipo: "ok", texto: `Login OK na base ${base || "padrão"}.` });
-      else setTesteLogin({ tipo: "atencao", texto: `O RM respondeu HTTP ${r.status}: ${mensagemDoRm(r.corpo) || r.dica || ""}` });
+        setTesteLogin({
+          tipo: "atencao",
+          texto: `Login OK em ${onde}, mas o usuário não tem permissão para ler usuários (GlbUsuarioData).`,
+        });
+      else if (r.status && r.status < 500) {
+        setTesteLogin({ tipo: "ok", texto: `Login OK em ${onde}.` });
+        // Consultas passam a ir para a base testada (o envio continua onde a pessoa escolheu).
+        setBaseConsulta(nomeBase);
+      } else
+        setTesteLogin({ tipo: "atencao", texto: `${onde} respondeu HTTP ${r.status}: ${doRm || r.dica || ""}`.trim() });
     } catch (e) {
       tratarFalha(e);
     } finally {
@@ -817,11 +854,28 @@ export function PostmanRm({
               className={`${campo} w-40`}
             />
           </label>
+          {variasBases && (
+            <label className="flex flex-col gap-1">
+              <span className={rotulo}>Testar na base</span>
+              <select
+                value={baseLogin}
+                onChange={(e) => setBaseLogin(e.target.value)}
+                className={`${campo} w-auto font-mono`}
+                title={status?.bases.find((b) => b.nome === baseLogin)?.rm}
+              >
+                {status?.bases.map((b) => (
+                  <option key={b.nome} value={b.nome}>
+                    {b.nome} — {b.rm.replace(/^https?:\/\//, "")}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
           <button
-            onClick={testarLogin}
+            onClick={() => testarLogin()}
             disabled={!status || !status.bases.length || !usuario.trim() || !senha || testandoLogin || ocupado}
             className={botaoSec}
-            title="Faz uma consulta pequena no RM para conferir usuário e senha"
+            title="Faz uma consulta pequena no RM (o seu próprio usuário) para conferir usuário e senha"
           >
             {testandoLogin ? "Testando..." : "Testar login"}
           </button>
@@ -861,11 +915,26 @@ export function PostmanRm({
                         {!b.teste.rest && b.teste.como_corrigir && ` ${b.teste.como_corrigir}`}
                       </span>
                     )}
-                    {suportaBases && b.nome && (
-                      <button onClick={() => removerBase(b.nome)} className="ml-auto text-muted underline hover:text-ink">
-                        remover
-                      </button>
+                    {status.bases.some((o) => o.nome !== b.nome && o.rm === b.rm) && (
+                      <Selo tipo="neutro">mesmo endereço de outra base</Selo>
                     )}
+                    <span className="ml-auto flex gap-3">
+                      {b.teste?.rest !== false && (
+                        <button
+                          onClick={() => testarLogin(b.nome)}
+                          disabled={!usuario.trim() || !senha || testandoLogin || ocupado}
+                          className="text-muted underline hover:text-ink disabled:no-underline disabled:opacity-50"
+                          title={!usuario.trim() || !senha ? "Preencha usuário e senha acima" : `Testar login em ${b.rm}`}
+                        >
+                          testar login
+                        </button>
+                      )}
+                      {suportaBases && b.nome && (
+                        <button onClick={() => removerBase(b.nome)} className="text-muted underline hover:text-ink">
+                          remover
+                        </button>
+                      )}
+                    </span>
                   </li>
                 ))}
               </ul>
