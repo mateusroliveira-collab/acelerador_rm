@@ -31,6 +31,8 @@ cadastros no RM.
 | 03 | **Validador de CNAB** (`/validador-cnab`) | Valida CNAB 240/400 e registro online (BB e Caixa), apontando linha, posição e onde corrigir | [guia](docs/GUIA_DO_ANALISTA.md#3-validador-de-cnab-e-registro-online) |
 | 04 | **Cadastro da GUSUARIO** (`/gerador-dataserver`) | Planilha-modelo para o cliente, validação em lote, JSON no formato do GET e envio ao RM com um clique | [guia](docs/GUIA_DO_ANALISTA.md#4-cadastro-da-gusuario) |
 | 05 | **Evento Contábil Automático** (`/evento-contabil-automatico`) | Postman facilitado: puxa eventos contábeis de uma base, junta arquivos JSON e envia para outra | [guia](docs/GUIA_DO_ANALISTA.md#5-evento-contábil-automático-e-o-conector) |
+| 06 | **Parâmetros Gerais** (`/parametros-gerais`) | Biblioteca de XMLs de parâmetros gerais do RM: mostra cada página com os valores, recebe vários arquivos e baixa um ou vários (.zip) | [guia](docs/GUIA_DO_ANALISTA.md#6-parâmetros-gerais) |
+| 07 | **Cadastro de Fórmulas** (`/cadastro-formulas`) | Biblioteca de fórmulas do RM (`.TotvsFormula`): classifica por código, título e sistema, mostra o texto e baixa uma ou várias num arquivo que o RM importa | [guia](docs/GUIA_DO_ANALISTA.md#7-cadastro-de-fórmulas) |
 | — | **Planilha-modelo** (`/planilha-modelo`) | Página pública para o **cliente** baixar a planilha de cadastro | [guia](docs/PLANILHA_MODELO.md) |
 
 Fluxo típico de uma implantação de Compras/Estoque/Faturamento:

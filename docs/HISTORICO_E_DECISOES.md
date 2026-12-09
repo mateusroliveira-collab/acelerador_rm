@@ -75,8 +75,15 @@ que ainda falta validar. Atualizado em 19/11/2026. Os hashes entre parênteses s
 ### Fase 6.1 — Teste de login por base e RM na nuvem (07/12/2026)
 | Entrega | Commit |
 |---|---|
-| **Testar login com base própria** (seletor *Testar na base* e link *testar login* por base); a base recém-adicionada já vem selecionada; mensagem diz base, endereço e o texto do RM (ex.: FE005); aviso de bases com o mesmo endereço | (este commit) |
-| RM na nuvem (TOTVS Cloud) validado: REST na raiz, login Basic, sem mudança no conector; guia com o passo a passo | (este commit) |
+| **Testar login com base própria** (seletor *Testar na base* e link *testar login* por base); a base recém-adicionada já vem selecionada; mensagem diz base, endereço e o texto do RM (ex.: FE005); aviso de bases com o mesmo endereço | `96e7c7d` |
+| RM na nuvem (TOTVS Cloud) validado: REST na raiz, login Basic, sem mudança no conector; guia com o passo a passo | `96e7c7d` |
+
+### Fase 7 — Parâmetros Gerais e Cadastro de Fórmulas (09/12/2026)
+| Entrega | Commit |
+|---|---|
+| **Parâmetros Gerais**: biblioteca de XMLs de parâmetros (base fixa com 30 arquivos do 04.01 + enviados), resumo por página com tipo e valor, envio de vários arquivos, download de um ou vários (.zip) | (este commit) |
+| **Cadastro de Fórmulas**: leitura do formato `.TotvsFormula` do RM, classificação por código, título e sistema, pesquisa (também no texto), ver fórmula com dependências, download de uma ou várias num arquivo só | (este commit) |
+| Componente comum de arrastar e soltar vários arquivos (`AreaArquivos`) | (este commit) |
 
 ## 2. Decisões
 
@@ -102,10 +109,17 @@ que ainda falta validar. Atualizado em 19/11/2026. Os hashes entre parênteses s
 | 25/11 | Código de pareamento guardado ao lado do conector (não muda a cada abertura) | Analistas não conseguiam ler o código (janela fechava); a proteção principal continua sendo a origem do site + só 127.0.0.1 | Código novo a cada abertura |
 | 25/11 | Nome do DataServer de eventos contábeis editável e lembrado no navegador | Não estava confirmado; a tela serve para qualquer DataServer | Fixar um nome deduzido |
 | 07/12 | Testar login escolhe a própria base; base nova vira a de teste e de consulta, **nunca a de envio** | O teste usava a base da requisição (a 1ª da lista): um usuário do cloud foi testado no RM local e parecia senha errada; gravar numa base nova deve ser decisão explícita | Seguir a base do seletor da requisição |
+| 09/12 | Fórmulas guardadas item a item, **sem alterar o XML** do item (só a imagem repetida vai à parte e volta igual) | O item tem um `Crc` próprio; mexer no conteúdo poderia fazer o RM recusar a importação. Validado com 8 arquivos reais (644 fórmulas): remontados, saem byte a byte iguais | Gerar o XML de novo a partir das colunas |
+| 09/12 | Fórmula repetida = mesmo conteúdo (coligada, aplicação, código, título, texto, dependências), não o item inteiro | Cada exportação grava FileId e data novos: dois arquivos com as mesmas 310 fórmulas não eram reconhecidos como iguais | Comparar o item inteiro |
+| 09/12 | Envio de arquivos um por chamada | A Vercel recusa corpo acima de ~4,5 MB | Vários arquivos numa chamada |
+| 09/12 | Base fixa de parâmetros no Git (`data/parametros_base/`), como a de XMLs | Escolha do time: a biblioteca já nasce útil | Começar vazia |
 
 ## 3. Pendências
 
 ### Precisa de validação em ambiente real (homologação)
+- **Fórmulas**: importar no RM um `.TotvsFormula` baixado da ferramenta com várias fórmulas de
+  arquivos diferentes (os itens são os originais; falta a confirmação no RM). Letras de aplicação
+  além de T e D (Financeiro, Contábil...) ainda não vistas em arquivo real.
 - **REST do RM**: formato das URLs (`/rmsrestdataserver/rest/<DataServer>/<chave>`), chave composta,
   filtro (`filter=`), comportamento do PUT e autenticação Basic. Deduzidos do JSON de exemplo; o
   caminho é editável na tela.

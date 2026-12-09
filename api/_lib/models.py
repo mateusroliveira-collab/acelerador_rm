@@ -53,6 +53,62 @@ class XmlPersonalizado(Base):
     excluido_em = Column(DateTime, nullable=True)
 
 
+class FormulaTotvs(Base):
+    """
+    Uma fórmula do RM (GFORMULA) vinda de um arquivo .TotvsFormula enviado por um analista.
+
+    `item_xml` é o <RMSImpExpDataItem> original, sem nenhuma alteração além da imagem
+    <preview> (igual em todos os itens), trocada por uma marca e guardada uma vez só em
+    ImpExpPreview. Na hora de baixar, a imagem volta e o item fica byte a byte igual ao
+    exportado -- o Crc do item continua válido e o RM importa.
+    Código, título, sistema e texto ficam em colunas para listar e pesquisar sem abrir o XML.
+    """
+
+    __tablename__ = "formula_totvs"
+
+    id = Column(Integer, primary_key=True, index=True)
+    criado_em = Column(DateTime, default=datetime.utcnow, index=True)
+    codcoligada = Column(Integer, nullable=True)
+    aplicacao = Column(String(5), index=True)
+    codigo = Column(String(64), index=True)
+    titulo = Column(String(255))
+    texto = Column(Text)
+    dependencias = Column(Text, nullable=True)  # códigos separados por vírgula
+    item_xml = Column(Text)
+    hash = Column(String(64), index=True)  # mesma fórmula (código, título, texto...) já guardada = não duplica
+    arquivo_origem = Column(String(255))
+    excluido = Column(Boolean, default=False, nullable=False, server_default=sa_false())
+    excluido_em = Column(DateTime, nullable=True)
+
+
+class ImpExpPreview(Base):
+    """Imagem <preview> dos itens de exportação do RM (a mesma em todos): guardada uma vez."""
+
+    __tablename__ = "impexp_preview"
+
+    hash = Column(String(40), primary_key=True)  # sha1 do conteúdo
+    conteudo = Column(Text)
+
+
+class ParametroPersonalizado(Base):
+    """
+    Um XML de parâmetros gerais enviado por um analista (a base fixa fica em
+    data/parametros_base/, versionada no Git). Guardado exatamente como veio.
+    """
+
+    __tablename__ = "parametro_personalizado"
+
+    id = Column(Integer, primary_key=True, index=True)
+    criado_em = Column(DateTime, default=datetime.utcnow, index=True)
+    codigo = Column(String(20), index=True)  # código do parâmetro, ex.: 04.01
+    nome_arquivo = Column(String(255))
+    conteudo = Column(Text)
+    total_parametros = Column(Integer, default=0)
+    hash = Column(String(64), index=True)
+    excluido = Column(Boolean, default=False, nullable=False, server_default=sa_false())
+    excluido_em = Column(DateTime, nullable=True)
+
+
 class Cliente(Base):
     """
     Configuração por cliente (preparação pra multi-cliente / produto).

@@ -10,7 +10,9 @@ Sumário:
 3. [Validador de CNAB e registro online](#3-validador-de-cnab-e-registro-online)
 4. [Cadastro da GUSUARIO](#4-cadastro-da-gusuario)
 5. [Evento Contábil Automático e o conector](#5-evento-contábil-automático-e-o-conector)
-6. [Dúvidas frequentes](#6-dúvidas-frequentes)
+6. [Parâmetros Gerais](#6-parâmetros-gerais)
+7. [Cadastro de Fórmulas](#7-cadastro-de-fórmulas)
+8. [Dúvidas frequentes](#8-dúvidas-frequentes)
 
 ---
 
@@ -372,9 +374,72 @@ aceita a origem do site, só chama as bases abertas com `--rm` e só em `/rmsres
 
 ---
 
-## 6. Dúvidas frequentes
+## 6. Parâmetros Gerais
+
+**Tela:** `/parametros-gerais` · Biblioteca de arquivos de parâmetros gerais exportados pelo RM, com
+a mesma lógica do Buscador de XML: uma base que já vem no site (30 arquivos do sistema **04.01 —
+Gestão de Estoque, Compras e Faturamento**: Definições gerais, Numeração, Preços, Lote, Filial...)
+mais os arquivos que os analistas enviam.
+
+1. **Enviar:** arraste um ou vários XMLs de parâmetros (até 5 MB cada). A tela envia um por vez,
+   mostra o progresso e o resultado de cada um. O arquivo é validado (precisa ter os itens
+   `ClassName`/`ClassProps`/`Conteudo` do RM) e guardado **exatamente como veio**; o mesmo arquivo
+   enviado de novo não duplica.
+2. **Encontrar:** pesquise pelo nome do arquivo (sem acento, palavras em qualquer ordem).
+3. **Ver parâmetros:** mostra o arquivo página por página do assistente do RM, com nome, tipo
+   (sim/não, número, data, texto) e valor de cada parâmetro. O filtro acha uma página, um parâmetro
+   ou um valor.
+4. **Baixar:** *Baixar* em cada linha, ou marque vários e use **Baixar marcados** (vão num `.zip`).
+   Os marcados continuam valendo quando você muda a pesquisa.
+5. **Excluir:** só para arquivos enviados (a base do site não se exclui). A exclusão é reversível e
+   fica registrada.
+
+> Para a base do site mudar (entrar ou sair arquivo fixo), o arquivo vai para `data/parametros_base/`
+> no Git. Arquivos de cliente: prefira enviar pela tela.
+
+---
+
+## 7. Cadastro de Fórmulas
+
+**Tela:** `/cadastro-formulas` · Biblioteca de fórmulas do RM no formato **Fórmulas TOTVS**
+(`.TotvsFormula`), o mesmo da exportação/importação de fórmulas do RM.
+
+**O formato:** o `.TotvsFormula` é um arquivo compactado (gzip) com um XML de exportação do RM
+(`ArrayOfRMSImpExpDataItem`), um item por fórmula. Cada item traz a linha da `GFORMULA` (coligada,
+aplicação, **código**, **título**, texto...), as fórmulas que ela usa (*dependências*) e um código de
+conferência (`Crc`). A ferramenta guarda cada item **sem alterar nada** e o devolve igual: por isso o
+arquivo baixado é importado pelo RM.
+
+1. **Enviar:** no RM, exporte as fórmulas pelo cadastro de Fórmulas (uma ou várias num arquivo).
+   Arraste um ou vários `.TotvsFormula` (até 4 MB cada). Cada fórmula do arquivo entra na biblioteca
+   classificada por **código, título e sistema**. A mesma fórmula (mesmo código, título, texto e
+   dependências) enviada de novo — mesmo de outra exportação — **não duplica**; se o texto mudou, entra
+   como outra versão e a lista mostra "N versões".
+2. **Encontrar:** pesquise por código (ex.: `BC.009`) ou título (ex.: `base ipi`), sem acento.
+   Marque *procurar também no texto da fórmula* para achar pelo conteúdo (ex.: `TABITEM`). Os botões
+   de sistema filtram por aplicação.
+3. **Entender:** **Ver fórmula** mostra o sistema, o texto completo, as fórmulas que ela usa e de
+   qual arquivo/data veio.
+4. **Baixar:** *Baixar* em cada fórmula (arquivo `CODIGO.TotvsFormula`) ou marque várias e use
+   **Baixar marcadas** (um `.TotvsFormula` só, com todas). As dependências vão junto. No RM, importe
+   pelo processo de importação do cadastro de Fórmulas.
+5. **Excluir:** reversível e registrada, como no Buscador de XML.
+
+| Aplicação | Sistema |
+|---|---|
+| T | Gestão de Estoque, Compras e Faturamento |
+| D | Gestão Fiscal |
+| F, C, G, P, V, A | Financeiro, Contábil, Globais, Folha, RH, Ponto (letras ainda não vistas em arquivo real) |
+
+Outras letras aparecem como "Aplicação X".
+
+---
+
+## 8. Dúvidas frequentes
 
 **A ferramenta usa IA?** Não. São regras; cada conclusão mostra a evidência.
+
+**O que fica guardado das fórmulas e parâmetros?** O que você enviar fica na biblioteca, visível para todo o time: o arquivo de parâmetros inteiro e, de cada fórmula, o item exportado pelo RM (inclui o usuário e o CNPJ gravados pelo RM na exportação). Não envie o que não puder ser compartilhado com o time.
 
 **Meus dados ficam salvos?** O site guarda apenas: log de uso (ferramenta, ação, contagens, termos
 pesquisados no Buscador e nomes de XML — sem conteúdo de MIT, de planilha ou senha), XMLs que você contribuir e configuração de clientes (códigos de

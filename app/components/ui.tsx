@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { Header } from "./Header";
 
 /**
@@ -154,6 +154,80 @@ export function Selo({ tipo, children }: { tipo: "ok" | "erro" | "neutro" | "ate
       {children}
     </span>
   );
+}
+
+// --- Área de arquivos (arrastar e soltar, um ou vários) ------------------------------
+
+export function AreaArquivos({
+  extensoes,
+  titulo,
+  dica,
+  multiplo = true,
+  desabilitado = false,
+  onArquivos,
+}: {
+  /** Ex.: [".TotvsFormula"] -- arquivos com outra extensão são recusados com aviso. */
+  extensoes: string[];
+  titulo: string;
+  dica?: string;
+  multiplo?: boolean;
+  desabilitado?: boolean;
+  onArquivos: (aceitos: File[], recusados: string[]) => void;
+}) {
+  const [arrastando, setArrastando] = useState(false);
+  const entrada = useRef<HTMLInputElement>(null);
+
+  function receber(lista: FileList | null) {
+    if (!lista || desabilitado) return;
+    const todos = Array.from(lista).slice(0, multiplo ? undefined : 1);
+    const ok = (f: File) => extensoes.some((e) => f.name.toLowerCase().endsWith(e.toLowerCase()));
+    onArquivos(todos.filter(ok), todos.filter((f) => !ok(f)).map((f) => f.name));
+    if (entrada.current) entrada.current.value = ""; // permite escolher o mesmo arquivo de novo
+  }
+
+  return (
+    <label
+      onDragOver={(e) => {
+        e.preventDefault();
+        if (!desabilitado) setArrastando(true);
+      }}
+      onDragLeave={() => setArrastando(false)}
+      onDrop={(e) => {
+        e.preventDefault();
+        setArrastando(false);
+        receber(e.dataTransfer.files);
+      }}
+      className={`flex flex-col items-center gap-2 rounded-xl border-2 border-dashed px-4 py-8 text-center transition ${
+        desabilitado
+          ? "cursor-not-allowed border-line bg-paper opacity-60"
+          : arrastando
+            ? "cursor-copy border-action bg-action/5"
+            : "cursor-pointer border-line bg-paper hover:border-brand"
+      }`}
+    >
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="text-muted">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M12 18v-6M9 15l3-3 3 3" />
+      </svg>
+      <span className="text-sm font-semibold text-ink">{titulo}</span>
+      {dica && <span className="text-xs text-muted">{dica}</span>}
+      <input
+        ref={entrada}
+        type="file"
+        multiple={multiplo}
+        accept={extensoes.join(",")}
+        disabled={desabilitado}
+        className="hidden"
+        onChange={(e) => receber(e.target.files)}
+      />
+    </label>
+  );
+}
+
+/** Mensagem de erro da API (FastAPI devolve {detail}). */
+export async function erroDaApi(resposta: Response, padrao: string): Promise<string> {
+  const dados = await resposta.json().catch(() => null);
+  const detalhe = dados?.detail;
+  return typeof detalhe === "string" && detalhe ? detalhe : padrao;
 }
 
 // --- Barra de progresso ------------------------------------------------------------

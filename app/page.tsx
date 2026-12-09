@@ -39,6 +39,26 @@ const grupos: { titulo: string; descricao: string; ferramentas: Ferramenta[] }[]
     ],
   },
   {
+    titulo: "Parâmetros e fórmulas",
+    descricao: "Bibliotecas prontas para importar no RM.",
+    ferramentas: [
+      {
+        href: "/parametros-gerais",
+        titulo: "Parâmetros Gerais",
+        descricao: "Arquivos de parâmetros gerais exportados do RM: veja cada página com os valores, suba os seus e baixe um ou vários.",
+        icone: i("M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"),
+        etiquetas: ["XML do RM", "biblioteca"],
+      },
+      {
+        href: "/cadastro-formulas",
+        titulo: "Cadastro de Fórmulas",
+        descricao: "Suba fórmulas exportadas do RM, encontre pelo código e título, leia o texto e baixe uma ou várias num arquivo só.",
+        icone: i("M4 4h16v16H4zM8 9h3M9.5 7.5v3M13 9h3M8 15.5l3-3M8 12.5l3 3M13 14h3M13 16h3"),
+        etiquetas: [".TotvsFormula", "biblioteca"],
+      },
+    ],
+  },
+  {
     titulo: "Integração com o RM",
     descricao: "Leem e gravam no RM do cliente pelo conector, na sua máquina.",
     ferramentas: [

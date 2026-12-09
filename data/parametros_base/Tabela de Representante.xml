@@ -1,0 +1,597 @@
+<?xml version="1.0" standalone="yes"?>
+<_x0030_4.01>
+  <MovGeralParamsForm>
+    <ClassName>RM.Mov.Parametros.MovGeralParams</ClassName>
+    <ClassProps>NumDeCcusto</ClassProps>
+    <Conteudo xsi:type="xs:short" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">2</Conteudo>
+  </MovGeralParamsForm>
+  <MovGeralParamsForm>
+    <ClassName>RM.Mov.Parametros.MovGeralParams</ClassName>
+    <ClassProps>NumDecPeso</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">2</Conteudo>
+  </MovGeralParamsForm>
+  <MovGeralParamsForm>
+    <ClassName>RM.Mov.Parametros.MovGeralParams</ClassName>
+    <ClassProps>NumDecTributos</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">2</Conteudo>
+  </MovGeralParamsForm>
+  <MovGeralParamsForm>
+    <ClassName>RM.Mov.Parametros.MovGeralParams</ClassName>
+    <ClassProps>NumDecValores</ClassProps>
+    <Conteudo xsi:type="xs:short" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">2</Conteudo>
+  </MovGeralParamsForm>
+  <MovGeralParamsForm>
+    <ClassName>RM.Mov.Parametros.MovGeralParams</ClassName>
+    <ClassProps>NumDecSaldo</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">2</Conteudo>
+  </MovGeralParamsForm>
+  <MovGeralParamsForm>
+    <ClassName>RM.Mov.Parametros.MovGeralParams</ClassName>
+    <ClassProps>MaxlinhasFiltroMov</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">1000</Conteudo>
+  </MovGeralParamsForm>
+  <MovGeralParamsForm>
+    <ClassName>RM.Mov.Parametros.MovGeralParams</ClassName>
+    <ClassProps>DefaultCasasDecUnd</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </MovGeralParamsForm>
+  <MovGeralParamsForm>
+    <ClassName>RM.Mov.Parametros.MovGeralParams</ClassName>
+    <ClassProps>DataFimMov</ClassProps>
+    <Conteudo xsi:type="xs:dateTime" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">2100-12-31T00:00:00</Conteudo>
+  </MovGeralParamsForm>
+  <MovGeralParamsForm>
+    <ClassName>RM.Mov.Parametros.MovGeralParams</ClassName>
+    <ClassProps>DataInicioMov</ClassProps>
+    <Conteudo xsi:type="xs:dateTime" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">2019-12-31T00:00:00</Conteudo>
+  </MovGeralParamsForm>
+  <MovGeralParamsForm>
+    <ClassName>RM.Mov.Parametros.MovGeralParams</ClassName>
+    <ClassProps>ArredOuTrunca</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">A</Conteudo>
+  </MovGeralParamsForm>
+  <MovGeralParamsForm>
+    <ClassName>RM.Mov.Parametros.MovGeralParams</ClassName>
+    <ClassProps>AgrupaCfoDifFaturar</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </MovGeralParamsForm>
+  <MovGeralParamsForm>
+    <ClassName>RM.Mov.Parametros.MovGeralParams</ClassName>
+    <ClassProps>FluigIdEmpresa</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </MovGeralParamsForm>
+  <MovGeralParamsForm>
+    <ClassName>RM.Mov.Parametros.MovGeralParams</ClassName>
+    <ClassProps>UsarIAParaAuxiliarCadastros</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </MovGeralParamsForm>
+  <MovGeralParamsForm>
+    <ClassName>RM.Mov.Parametros.MovGeralParams</ClassName>
+    <ClassProps>UsaUsuarioCancelamentoWfFluig</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </MovGeralParamsForm>
+  <MovGeralParamsForm>
+    <ClassName>RM.Mov.Parametros.MovGeralParams</ClassName>
+    <ClassProps>UsuarioCancelamentoWfFluig</ClassProps>
+  </MovGeralParamsForm>
+  <MovGeralParamsForm>
+    <ClassName>RM.Mov.Parametros.MovGeralParams</ClassName>
+    <ClassProps>TaxaMensalJuros</ClassProps>
+    <Conteudo xsi:type="xs:decimal" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0.0000</Conteudo>
+  </MovGeralParamsForm>
+  <MovGeralParamsForm>
+    <ClassName>RM.Mov.Parametros.MovGeralParams</ClassName>
+    <ClassProps>SobreporValComDefault</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </MovGeralParamsForm>
+  <MovGeralParamsForm>
+    <ClassName>RM.Mov.Parametros.MovGeralParams</ClassName>
+    <ClassProps>RemetenteEmail</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">U</Conteudo>
+  </MovGeralParamsForm>
+  <MovGeralParamsForm>
+    <ClassName>RM.Mov.Parametros.MovGeralParams</ClassName>
+    <ClassProps>PermiteVizualTab</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">1</Conteudo>
+  </MovGeralParamsForm>
+  <MovGeralCalendParamsForm>
+    <ClassName>RM.Mov.Parametros.MovGeralParams</ClassName>
+    <ClassProps>CodCalendario</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </MovGeralCalendParamsForm>
+  <MovGeralNumMovParamsForm>
+    <ClassName>RM.Mov.Parametros.MovGeralNumMovParams</ClassName>
+    <ClassProps>Serie</ClassProps>
+  </MovGeralNumMovParamsForm>
+  <MovGeralNumSeqMovParamsForm>
+    <ClassName>RM.Mov.Parametros.MovGeralNumSeqMovParams</ClassName>
+    <ClassProps>Serie</ClassProps>
+  </MovGeralNumSeqMovParamsForm>
+  <EstGeralClassificacaoParamsForm>
+    <ClassName>RM.Est.Parametros.EstGeralClassificacaoParams</ClassName>
+    <ClassProps>TabClassPrdCfo</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </EstGeralClassificacaoParamsForm>
+  <EstGeralClassificacaoParamsForm>
+    <ClassName>RM.Est.Parametros.EstGeralClassificacaoParams</ClassName>
+    <ClassProps>UsarMascaraTabOpcional</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </EstGeralClassificacaoParamsForm>
+  <EstGeralClassificacaoParamsForm>
+    <ClassName>RM.Est.Parametros.EstGeralClassificacaoParams</ClassName>
+    <ClassProps>UsaTabEstoque5</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </EstGeralClassificacaoParamsForm>
+  <EstGeralClassificacaoParamsForm>
+    <ClassName>RM.Est.Parametros.EstGeralClassificacaoParams</ClassName>
+    <ClassProps>MascTabEstoque5</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </EstGeralClassificacaoParamsForm>
+  <EstGeralClassificacaoParamsForm>
+    <ClassName>RM.Est.Parametros.EstGeralClassificacaoParams</ClassName>
+    <ClassProps>NomeTabEstoque5</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </EstGeralClassificacaoParamsForm>
+  <EstGeralClassificacaoParamsForm>
+    <ClassName>RM.Est.Parametros.EstGeralClassificacaoParams</ClassName>
+    <ClassProps>UsaTabEstoque3</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </EstGeralClassificacaoParamsForm>
+  <EstGeralClassificacaoParamsForm>
+    <ClassName>RM.Est.Parametros.EstGeralClassificacaoParams</ClassName>
+    <ClassProps>MascTabEstoque3</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">####</Conteudo>
+  </EstGeralClassificacaoParamsForm>
+  <EstGeralClassificacaoParamsForm>
+    <ClassName>RM.Est.Parametros.EstGeralClassificacaoParams</ClassName>
+    <ClassProps>NomeTabEstoque3</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">Status</Conteudo>
+  </EstGeralClassificacaoParamsForm>
+  <EstGeralClassificacaoParamsForm>
+    <ClassName>RM.Est.Parametros.EstGeralClassificacaoParams</ClassName>
+    <ClassProps>UsaTabEstoque4</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </EstGeralClassificacaoParamsForm>
+  <EstGeralClassificacaoParamsForm>
+    <ClassName>RM.Est.Parametros.EstGeralClassificacaoParams</ClassName>
+    <ClassProps>MascTabEstoque4</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </EstGeralClassificacaoParamsForm>
+  <EstGeralClassificacaoParamsForm>
+    <ClassName>RM.Est.Parametros.EstGeralClassificacaoParams</ClassName>
+    <ClassProps>NomeTabEstoque4</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </EstGeralClassificacaoParamsForm>
+  <EstGeralClassificacaoParamsForm>
+    <ClassName>RM.Est.Parametros.EstGeralClassificacaoParams</ClassName>
+    <ClassProps>UsaTabEstoque2</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </EstGeralClassificacaoParamsForm>
+  <EstGeralClassificacaoParamsForm>
+    <ClassName>RM.Est.Parametros.EstGeralClassificacaoParams</ClassName>
+    <ClassProps>MascTabEstoque2</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">####</Conteudo>
+  </EstGeralClassificacaoParamsForm>
+  <EstGeralClassificacaoParamsForm>
+    <ClassName>RM.Est.Parametros.EstGeralClassificacaoParams</ClassName>
+    <ClassProps>NomeTabEstoque2</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">Classe</Conteudo>
+  </EstGeralClassificacaoParamsForm>
+  <EstGeralClassificacaoParamsForm>
+    <ClassName>RM.Est.Parametros.EstGeralClassificacaoParams</ClassName>
+    <ClassProps>UsaTabEstoque1</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">7</Conteudo>
+  </EstGeralClassificacaoParamsForm>
+  <EstGeralClassificacaoParamsForm>
+    <ClassName>RM.Est.Parametros.EstGeralClassificacaoParams</ClassName>
+    <ClassProps>MascTabEstoque1</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">####</Conteudo>
+  </EstGeralClassificacaoParamsForm>
+  <EstGeralClassificacaoParamsForm>
+    <ClassName>RM.Est.Parametros.EstGeralClassificacaoParams</ClassName>
+    <ClassProps>NomeTabEstoque1</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">Tipo</Conteudo>
+  </EstGeralClassificacaoParamsForm>
+  <EstGeralFabricanteParamsForm>
+    <ClassName>RM.Est.Parametros.EstGeralFabricanteParams</ClassName>
+    <ClassProps>UsaTabEstFabric</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </EstGeralFabricanteParamsForm>
+  <EstGeralFabricanteParamsForm>
+    <ClassName>RM.Est.Parametros.EstGeralFabricanteParams</ClassName>
+    <ClassProps>MascFabric</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">###</Conteudo>
+  </EstGeralFabricanteParamsForm>
+  <EstGeralFabricanteParamsForm>
+    <ClassName>RM.Est.Parametros.EstGeralFabricanteParams</ClassName>
+    <ClassProps>NomeFabric</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">Fabricantes</Conteudo>
+  </EstGeralFabricanteParamsForm>
+  <EstGeralFilialParamsForm>
+    <ClassName>RM.Est.Parametros.EstGeralFilialParams</ClassName>
+    <ClassProps>CampoDescFilial</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">F</Conteudo>
+  </EstGeralFilialParamsForm>
+  <MovGeralFuncParamsForm>
+    <ClassName>RM.Mov.Parametros.MovGeralFuncParams</ClassName>
+    <ClassProps>RelacVendFilial</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </MovGeralFuncParamsForm>
+  <MovGeralFuncParamsForm>
+    <ClassName>RM.Mov.Parametros.MovGeralFuncParams</ClassName>
+    <ClassProps>MascFuncionario</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">###</Conteudo>
+  </MovGeralFuncParamsForm>
+  <MovGeralFuncParamsForm>
+    <ClassName>RM.Mov.Parametros.MovGeralFuncParams</ClassName>
+    <ClassProps>NomeVendedor</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">Funcionário</Conteudo>
+  </MovGeralFuncParamsForm>
+  <EstGeralLocalParamsForm>
+    <ClassName>RM.Est.Parametros.EstGeralLocalParams</ClassName>
+    <ClassProps>MascCodLocEndereco</ClassProps>
+  </EstGeralLocalParamsForm>
+  <EstGeralLocalParamsForm>
+    <ClassName>RM.Est.Parametros.EstGeralLocalParams</ClassName>
+    <ClassProps>UsaLocalUnico</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </EstGeralLocalParamsForm>
+  <EstGeralLocalParamsForm>
+    <ClassName>RM.Est.Parametros.EstGeralLocalParams</ClassName>
+    <ClassProps>MascLocal</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">###</Conteudo>
+  </EstGeralLocalParamsForm>
+  <EstGeralLocalParamsForm>
+    <ClassName>RM.Est.Parametros.EstGeralLocalParams</ClassName>
+    <ClassProps>NomeLocal</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">Local de Estoque</Conteudo>
+  </EstGeralLocalParamsForm>
+  <MovGeralMenParamsForm>
+    <ClassName>RM.Mov.Parametros.MovGeralMenParams</ClassName>
+    <ClassProps>NomeTabMensagem</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">Mensagens</Conteudo>
+  </MovGeralMenParamsForm>
+  <EstGeralPrdParamsForm>
+    <ClassName>RM.Est.Parametros.EstProdutoParams</ClassName>
+    <ClassProps>MascaraHierarquiaProd</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </EstGeralPrdParamsForm>
+  <EstGeralPrdParamsForm>
+    <ClassName>RM.Est.Parametros.EstProdutoParams</ClassName>
+    <ClassProps>MascCodProd</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">##########</Conteudo>
+  </EstGeralPrdParamsForm>
+  <EstGeralPrdParamsForm>
+    <ClassName>RM.Est.Parametros.EstProdutoParams</ClassName>
+    <ClassProps>UsarCampoComplementarVisao</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </EstGeralPrdParamsForm>
+  <EstGeralPrdParamsForm>
+    <ClassName>RM.Est.Parametros.EstProdutoParams</ClassName>
+    <ClassProps>UsarResponsavelProduto</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </EstGeralPrdParamsForm>
+  <EstGeralPrdParamsForm>
+    <ClassName>RM.Est.Parametros.EstProdutoParams</ClassName>
+    <ClassProps>NaoAlterarCodigoPrd</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </EstGeralPrdParamsForm>
+  <EstGeralPrdParamsForm>
+    <ClassName>RM.Est.Parametros.EstProdutoParams</ClassName>
+    <ClassProps>CompletaUltimoNivelCodPrd</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </EstGeralPrdParamsForm>
+  <EstGeralPrdParamsForm>
+    <ClassName>RM.Est.Parametros.EstProdutoParams</ClassName>
+    <ClassProps>CodAuxiliarUnicoPrd</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </EstGeralPrdParamsForm>
+  <EstGeralPrdParamsForm>
+    <ClassName>RM.Est.Parametros.EstProdutoParams</ClassName>
+    <ClassProps>NomeTabelaProd</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">Produto/Serviços</Conteudo>
+  </EstGeralPrdParamsForm>
+  <EstGeralPrdParamsForm>
+    <ClassName>RM.Est.Parametros.EstProdutoParams</ClassName>
+    <ClassProps>LimiteDescProduto</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </EstGeralPrdParamsForm>
+  <EstGeralPrdParamsForm>
+    <ClassName>RM.Est.Parametros.EstProdutoParams</ClassName>
+    <ClassProps>DescricaoPrdComLimite</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </EstGeralPrdParamsForm>
+  <EstGeralPrdParamsForm>
+    <ClassName>RM.Est.Parametros.EstProdutoParams</ClassName>
+    <ClassProps>CampoDescreveProduto</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">D</Conteudo>
+  </EstGeralPrdParamsForm>
+  <EstGeralPrdParamsForm>
+    <ClassName>RM.Est.Parametros.EstProdutoParams</ClassName>
+    <ClassProps>CodUnidadeProd</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">UN</Conteudo>
+  </EstGeralPrdParamsForm>
+  <EstGeralPrdParamsForm>
+    <ClassName>RM.Est.Parametros.EstProdutoParams</ClassName>
+    <ClassProps>NumSeqCodigoReduzido</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">47</Conteudo>
+  </EstGeralPrdParamsForm>
+  <EstGeralPrdParamsForm>
+    <ClassName>RM.Est.Parametros.EstProdutoParams</ClassName>
+    <ClassProps>TipoHistorico</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </EstGeralPrdParamsForm>
+  <EstGeralPrdParamsForm>
+    <ClassName>RM.Est.Parametros.EstProdutoParams</ClassName>
+    <ClassProps>MascCodReduzProd</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">#####</Conteudo>
+  </EstGeralPrdParamsForm>
+  <EstGeralPrdParamsForm>
+    <ClassName>RM.Est.Parametros.EstProdutoParams</ClassName>
+    <ClassProps>UsaCodReduzProd</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">1</Conteudo>
+  </EstGeralPrdParamsForm>
+  <EstGeralPrdParamsForm>
+    <ClassName>RM.Est.Parametros.EstProdutoParams</ClassName>
+    <ClassProps>CopiaCodReduzCodPrincipal</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </EstGeralPrdParamsForm>
+  <EstGeralPrdParamsForm>
+    <ClassName>RM.Est.Parametros.EstProdutoParams</ClassName>
+    <ClassProps>TabClassifAgrupaProdutos</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </EstGeralPrdParamsForm>
+  <EstGeralPrdParamsForm>
+    <ClassName>RM.Est.Parametros.EstProdutoParams</ClassName>
+    <ClassProps>UsaContaTrabalhoProduto</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </EstGeralPrdParamsForm>
+  <EstGeralPrdParamsForm>
+    <ClassName>RM.Est.Parametros.EstProdutoParams</ClassName>
+    <ClassProps>CadastrarCaracteristicasFisicas</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </EstGeralPrdParamsForm>
+  <EstGeralPrdParamsForm>
+    <ClassName>RM.Est.Parametros.EstProdutoParams</ClassName>
+    <ClassProps>CadastraCliForProduto</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </EstGeralPrdParamsForm>
+  <EstGeralPrdParamsForm>
+    <ClassName>RM.Est.Parametros.EstProdutoParams</ClassName>
+    <ClassProps>UsaProdutoSimilar</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </EstGeralPrdParamsForm>
+  <EstGeralPrdParamsForm>
+    <ClassName>RM.Est.Parametros.EstProdutoParams</ClassName>
+    <ClassProps>UsaPrdComposto</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </EstGeralPrdParamsForm>
+  <EstGeralPrdParamsForm>
+    <ClassName>RM.Est.Parametros.EstProdutoParams</ClassName>
+    <ClassProps>UsaDecimalNoProduto</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </EstGeralPrdParamsForm>
+  <EstGeralPrdParamsForm>
+    <ClassName>RM.Est.Parametros.EstProdutoParams</ClassName>
+    <ClassProps>UsaDadosFiscaisProduto</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </EstGeralPrdParamsForm>
+  <EstGeralOpcionaisParamsForm>
+    <ClassName>RM.Est.Parametros.EstGeralOpcionaisParams</ClassName>
+    <ClassProps>NomeCampoLivre1Prd</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">Campo Livre 1</Conteudo>
+  </EstGeralOpcionaisParamsForm>
+  <EstGeralOpcionaisParamsForm>
+    <ClassName>RM.Est.Parametros.EstGeralOpcionaisParams</ClassName>
+    <ClassProps>NomeCampoLivre2Prd</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">Campo Livre 2</Conteudo>
+  </EstGeralOpcionaisParamsForm>
+  <EstGeralOpcionaisParamsForm>
+    <ClassName>RM.Est.Parametros.EstGeralOpcionaisParams</ClassName>
+    <ClassProps>NomeCampoLivre3Prd</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">Campo Livre 3</Conteudo>
+  </EstGeralOpcionaisParamsForm>
+  <EstGeralDatasParamsForm>
+    <ClassName>RM.Est.Parametros.EstGeralDatasParams</ClassName>
+    <ClassProps>EdicaoPrdDataExtra1</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </EstGeralDatasParamsForm>
+  <EstGeralDatasParamsForm>
+    <ClassName>RM.Est.Parametros.EstGeralDatasParams</ClassName>
+    <ClassProps>NomePrdDataExtra1</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">Data Opcional 1</Conteudo>
+  </EstGeralDatasParamsForm>
+  <EstGeralDatasParamsForm>
+    <ClassName>RM.Est.Parametros.EstGeralDatasParams</ClassName>
+    <ClassProps>EdicaoPrdDataExtra2</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </EstGeralDatasParamsForm>
+  <EstGeralDatasParamsForm>
+    <ClassName>RM.Est.Parametros.EstGeralDatasParams</ClassName>
+    <ClassProps>NomePrdDataExtra2</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">Data Opcional 2</Conteudo>
+  </EstGeralDatasParamsForm>
+  <EstGeralPrdGradeParamsForm>
+    <ClassName>RM.Est.Parametros.EstProdutoParams</ClassName>
+    <ClassProps>Separador</ClassProps>
+  </EstGeralPrdGradeParamsForm>
+  <EstGeralPrdGradeParamsForm>
+    <ClassName>RM.Est.Parametros.EstProdutoParams</ClassName>
+    <ClassProps>NomeGradeNumerada</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">Grade Numerada</Conteudo>
+  </EstGeralPrdGradeParamsForm>
+  <EstGeralPrdGradeParamsForm>
+    <ClassName>RM.Est.Parametros.EstProdutoParams</ClassName>
+    <ClassProps>UsaGrdNumerada</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </EstGeralPrdGradeParamsForm>
+  <EstGeralPrdGradeParamsForm>
+    <ClassName>RM.Est.Parametros.EstProdutoParams</ClassName>
+    <ClassProps>GradeNumeradaPorProduto</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </EstGeralPrdGradeParamsForm>
+  <EstGeralPrdLoteParamsForm>
+    <ClassName>RM.Est.Parametros.EstProdutoParams</ClassName>
+    <ClassProps>UsaCodBarras</ClassProps>
+    <Conteudo xsi:type="xs:short" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </EstGeralPrdLoteParamsForm>
+  <EstGeralPrdLoteParamsForm>
+    <ClassName>RM.Est.Parametros.EstProdutoParams</ClassName>
+    <ClassProps>MascaraNumLote</ClassProps>
+  </EstGeralPrdLoteParamsForm>
+  <EstGeralPrdLoteParamsForm>
+    <ClassName>RM.Est.Parametros.EstProdutoParams</ClassName>
+    <ClassProps>NumeroLoteSeq</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </EstGeralPrdLoteParamsForm>
+  <EstGeralPrdLoteParamsForm>
+    <ClassName>RM.Est.Parametros.EstProdutoParams</ClassName>
+    <ClassProps>NumLoteRepetido</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </EstGeralPrdLoteParamsForm>
+  <EstGeralPrdLoteParamsForm>
+    <ClassName>RM.Est.Parametros.EstProdutoParams</ClassName>
+    <ClassProps>PermiteLoteNumSerie</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </EstGeralPrdLoteParamsForm>
+  <EstGeralPrdGradePrecosParamsForm>
+    <ClassName>RM.Est.Parametros.EstProdutoParams</ClassName>
+    <ClassProps>UsaPreco1Produto</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </EstGeralPrdGradePrecosParamsForm>
+  <EstGeralPrdGradePrecosParamsForm>
+    <ClassName>RM.Est.Parametros.EstProdutoParams</ClassName>
+    <ClassProps>NomePreco1</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">Preço</Conteudo>
+  </EstGeralPrdGradePrecosParamsForm>
+  <EstGeralPrdGradePrecosParamsForm>
+    <ClassName>RM.Est.Parametros.EstProdutoParams</ClassName>
+    <ClassProps>UsaPreco2Produto</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </EstGeralPrdGradePrecosParamsForm>
+  <EstGeralPrdGradePrecosParamsForm>
+    <ClassName>RM.Est.Parametros.EstProdutoParams</ClassName>
+    <ClassProps>NomePreco2</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">Preço 2</Conteudo>
+  </EstGeralPrdGradePrecosParamsForm>
+  <EstGeralPrdGradePrecosParamsForm>
+    <ClassName>RM.Est.Parametros.EstProdutoParams</ClassName>
+    <ClassProps>CodMoedaPrecoProd1</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">R$</Conteudo>
+  </EstGeralPrdGradePrecosParamsForm>
+  <EstGeralPrdGradePrecosParamsForm>
+    <ClassName>RM.Est.Parametros.EstProdutoParams</ClassName>
+    <ClassProps>CodMoedaPrecoProd2</ClassProps>
+  </EstGeralPrdGradePrecosParamsForm>
+  <EstGeralPrdGradePrecosParamsForm>
+    <ClassName>RM.Est.Parametros.EstProdutoParams</ClassName>
+    <ClassProps>UsaPreco3Produto</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </EstGeralPrdGradePrecosParamsForm>
+  <EstGeralPrdGradePrecosParamsForm>
+    <ClassName>RM.Est.Parametros.EstProdutoParams</ClassName>
+    <ClassProps>NomePreco3</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">Preço 3</Conteudo>
+  </EstGeralPrdGradePrecosParamsForm>
+  <EstGeralPrdGradePrecosParamsForm>
+    <ClassName>RM.Est.Parametros.EstProdutoParams</ClassName>
+    <ClassProps>UsaPreco4Produto</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </EstGeralPrdGradePrecosParamsForm>
+  <EstGeralPrdGradePrecosParamsForm>
+    <ClassName>RM.Est.Parametros.EstProdutoParams</ClassName>
+    <ClassProps>NomePreco4</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">Preço 4</Conteudo>
+  </EstGeralPrdGradePrecosParamsForm>
+  <EstGeralPrdGradePrecosParamsForm>
+    <ClassName>RM.Est.Parametros.EstProdutoParams</ClassName>
+    <ClassProps>CodMoedaPrecoProd3</ClassProps>
+  </EstGeralPrdGradePrecosParamsForm>
+  <EstGeralPrdGradePrecosParamsForm>
+    <ClassName>RM.Est.Parametros.EstProdutoParams</ClassName>
+    <ClassProps>CodMoedaPrecoProd4</ClassProps>
+  </EstGeralPrdGradePrecosParamsForm>
+  <EstGeralPrdGradePrecosParamsForm>
+    <ClassName>RM.Est.Parametros.EstProdutoParams</ClassName>
+    <ClassProps>UsaPreco5Produto</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </EstGeralPrdGradePrecosParamsForm>
+  <EstGeralPrdGradePrecosParamsForm>
+    <ClassName>RM.Est.Parametros.EstProdutoParams</ClassName>
+    <ClassProps>NomePreco5</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">Preço 5</Conteudo>
+  </EstGeralPrdGradePrecosParamsForm>
+  <EstGeralPrdGradePrecosParamsForm>
+    <ClassName>RM.Est.Parametros.EstProdutoParams</ClassName>
+    <ClassProps>CodMoedaPrecoProd5</ClassProps>
+  </EstGeralPrdGradePrecosParamsForm>
+  <MovGeralRepresParamsForm>
+    <ClassName>RM.Mov.Parametros.MovGeralRepresParams</ClassName>
+    <ClassProps>CampoDescRepres</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">N</Conteudo>
+  </MovGeralRepresParamsForm>
+  <MovGeralRepresParamsForm>
+    <ClassName>RM.Mov.Parametros.MovGeralRepresParams</ClassName>
+    <ClassProps>MascTabRepres</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">####</Conteudo>
+  </MovGeralRepresParamsForm>
+  <MovGeralRepresParamsForm>
+    <ClassName>RM.Mov.Parametros.MovGeralRepresParams</ClassName>
+    <ClassProps>NomeTabRepres</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">Representantes</Conteudo>
+  </MovGeralRepresParamsForm>
+  <MovGeralTranspParamsForm>
+    <ClassName>RM.Mov.Parametros.MovGeralTranspParams</ClassName>
+    <ClassProps>NomeTransportadora</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">Transportadora</Conteudo>
+  </MovGeralTranspParamsForm>
+  <MovGeralTranspParamsForm>
+    <ClassName>RM.Mov.Parametros.MovGeralTranspParams</ClassName>
+    <ClassProps>CampoDescTransp</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">N</Conteudo>
+  </MovGeralTranspParamsForm>
+  <MovGeralSegNumSequencialParamsForm>
+    <ClassName>RM.Mov.Parametros.MovGeralSegNumSequencialParams</ClassName>
+    <ClassProps>SegNumeroGeral</ClassProps>
+    <Conteudo xsi:type="xs:decimal" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </MovGeralSegNumSequencialParamsForm>
+  <MovGeralNatOrcamentoParamsForm>
+    <ClassName>RM.Mov.Parametros.MovGeralNatOrcamentoParams</ClassName>
+    <ClassProps>UtilizaTbNatOrcamentoFin</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </MovGeralNatOrcamentoParamsForm>
+  <MovGeralNatOrcamentoParamsForm>
+    <ClassName>RM.Mov.Parametros.MovGeralNatOrcamentoParams</ClassName>
+    <ClassProps>PermiteGlobaisNatOrcamentaria</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </MovGeralNatOrcamentoParamsForm>
+  <MovGeralNatOrcamentoParamsForm>
+    <ClassName>RM.Mov.Parametros.MovGeralNatOrcamentoParams</ClassName>
+    <ClassProps>MascaraNatOrcamentaria</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">#.#.##.##.##.###</Conteudo>
+  </MovGeralNatOrcamentoParamsForm>
+  <EstGeralProdutoParamsForm>
+    <ClassName>RM.Est.Parametros.EstGeralProdutoParams</ClassName>
+    <ClassProps>UsaProdutoGlobal</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </EstGeralProdutoParamsForm>
+  <EstGeralPrdGrupoProdutoParamsForm>
+    <ClassName>RM.Est.Parametros.EstGeralPrdGrupoProdutoParams</ClassName>
+    <ClassProps>MascGrupoProdutos</ClassProps>
+  </EstGeralPrdGrupoProdutoParamsForm>
+  <EstGeralMarcaParamsForm>
+    <ClassName>RM.Est.Parametros.EstGeralMarcaParams</ClassName>
+    <ClassProps>UsaMarcaGlobal</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </EstGeralMarcaParamsForm>
+  <EstGeralMarcaParamsForm>
+    <ClassName>RM.Est.Parametros.EstGeralMarcaParams</ClassName>
+    <ClassProps>MascMarca</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">#####</Conteudo>
+  </EstGeralMarcaParamsForm>
+  <EstGeralMarcaParamsForm>
+    <ClassName>RM.Est.Parametros.EstGeralMarcaParams</ClassName>
+    <ClassProps>NomeMarca</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">Marca</Conteudo>
+  </EstGeralMarcaParamsForm>
+</_x0030_4.01>

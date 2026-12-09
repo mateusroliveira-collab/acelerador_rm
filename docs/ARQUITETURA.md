@@ -57,6 +57,9 @@ Consequências:
 | `config.py` | Grupos de movimento (1.1 a 4.1), pastas da biblioteca |
 | `xml_cleaner.py` | Higienização de XML (zera campos que amarram ao ambiente de origem) |
 | `pesquisa_xml.py` | Pesquisa global por código/descrição (sem acento, com cache) |
+| `parametros_gerais.py` | Lê XMLs de parâmetros gerais do RM (código, páginas, tipos e valores) e indexa a base fixa `data/parametros_base/` |
+| `formulas_totvs.py` | Lê e monta arquivos `.TotvsFormula` (gzip + `ArrayOfRMSImpExpDataItem`): separa as fórmulas sem alterar os itens (o `Crc` continua válido) |
+| `download.py` | Resposta de download com nome de arquivo seguro (ASCII + UTF-8) |
 | `regras_xml.py` | Lê os parâmetros do XML de tipo de movimento e gera a **regra de negócio** |
 | `mit41/pre_processador.py` | Estrutura do PDF da MIT: índice, subprocessos, AS IS/TO BE/GAP |
 | `mit41/parser.py` | Lê a saída do interpretador (`[INICIO_MOVIMENTO]`, `CAMPO=valor`) |
@@ -114,6 +117,25 @@ Todas sob `/api`. A documentação interativa fica em `/docs` (local).
 | POST | `/{chave}/lote-xlsx` | Valida planilha .xlsx (devolve planilha marcada se houver erro) |
 | POST | `/{chave}/validar`, `/{chave}/gerar` | Um registro (formulário) |
 
+### Parâmetros Gerais (`/api/parametros`)
+| Método | Rota | O que faz |
+|---|---|---|
+| GET | `/listar?q=` | Base fixa + enviados, filtrando pelo nome |
+| POST | `/enviar` | Um XML por chamada (validado; o mesmo arquivo não duplica) |
+| GET | `/resumo?arquivo=` ou `?id=` | Parâmetros por página, com tipo e valor |
+| GET | `/baixar?arquivo=` ou `?id=` | O arquivo exatamente como foi guardado |
+| POST | `/baixar-varios` | `{arquivos: [...], ids: [...]}` → `.zip` (até 200) |
+| DELETE | `/{id}` | Exclusão reversível de um enviado |
+
+### Cadastro de Fórmulas (`/api/formulas`)
+| Método | Rota | O que faz |
+|---|---|---|
+| POST | `/enviar` | Um `.TotvsFormula` por chamada (até 4 MB): cada fórmula vira uma linha; a mesma fórmula não duplica |
+| GET | `/listar?q=&aplicacao=&no_texto=` | Fórmulas (sem o XML), contagem por sistema e de versões; até 500 por resposta |
+| GET | `/{id}` | Código, título, sistema, texto e dependências |
+| GET | `/baixar?ids=1,2,3` | Um `.TotvsFormula` com as fórmulas na ordem pedida (até 1000) |
+| DELETE | `/{id}` | Exclusão reversível |
+
 ### Outras
 | Método | Rota | O que faz |
 |---|---|---|
@@ -127,6 +149,9 @@ Todas sob `/api`. A documentação interativa fica em `/docs` (local).
 | `registro_uso` | Ferramenta, ação, detalhes (JSON: contagens, termos de busca, nomes de arquivo), sucesso, data |
 | `xml_personalizado` | XMLs contribuídos: original, higienizado, campos zerados, `excluido`/`excluido_em` |
 | `cliente` | Código, nome, ativo e `config` (JSON por módulo, ex.: `codigos_acesso`) |
+| `parametro_personalizado` | XMLs de parâmetros enviados: código (ex.: 04.01), nome, conteúdo original, total de parâmetros, hash, `excluido`/`excluido_em` |
+| `formula_totvs` | Uma linha por fórmula: coligada, aplicação, código, título, texto, dependências, `item_xml` (item original), hash do conteúdo, arquivo de origem, `excluido`/`excluido_em` |
+| `impexp_preview` | A imagem `<preview>` dos itens de exportação do RM (igual em todos), guardada uma vez e recolocada no download |
 
 - `criar_tabelas()` roda no startup e é **idempotente**: cria tabelas novas e adiciona colunas que
   faltam (uma consulta ao `information_schema` quando o esquema já está em dia).
@@ -178,7 +203,8 @@ repetido. Resposta 2xx com `messages[].type == "error"` conta como falha.
 ### Pontos de atenção conhecidos
 - `/api/log/recentes` e `/api/log/resumo` são públicos (expõem termos de busca e nomes de XML).
 - `POST /api/xml/enviar` e `DELETE /api/xml/personalizado/{id}` são públicos (a exclusão é
-  reversível e registrada no log).
+  reversível e registrada no log). O mesmo vale para enviar/excluir em `/api/parametros` e
+  `/api/formulas`.
 - Se o site passar a ser acessado por gente de fora do time, priorize um login (ou proteção da
   Vercel) antes de qualquer outra coisa.
 
@@ -215,12 +241,15 @@ O servidor recebe a planilha, devolve o resultado e descarta. A senha só existe
 | `/gerador-dataserver` | `app/gerador-dataserver/page.tsx` (Cadastro da GUSUARIO) |
 | `/planilha-modelo` | `app/planilha-modelo/page.tsx` (pública, para o cliente) |
 | `/evento-contabil-automatico` | `app/evento-contabil-automatico/page.tsx` |
+| `/parametros-gerais` | `app/parametros-gerais/page.tsx` |
+| `/cadastro-formulas` | `app/cadastro-formulas/page.tsx` |
 
 Endereços antigos redirecionados em `next.config.mjs`: `/pre-processador-mit41` e `/analise-mit41`
 → `/hub-mit41`; `/conector-rm` → `/evento-contabil-automatico`.
 
 Componentes e utilitários: `app/components/ui.tsx` (peças visuais comuns: `PaginaFerramenta` --
-cabeçalho padrão com "← Ferramentas" --, `Secao`, `Aviso`, `Selo`, `BarraProgresso` e as classes
+cabeçalho padrão com "← Ferramentas" --, `Secao`, `Aviso`, `Selo`, `BarraProgresso`, `AreaArquivos`
+(arrastar e soltar um ou vários arquivos), `erroDaApi` e as classes
 `estilo.*` de campo e botão), `app/components/PostmanRm.tsx` (Postman facilitado pelo conector, em 3
 etapas -- conexão, requisição, resultado --, usado no Cadastro da GUSUARIO e no Evento Contábil
 Automático), `app/lib/registros.ts` (formato do GET do
