@@ -18,3 +18,6 @@ Thumbs.db
 
 # Conector local: configuração e código de pareamento da máquina
 conector_rm_config.json
+
+# Smoke test pessoal (fica só na máquina; o oficial é scripts/smoke_test.py)
+scripts/smoke_test_local.py
