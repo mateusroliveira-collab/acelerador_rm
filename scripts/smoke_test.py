@@ -94,6 +94,37 @@ checar("POST lote-xlsx (modelo vazio recusado)", r.status_code == 400)
 r = client.get("/api/dataserver/glb-usuario/modelo-csv")
 checar("GET /api/dataserver/glb-usuario/modelo-csv", r.status_code == 200 and b"CODUSUARIO" in r.content)
 
+# --- Módulos, bibliotecas e interpretadores MIT 041 ----------------------------------------
+r = client.get("/api/modulos")
+checar("GET /api/modulos", r.status_code == 200
+       and [m["chave"] for m in r.json()] == ["patrimonio", "fiscal", "financeiro", "contabil", "materiais"])
+
+r = client.get("/api/parametros/listar", params={"modulo": "fiscal"})
+checar("GET /api/parametros/listar (módulo)", r.status_code == 200 and r.json()["total"] > 0)
+
+_chave = r.json()["arquivos"][0]["chave"]
+r = client.get("/api/parametros/resumo", params={"chave": _chave})
+checar("GET /api/parametros/resumo (base fixa)", r.status_code == 200 and r.json()["total"] > 0)
+
+r = client.get("/api/parametros/listar", params={"modulo": "estoque"})
+checar("GET /api/parametros/listar (chave antiga vira materiais)", r.status_code == 200 and r.json()["total"] > 0)
+
+r = client.get("/api/formulas/listar", params={"modulo": "materiais"})
+checar("GET /api/formulas/listar (módulo)", r.status_code == 200 and "formulas" in r.json())
+
+r = client.get("/api/xml/pesquisar", params={"q": "nota", "modulo": "materiais"})
+checar("GET /api/xml/pesquisar (módulo)", r.status_code == 200 and r.json()["total"] > 0)
+
+_mit = "1. Dados Gerais\nCliente fictício\n2. Parâmetros gerais\nTexto de teste do smoke.\n"
+for _modulo in ("patrimonio", "fiscal", "financeiro", "contabil"):
+    r = client.get(f"/api/backoffice/{_modulo}/referencia")
+    checar(f"GET /api/backoffice/{_modulo}/referencia", r.status_code == 200 and len(r.json()["secoes"]) > 0)
+    r = client.post(f"/api/backoffice/{_modulo}/interpretar", json={"texto": _mit})
+    checar(f"POST /api/backoffice/{_modulo}/interpretar", r.status_code == 200 and "resumo" in r.json())
+
+r = client.get("/api/backoffice/materiais/referencia")
+checar("GET /api/backoffice/materiais/referencia (sem interpretador: 404)", r.status_code == 404)
+
 print()
 if falhas:
     print(f"{len(falhas)} falha(s).")

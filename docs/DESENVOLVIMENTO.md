@@ -30,7 +30,7 @@ variável só no terminal (`$env:DATABASE_URL = "..."`) — nunca em arquivo ver
 | Comando | Quando | O que garante |
 |---|---|---|
 | `python scripts/smoke_test.py` | **Antes de todo commit** (obrigatório) | A API importa e as rotas principais respondem (um import quebrado derruba a função única na Vercel) |
-| `python -m pytest -q tests` | Antes de todo commit | ~230 testes: regras de XML, requisitos e análise da MIT, matcher, DataServer, Excel, conector (site servido, bases, paralelismo, novas tentativas), segurança |
+| `python -m pytest -q tests` | Antes de todo commit | ~280 testes: regras de XML, requisitos e análise da MIT, matcher, interpretadores MIT 041 por módulo (MITs sintéticas), bibliotecas (XML de parâmetros, fórmulas, dicionário de XMLs, módulos), DataServer, Excel, conector (site servido, bases, paralelismo, novas tentativas), segurança |
 | `npx tsc --noEmit` | Ao mexer no frontend | Tipos do Next/React |
 | `npm run build` | Antes de mudanças grandes no frontend | Build de produção (localmente falha só pelo certificado corporativo ao baixar Google Fonts; na Vercel funciona) |
 

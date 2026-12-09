@@ -25,6 +25,8 @@ telas, veja o [Guia do analista](GUIA_DO_ANALISTA.md); para trabalhar no código
      ┌─────────────────────────────┐
      │ Neon Postgres (ou SQLite)   │
      │ uso, XMLs contribuídos,     │
+     │ parâmetros e fórmulas       │
+     │ enviados, anotações do time,│
      │ configuração de clientes    │
      └─────────────────────────────┘
 ```
@@ -35,7 +37,8 @@ recomendado é abrir pelo conector.
 
 - **O servidor nunca fala com o RM.** Quem fala é o conector, na máquina do analista.
 - **Arquivos estáticos versionados** (não mudam sem deploy): `data/xml_base/` (biblioteca de XMLs),
-  `data/regras_xml.json` (índice de regras), `public/conector/conector_rm.py`.
+  `data/regras_xml.json` (índice de regras), `data/parametros_base/` (base fixa de XML de
+  parâmetros: `catalogo.json` + `arquivos/`), `public/conector/conector_rm.py`.
 
 ## 2. Backend: uma função só
 
@@ -242,6 +245,16 @@ PDF ─► pdfplumber (texto + tabelas) ─► pre_processador (subprocessos, TO
 ```
 Nada é gravado, exceto o log de uso (contagens).
 
+### Interpretadores MIT 041 (Patrimônio, Fiscal, Financeiro, Contábil)
+```
+PDF ─► documento.ler_pdf (texto + tabelas, sem cabeçalho/marcadores; títulos pelo sumário e
+       pela numeração) ─► Documento (seções, tabelas que continuam na página seguinte)
+     ─► comum.conferir_documento (produto, sumário, numeração, sobras de modelo, cópias, escopo)
+     ─► <modulo>.interpretar (extrações e regras só do módulo)
+     ─► resumo + pontos (nível, trecho, página) + seções (com XML de parâmetros relacionados)
+```
+Nada é gravado, exceto o log de uso (módulo e contagens).
+
 ### Cadastro em lote (GlbUsuarioData)
 ```
 modelo .xlsx (gerado pelo site) ─► cliente preenche ─► /lote-xlsx (valida; planilha marcada)
@@ -256,7 +269,7 @@ O servidor recebe a planilha, devolve o resultado e descarta. A senha só existe
 
 | Rota | Arquivo |
 |---|---|
-| `/` | `app/page.tsx` (cards das ferramentas) |
+| `/` | `app/page.tsx` (grade dos módulos + ferramentas "para todos os módulos") |
 | `/hub-mit41` | `app/hub-mit41/page.tsx` (Hub MIT 41: interpretador + análise; a tela usa `/api/xml/hub-mit41-pdf`; `/api/xml/hub-mit41` aceita texto) |
 | `/buscador-xml` | `app/buscador-xml/page.tsx` |
 | `/validador-cnab` | `app/validador-cnab/page.tsx` |

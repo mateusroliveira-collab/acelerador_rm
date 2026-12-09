@@ -503,8 +503,11 @@ outro lugar) e algo errado pode passar. Use-os como uma revisão a mais, não co
 **O que fica guardado das fórmulas e parâmetros?** O que você enviar fica na biblioteca, visível para todo o time: o arquivo de parâmetros inteiro e, de cada fórmula, o item exportado pelo RM (inclui o usuário e o CNPJ gravados pelo RM na exportação). Não envie o que não puder ser compartilhado com o time.
 
 **Meus dados ficam salvos?** O site guarda apenas: log de uso (ferramenta, ação, contagens, termos
-pesquisados no Buscador e nomes de XML — sem conteúdo de MIT, de planilha ou senha), XMLs que você contribuir e configuração de clientes (códigos de
-acesso). MIT, planilhas e lotes são processados e descartados. Senha do RM nunca passa pelo site.
+pesquisados e nomes de arquivo — sem conteúdo de MIT, de planilha ou senha); o que você envia para
+as bibliotecas (XMLs de tipo de movimento, XML de parâmetros e fórmulas), que fica para todo o
+time; os nomes e descrições cadastrados em *Descrever*; e a configuração de clientes (códigos de
+acesso). MITs (Hub e interpretadores), planilhas e lotes são processados e descartados. Senha do
+RM nunca passa pelo site.
 
 **Achei um resultado errado.** Anote o caso (trecho da MIT, XML, linha do arquivo) e passe para o
 time técnico: cada regra é ajustável e cada correção vira um teste automatizado.
