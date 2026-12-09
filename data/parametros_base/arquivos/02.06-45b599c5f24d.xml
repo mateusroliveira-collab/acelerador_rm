@@ -1,0 +1,23 @@
+<?xml version="1.0" standalone="yes"?>
+<_x0030_2.06>
+  <FinIntegracaoImbParamsForm>
+    <ClassName>RM.Fin.Parametros.FinIntegracaoImbParams</ClassName>
+    <ClassProps>PermiteAlterarDataReajuste</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinIntegracaoImbParamsForm>
+  <FinIntegracaoImbParamsForm>
+    <ClassName>RM.Fin.Parametros.FinIntegracaoImbParams</ClassName>
+    <ClassProps>DefaultDataReajuste</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinIntegracaoImbParamsForm>
+  <FinIntegracaoImbParamsForm>
+    <ClassName>RM.Fin.Parametros.FinIntegracaoImbParams</ClassName>
+    <ClassProps>PermiteReajustarLanEnviadoBanco</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinIntegracaoImbParamsForm>
+  <FinIntegracaoImbParamsForm>
+    <ClassName>RM.Fin.Parametros.FinIntegracaoImbParams</ClassName>
+    <ClassProps>ReajustaValoresIntegracao</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinIntegracaoImbParamsForm>
+</_x0030_2.06>

@@ -1,0 +1,1053 @@
+<?xml version="1.0" standalone="yes"?>
+<_x0030_3.02>
+  <FisRegApurICMSParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>BuscarAliquotaEstado</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FisRegApurICMSParamsForm>
+  <FisRegApurICMSParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>UtilizaAliquotaEstado</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </FisRegApurICMSParamsForm>
+  <FisImpLafParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>EditaLancDIPI</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </FisImpLafParamsForm>
+  <FisImpLafParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>PermiteNotaRepetida</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FisImpLafParamsForm>
+  <FisImpLafParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>MascaraNumDoc</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">##########</Conteudo>
+  </FisImpLafParamsForm>
+  <FisImpLafParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>InicializaObservacao</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FisImpLafParamsForm>
+  <FisImpLafParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>EditaPrdLanc</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </FisImpLafParamsForm>
+  <FisImpLafParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>ConsisteDataES</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FisImpLafParamsForm>
+  <FisImpLafParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>ConsisteDataMovimento</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FisImpLafParamsForm>
+  <FisLafSaidaParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>DataEmissaoIgualDataSaida</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FisLafSaidaParamsForm>
+  <FisLafSaidaParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>SaidaComCliente</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </FisLafSaidaParamsForm>
+  <FisLafSaidaParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>NumeracaoAutomaticaSaida</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FisLafSaidaParamsForm>
+  <FisRegApurICMSCFOParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>EditaCFOOrigemDestino</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FisRegApurICMSCFOParamsForm>
+  <FisDefaultLafParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>SerieDefault</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">1</Conteudo>
+  </FisDefaultLafParamsForm>
+  <FisDefaultLafParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>TipoDocDefault</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FisDefaultLafParamsForm>
+  <FisICMSIPILafParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>EditaRsnAvancada</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FisICMSIPILafParamsForm>
+  <FisICMSIPILafParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>SelecNatCTRC</ClassProps>
+    <Conteudo xsi:type="xs:short" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FisICMSIPILafParamsForm>
+  <FisICMSIPILafParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>SelecNatAvanc</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">2</Conteudo>
+  </FisICMSIPILafParamsForm>
+  <FisICMSIPILafParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>EditaCampoFechamento</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FisICMSIPILafParamsForm>
+  <FisICMSLafParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>MercAutomatico</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FisICMSLafParamsForm>
+  <FisICMSLafParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>EditaMercadoria</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </FisICMSLafParamsForm>
+  <FisICMSLafParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>EditaDocFinal</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">E</Conteudo>
+  </FisICMSLafParamsForm>
+  <FisICMSLafParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>MascaraCupomFiscal</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">###.###</Conteudo>
+  </FisICMSLafParamsForm>
+  <FisICMSLafParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>MercadoriaNula</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FisICMSLafParamsForm>
+  <FisIntegFatParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>EditaCamposNFNucleus</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FisIntegFatParamsForm>
+  <FisIntegFatParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>AlteraLFiscaLRMNucleus</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </FisIntegFatParamsForm>
+  <FisTabTipoPrdParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>TipoOperacao</ClassProps>
+  </FisTabTipoPrdParamsForm>
+  <FisTabTipoPrdParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>NumTabelaTipoPrd</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">1</Conteudo>
+  </FisTabTipoPrdParamsForm>
+  <FisTabTributoParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>NomeTabTributo</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">Tributos</Conteudo>
+  </FisTabTributoParamsForm>
+  <FinCFOParamsForm>
+    <ClassName>RM.Fin.Parametros.FinCFOParams</ClassName>
+    <ClassProps>UsarDadosHistoricoAlteracaoLancamentoExtratoCliFor</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinCFOParamsForm>
+  <FinCFOParamsForm>
+    <ClassName>RM.Fin.Parametros.FinCFOParams</ClassName>
+    <ClassProps>CodCliForAutomaticoIntegracaoProtheusAtiva</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinCFOParamsForm>
+  <FinCFOParamsForm>
+    <ClassName>RM.Fin.Parametros.FinCFOParams</ClassName>
+    <ClassProps>UsarDadosBancariosGlobalCliFor</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinCFOParamsForm>
+  <FinCFOParamsForm>
+    <ClassName>RM.Fin.Parametros.FinCFOParams</ClassName>
+    <ClassProps>PermiteCNPJCliForGlobRepColDist</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinCFOParamsForm>
+  <FinCFOParamsForm>
+    <ClassName>RM.Fin.Parametros.FinCFOParams</ClassName>
+    <ClassProps>PermiteNomeContatoIgual</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinCFOParamsForm>
+  <FinCFOParamsForm>
+    <ClassName>RM.Fin.Parametros.FinCFOParams</ClassName>
+    <ClassProps>UsarCodCfoSequencial</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </FinCFOParamsForm>
+  <FinCFOParamsForm>
+    <ClassName>RM.Fin.Parametros.FinCFOParams</ClassName>
+    <ClassProps>PermiteSomenteUmCNPJRepetidoAtivo</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinCFOParamsForm>
+  <FinCFOParamsForm>
+    <ClassName>RM.Fin.Parametros.FinCFOParams</ClassName>
+    <ClassProps>CNPJObrigatorio</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </FinCFOParamsForm>
+  <FinCFOParamsForm>
+    <ClassName>RM.Fin.Parametros.FinCFOParams</ClassName>
+    <ClassProps>CNPJOitoDigitosUnicos</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinCFOParamsForm>
+  <FinCFOParamsForm>
+    <ClassName>RM.Fin.Parametros.FinCFOParams</ClassName>
+    <ClassProps>CNPJUnico</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </FinCFOParamsForm>
+  <FinCFOParamsForm>
+    <ClassName>RM.Fin.Parametros.FinCFOParams</ClassName>
+    <ClassProps>PermiteCEInoCNPJ</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </FinCFOParamsForm>
+  <FinCFOParamsForm>
+    <ClassName>RM.Fin.Parametros.FinCFOParams</ClassName>
+    <ClassProps>CPFRepetidoProdRuralIEDif</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinCFOParamsForm>
+  <FinCFOParamsForm>
+    <ClassName>RM.Fin.Parametros.FinCFOParams</ClassName>
+    <ClassProps>CPFUnico</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </FinCFOParamsForm>
+  <FinCFOParamsForm>
+    <ClassName>RM.Fin.Parametros.FinCFOParams</ClassName>
+    <ClassProps>CPFObrigatorio</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </FinCFOParamsForm>
+  <FinCFOParamsForm>
+    <ClassName>RM.Fin.Parametros.FinCFOParams</ClassName>
+    <ClassProps>DefaultCfoGlobal</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinCFOParamsForm>
+  <FinCFOParamsForm>
+    <ClassName>RM.Fin.Parametros.FinCFOParams</ClassName>
+    <ClassProps>TCFObrigatorio</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinCFOParamsForm>
+  <FinCFOParamsForm>
+    <ClassName>RM.Fin.Parametros.FinCFOParams</ClassName>
+    <ClassProps>EstadoObrigatorio</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinCFOParamsForm>
+  <FinCFOParamsForm>
+    <ClassName>RM.Fin.Parametros.FinCFOParams</ClassName>
+    <ClassProps>MascaraCliFor</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">###########</Conteudo>
+  </FinCFOParamsForm>
+  <FinCFOParamsForm>
+    <ClassName>RM.Fin.Parametros.FinCFOParams</ClassName>
+    <ClassProps>PermiteGlobais</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinCFOParamsForm>
+  <FinCFOOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinCFOParams</ClassName>
+    <ClassProps>NomeDataCliFor3</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FinCFOOpcParamsForm>
+  <FinCFOOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinCFOParams</ClassName>
+    <ClassProps>UsarDataCliFor3</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinCFOOpcParamsForm>
+  <FinCFOOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinCFOParams</ClassName>
+    <ClassProps>NomeDataCliFor2</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FinCFOOpcParamsForm>
+  <FinCFOOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinCFOParams</ClassName>
+    <ClassProps>UsarDataCliFor2</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinCFOOpcParamsForm>
+  <FinCFOOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinCFOParams</ClassName>
+    <ClassProps>NomeDataCliFor1</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FinCFOOpcParamsForm>
+  <FinCFOOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinCFOParams</ClassName>
+    <ClassProps>UsarDataCliFor1</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinCFOOpcParamsForm>
+  <FinCFOOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinCFOParams</ClassName>
+    <ClassProps>NomeValorCliFor3</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FinCFOOpcParamsForm>
+  <FinCFOOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinCFOParams</ClassName>
+    <ClassProps>UsarValorCliFor3</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinCFOOpcParamsForm>
+  <FinCFOOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinCFOParams</ClassName>
+    <ClassProps>NomeValorCliFor2</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FinCFOOpcParamsForm>
+  <FinCFOOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinCFOParams</ClassName>
+    <ClassProps>UsarValorCliFor2</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinCFOOpcParamsForm>
+  <FinCFOOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinCFOParams</ClassName>
+    <ClassProps>NomeValorCliFor1</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FinCFOOpcParamsForm>
+  <FinCFOOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinCFOParams</ClassName>
+    <ClassProps>UsarValorCliFor1</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinCFOOpcParamsForm>
+  <FinCFOOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinCFOParams</ClassName>
+    <ClassProps>NomeAlfaCliFor3</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FinCFOOpcParamsForm>
+  <FinCFOOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinCFOParams</ClassName>
+    <ClassProps>UsarAlfaCliFor3</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinCFOOpcParamsForm>
+  <FinCFOOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinCFOParams</ClassName>
+    <ClassProps>NomeAlfaCliFor2</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FinCFOOpcParamsForm>
+  <FinCFOOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinCFOParams</ClassName>
+    <ClassProps>UsarAlfaCliFor2</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinCFOOpcParamsForm>
+  <FinCFOOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinCFOParams</ClassName>
+    <ClassProps>NomeAlfaCliFor1</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FinCFOOpcParamsForm>
+  <FinCFOOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinCFOParams</ClassName>
+    <ClassProps>UsarAlfaCliFor1</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinCFOOpcParamsForm>
+  <FinTabOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTabOpcParams</ClassName>
+    <ClassProps>MostrarTbOpQNPermiteLan</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </FinTabOpcParamsForm>
+  <FinTabOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTabOpcParams</ClassName>
+    <ClassProps>ObrigTabOp5ExtratoBase</ClassProps>
+    <Conteudo xsi:type="xs:unsignedByte" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinTabOpcParamsForm>
+  <FinTabOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTabOpcParams</ClassName>
+    <ClassProps>ObrigTabOp5Base</ClassProps>
+    <Conteudo xsi:type="xs:unsignedByte" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinTabOpcParamsForm>
+  <FinTabOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTabOpcParams</ClassName>
+    <ClassProps>MascaraTabOp5</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FinTabOpcParamsForm>
+  <FinTabOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTabOpcParams</ClassName>
+    <ClassProps>NomeTabOp5</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FinTabOpcParamsForm>
+  <FinTabOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTabOpcParams</ClassName>
+    <ClassProps>UsarTabOp5</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinTabOpcParamsForm>
+  <FinTabOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTabOpcParams</ClassName>
+    <ClassProps>ObrigTabOp4ExtratoBase</ClassProps>
+    <Conteudo xsi:type="xs:unsignedByte" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinTabOpcParamsForm>
+  <FinTabOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTabOpcParams</ClassName>
+    <ClassProps>ObrigTabOp4Base</ClassProps>
+    <Conteudo xsi:type="xs:unsignedByte" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinTabOpcParamsForm>
+  <FinTabOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTabOpcParams</ClassName>
+    <ClassProps>MascaraTabOp4</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FinTabOpcParamsForm>
+  <FinTabOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTabOpcParams</ClassName>
+    <ClassProps>NomeTabOp4</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FinTabOpcParamsForm>
+  <FinTabOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTabOpcParams</ClassName>
+    <ClassProps>UsarTabOp4</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinTabOpcParamsForm>
+  <FinTabOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTabOpcParams</ClassName>
+    <ClassProps>ObrigTabOp3ExtratoBase</ClassProps>
+    <Conteudo xsi:type="xs:unsignedByte" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinTabOpcParamsForm>
+  <FinTabOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTabOpcParams</ClassName>
+    <ClassProps>ObrigTabOp3Base</ClassProps>
+    <Conteudo xsi:type="xs:unsignedByte" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinTabOpcParamsForm>
+  <FinTabOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTabOpcParams</ClassName>
+    <ClassProps>MascaraTabOp3</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FinTabOpcParamsForm>
+  <FinTabOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTabOpcParams</ClassName>
+    <ClassProps>NomeTabOp3</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FinTabOpcParamsForm>
+  <FinTabOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTabOpcParams</ClassName>
+    <ClassProps>UsarTabOp3</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinTabOpcParamsForm>
+  <FinTabOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTabOpcParams</ClassName>
+    <ClassProps>ObrigTabOp2ExtratoBase</ClassProps>
+    <Conteudo xsi:type="xs:unsignedByte" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinTabOpcParamsForm>
+  <FinTabOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTabOpcParams</ClassName>
+    <ClassProps>ObrigTabOp2Base</ClassProps>
+    <Conteudo xsi:type="xs:unsignedByte" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinTabOpcParamsForm>
+  <FinTabOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTabOpcParams</ClassName>
+    <ClassProps>MascaraTabOp2</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">#</Conteudo>
+  </FinTabOpcParamsForm>
+  <FinTabOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTabOpcParams</ClassName>
+    <ClassProps>NomeTabOp2</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">REALIZADO POSITIVO OU NEGATIVO</Conteudo>
+  </FinTabOpcParamsForm>
+  <FinTabOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTabOpcParams</ClassName>
+    <ClassProps>UsarTabOp2</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </FinTabOpcParamsForm>
+  <FinTabOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTabOpcParams</ClassName>
+    <ClassProps>ObrigTabOp1ExtratoBase</ClassProps>
+    <Conteudo xsi:type="xs:unsignedByte" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinTabOpcParamsForm>
+  <FinTabOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTabOpcParams</ClassName>
+    <ClassProps>ObrigTabOp1Base</ClassProps>
+    <Conteudo xsi:type="xs:unsignedByte" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinTabOpcParamsForm>
+  <FinTabOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTabOpcParams</ClassName>
+    <ClassProps>MascaraTabOp1</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">###</Conteudo>
+  </FinTabOpcParamsForm>
+  <FinTabOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTabOpcParams</ClassName>
+    <ClassProps>NomeTabOp1</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">AVL</Conteudo>
+  </FinTabOpcParamsForm>
+  <FinTabOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTabOpcParams</ClassName>
+    <ClassProps>UsarTabOp1</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinTabOpcParamsForm>
+  <FisRateioParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>UsaRateioFLXCCU</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FisRateioParamsForm>
+  <FisRateioParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>UsaRateioFLXDep</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FisRateioParamsForm>
+  <FisGeraGuiasParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>TipoContabilLanFX</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">2</Conteudo>
+  </FisGeraGuiasParamsForm>
+  <FisGeraGuiasParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>CodCCustoFX</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FisGeraGuiasParamsForm>
+  <FisNatOpParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>ValorOPNat3</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">Campo Valor 3</Conteudo>
+  </FisNatOpParamsForm>
+  <FisNatOpParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>ValorOPNat2</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">Campo Valor 2</Conteudo>
+  </FisNatOpParamsForm>
+  <FisNatOpParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>ValorOPNat1</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">Campo Valor 1</Conteudo>
+  </FisNatOpParamsForm>
+  <FisNatOpParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>CampoOPNat3</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">Campo Alfa 3</Conteudo>
+  </FisNatOpParamsForm>
+  <FisNatOpParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>CampoOPNat2</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">Campo Alfa 2</Conteudo>
+  </FisNatOpParamsForm>
+  <FisNatOpParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>CampoOPNat1</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">Campo Alfa 1</Conteudo>
+  </FisNatOpParamsForm>
+  <FisNatOpParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>UsaCampoOPNat</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FisNatOpParamsForm>
+  <FisNatOpParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>EditaTipoNat</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FisNatOpParamsForm>
+  <FisNatOpParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>NaturezaGlobal</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </FisNatOpParamsForm>
+  <FisNatOpParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>PermiteRegrasCFOPDup</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </FisNatOpParamsForm>
+  <FisNatOpParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>ConsisteRegrasCFOPDup</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FisNatOpParamsForm>
+  <FisNatOpParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>NomeTabelaNat</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">Natureza</Conteudo>
+  </FisNatOpParamsForm>
+  <FisNatOpParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>MascTabClassifCFO</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FisNatOpParamsForm>
+  <FisNatOpParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>UsaMascTabClassifCFO</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FisNatOpParamsForm>
+  <FisNatOpParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>NomeTabClassifCFO</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">Tipo Cli/For Fiscal</Conteudo>
+  </FisNatOpParamsForm>
+  <FisNatOpParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>MascTabClassifPrd2</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FisNatOpParamsForm>
+  <FisNatOpParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>UsaMascTabClassifPrd2</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FisNatOpParamsForm>
+  <FisNatOpParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>NomeTabClassifPrd2</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">Tipo de Produto Fiscal 02</Conteudo>
+  </FisNatOpParamsForm>
+  <FisNatOpParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>MascTabClassifPrd1</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FisNatOpParamsForm>
+  <FisNatOpParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>UsaMascTabClassifPrd1</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FisNatOpParamsForm>
+  <FisNatOpParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>NomeTabClassifPrd1</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">Tipo de Produto Fiscal 01</Conteudo>
+  </FisNatOpParamsForm>
+  <FisLDCParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>NomeTabTipoDC</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">Outros Deb. Cred.</Conteudo>
+  </FisLDCParamsForm>
+  <FisRegApurIPIParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>UsaCredPresumido</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FisRegApurIPIParamsForm>
+  <FisIPILafParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>ConsisteVlrCtblIPI</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </FisIPILafParamsForm>
+  <FisGeraGuiasDARFParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>GerarLanDarfPorFornecedor</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FisGeraGuiasDARFParamsForm>
+  <FisGeraGuiasDARFParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>CodTdoDarf</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FisGeraGuiasDARFParamsForm>
+  <FisGeraGuiasDARFParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>CodCFOFX</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FisGeraGuiasDARFParamsForm>
+  <FisMatrizEstabParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>CodFilialMatriz</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">1</Conteudo>
+  </FisMatrizEstabParamsForm>
+  <FisGeraGuiasGPSParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>GerarLanGPSPorFornecedor</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FisGeraGuiasGPSParamsForm>
+  <FisGeraGuiasGPSParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>GerarGPSPorNotaFiscal</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FisGeraGuiasGPSParamsForm>
+  <FisGeraGuiasGPSParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>GerarGPSCentralizada</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FisGeraGuiasGPSParamsForm>
+  <FisGeraGuiasGPSParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>CodTdoFX</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FisGeraGuiasGPSParamsForm>
+  <FinINSSParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>CalcularINSSSemLcto</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinINSSParamsForm>
+  <FinINSSParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>ConsisteCIAutonomoLancINSS</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinINSSParamsForm>
+  <FinINSSParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>BuscarOpcINSSLanSeCfoVazio</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </FinINSSParamsForm>
+  <FinINSSParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>EntidadeBeneficente</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinINSSParamsForm>
+  <FinINSSParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>ArredondaValorINSS</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </FinINSSParamsForm>
+  <FinINSSParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>GerarNumDocINSSSequencial</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </FinINSSParamsForm>
+  <FinINSSParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>ValorMinimoINSS</ClassProps>
+    <Conteudo xsi:type="xs:decimal" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">10.00</Conteudo>
+  </FinINSSParamsForm>
+  <FinINSSParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>DefaultHistINSS</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">GPS</Conteudo>
+  </FinINSSParamsForm>
+  <FinINSSParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>DataGeracaoINSSBase</ClassProps>
+    <Conteudo xsi:type="xs:unsignedByte" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">1</Conteudo>
+  </FinINSSParamsForm>
+  <FinINSSParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>OrigemDefOpcINSSEmpregadoBase</ClassProps>
+    <Conteudo xsi:type="xs:unsignedByte" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">1</Conteudo>
+  </FinINSSParamsForm>
+  <FinINSSParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>GerarINSSAutomaticamente</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </FinINSSParamsForm>
+  <FinINSSParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>PercentINSSEmpregador</ClassProps>
+    <Conteudo xsi:type="xs:decimal" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">20</Conteudo>
+  </FinINSSParamsForm>
+  <FinINSSParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>OrigemDefOpcINSSEmpregadorBase</ClassProps>
+    <Conteudo xsi:type="xs:unsignedByte" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">1</Conteudo>
+  </FinINSSParamsForm>
+  <FinINSSParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>CodCfoINSS</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">00000033290</Conteudo>
+  </FinINSSParamsForm>
+  <FinINSSParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>CodTdoINSSEmpregado</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">041</Conteudo>
+  </FinINSSParamsForm>
+  <FinINSSParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>CodTdoINSSEmpregador</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">040</Conteudo>
+  </FinINSSParamsForm>
+  <FisRegApurTrbFedParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>ApuraPISCOFINSPorCCusto</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FisRegApurTrbFedParamsForm>
+  <FisRegApurTrbFedParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>ControlaDiferimentoPISCOFINS</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FisRegApurTrbFedParamsForm>
+  <CtbParPlanoContas>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>ReduzidoSequencialSemPreencLacunas</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParPlanoContas>
+  <CtbParPlanoContas>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>OrdenaRedContabil</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </CtbParPlanoContas>
+  <CtbParPlanoContas>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>TipoDigito</ClassProps>
+    <Conteudo xsi:type="xs:short" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </CtbParPlanoContas>
+  <CtbParPlanoContas>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>DigitoVerificador</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParPlanoContas>
+  <CtbParPlanoContas>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>NaoSugereCodigoContabil</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </CtbParPlanoContas>
+  <CtbParPlanoContas>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>IncluirContaComoGlobal</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParPlanoContas>
+  <CtbParPlanoContas>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>AcessaGlobais</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </CtbParPlanoContas>
+  <CtbParPlanoContas>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>EditaReduzido</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </CtbParPlanoContas>
+  <CtbParPlanoContas>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>UsaReduzido</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </CtbParPlanoContas>
+  <CtbParPlanoContasContabil>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>NaoUsaMascara</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParPlanoContasContabil>
+  <CtbParPlanoContasContabil>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>AmarraCmpCompl</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParPlanoContasContabil>
+  <CtbParPlanoContasContabil>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>Mascara0</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">#.#.##.##.##.###</Conteudo>
+  </CtbParPlanoContasContabil>
+  <CtbParPlanoContasContabil>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>Mascara1</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">#.#.##.##.##.###</Conteudo>
+  </CtbParPlanoContasContabil>
+  <CtbParPlanoContasContabil>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>Mascara2</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">#.#.##.##.##.###</Conteudo>
+  </CtbParPlanoContasContabil>
+  <CtbParPlanoContasContabil>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>Mascara3</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">#.#.##.##.##.###</Conteudo>
+  </CtbParPlanoContasContabil>
+  <CtbParPlanoContasContabil>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>Mascara4</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">#.#.##.##.##.###</Conteudo>
+  </CtbParPlanoContasContabil>
+  <CtbParPlanoContasContabil>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>Mascara5</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">#.#.##.##.##.###</Conteudo>
+  </CtbParPlanoContasContabil>
+  <CtbParPlanoContasContabil>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>Mascara6</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">#.#.##.##.##.###</Conteudo>
+  </CtbParPlanoContasContabil>
+  <CtbParPlanoContasContabil>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>Mascara7</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">#.#.##.##.##.###</Conteudo>
+  </CtbParPlanoContasContabil>
+  <CtbParPlanoContasContabil>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>Mascara8</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">#.#.##.##.##.###</Conteudo>
+  </CtbParPlanoContasContabil>
+  <CtbParPlanoContasContabil>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>Mascara9</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">#.#.##.##.##.###</Conteudo>
+  </CtbParPlanoContasContabil>
+  <CtbParPlanoContasGerencial>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>MascarasGer9</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">#.#.##.##.##.###</Conteudo>
+  </CtbParPlanoContasGerencial>
+  <CtbParPlanoContasGerencial>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>MascarasGer8</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">#.#.##.##.##.###</Conteudo>
+  </CtbParPlanoContasGerencial>
+  <CtbParPlanoContasGerencial>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>MascarasGer7</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">#.#.##.##.##.###</Conteudo>
+  </CtbParPlanoContasGerencial>
+  <CtbParPlanoContasGerencial>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>MascarasGer6</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">#.#.##.##.##.###</Conteudo>
+  </CtbParPlanoContasGerencial>
+  <CtbParPlanoContasGerencial>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>MascarasGer5</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">#.#.##.##.##.###</Conteudo>
+  </CtbParPlanoContasGerencial>
+  <CtbParPlanoContasGerencial>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>MascarasGer4</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">#.#.##.##.##.###</Conteudo>
+  </CtbParPlanoContasGerencial>
+  <CtbParPlanoContasGerencial>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>MascarasGer3</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">#.#.##.##.##.###</Conteudo>
+  </CtbParPlanoContasGerencial>
+  <CtbParPlanoContasGerencial>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>MascarasGer2</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">#.#.##.##.##.###</Conteudo>
+  </CtbParPlanoContasGerencial>
+  <CtbParPlanoContasGerencial>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>MascarasGer1</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">#.#.##.##.##.###</Conteudo>
+  </CtbParPlanoContasGerencial>
+  <CtbParPlanoContasGerencial>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>MascarasGer0</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">#.#.##.##.##.###</Conteudo>
+  </CtbParPlanoContasGerencial>
+  <FisCompensacaoTrbFed>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>IndiceCompFed</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FisCompensacaoTrbFed>
+  <FisApurTrbFedParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>GerarDARFPISCOFINSPorCCusto</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FisApurTrbFedParamsForm>
+  <FisRegApurIRPJParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>NomeIncentivo02</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">Incentivo 02</Conteudo>
+  </FisRegApurIRPJParamsForm>
+  <FisRegApurIRPJParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>NomeIncentivo03</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">Incentivo 03</Conteudo>
+  </FisRegApurIRPJParamsForm>
+  <FisRegApurIRPJParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>NomeIncentivo04</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">Incentivo 04</Conteudo>
+  </FisRegApurIRPJParamsForm>
+  <FisRegApurIRPJParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>NomeIncentivo05</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">Incentivo 05</Conteudo>
+  </FisRegApurIRPJParamsForm>
+  <FisGeraGuiasDARFIRRFParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>DARFIRRFPorPrestador</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FisGeraGuiasDARFIRRFParamsForm>
+  <FinIRRFParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>ControlaIRRFResidenteOuDomiciliadoNoExterior</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinIRRFParamsForm>
+  <FinIRRFParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>ValMinimoIRRF</ClassProps>
+    <Conteudo xsi:type="xs:decimal" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">10.00</Conteudo>
+  </FinIRRFParamsForm>
+  <FinIRRFParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>DefaultHistIRRF</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">IRRF a pagar referente a Lançamento [NUM] do Fornecedor [RAZ]
+</Conteudo>
+  </FinIRRFParamsForm>
+  <FinIRRFParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>GerarNumDocIRRFSequencial</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinIRRFParamsForm>
+  <FinIRRFParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>OrigemDefOpcIRRFBase</ClassProps>
+    <Conteudo xsi:type="xs:unsignedByte" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">2</Conteudo>
+  </FinIRRFParamsForm>
+  <FinIRRFParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>BuscarOpcIRRFLanSeCfoVazio</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinIRRFParamsForm>
+  <FinIRRFParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>GerarIRRFAutomaticamente</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </FinIRRFParamsForm>
+  <FinIRRFPFParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>LimiteIsencaoIRRFPFLei15270</ClassProps>
+    <Conteudo xsi:type="xs:decimal" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">50000</Conteudo>
+  </FinIRRFPFParamsForm>
+  <FinIRRFPFParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>CalculaValorIrpfLancamentoFaturado</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinIRRFPFParamsForm>
+  <FinIRRFPFParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>DataGeracaoIRRFPFBaseContab</ClassProps>
+    <Conteudo xsi:type="xs:unsignedByte" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinIRRFPFParamsForm>
+  <FinIRRFPFParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>DataGeracaoIRRFPFBase</ClassProps>
+    <Conteudo xsi:type="xs:unsignedByte" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">1</Conteudo>
+  </FinIRRFPFParamsForm>
+  <FinIRRFPFParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>FormulaAcrescValorBaseIRRFPF</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FinIRRFPFParamsForm>
+  <FinIRRFPFParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>CodTdoIRRFPF</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">042</Conteudo>
+  </FinIRRFPFParamsForm>
+  <FinIRRFPFParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>CodCfoIRRFPF</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">00000033287</Conteudo>
+  </FinIRRFPFParamsForm>
+  <FinTributoPagarParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>PermitirVincLancRetencaoRaizCnpjDiferente</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinTributoPagarParamsForm>
+  <FinTributoPagarParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>OrigemDefOpcTributoBase</ClassProps>
+    <Conteudo xsi:type="xs:unsignedByte" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">2</Conteudo>
+  </FinTributoPagarParamsForm>
+  <FinTributoPagarParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>BuscarOpcTrbLanSeCfoVazio</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinTributoPagarParamsForm>
+  <FinTributoPagarParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>ValorMinimoRetencoes</ClassProps>
+    <Conteudo xsi:type="xs:decimal" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinTributoPagarParamsForm>
+  <FinTributoPagarParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>UsarCumulatividadeDiariaRetencoes</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </FinTributoPagarParamsForm>
+  <FinTributoPagarParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>UsarRetencaoTributoLei10485</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinTributoPagarParamsForm>
+  <FinTributoPagarParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>UsarCumulatividadeRetencoesPagar</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinTributoPagarParamsForm>
+  <FinTributoPagarParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>GerarNumDocTributoSequencial</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </FinTributoPagarParamsForm>
+  <FinTributoPagarParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>DefaultHistTributo</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">Tributação referente a lançamento Ref. "[NUM]",  Cód. Tributo "[TRB]", Cód. Retenção "[RET]"</Conteudo>
+  </FinTributoPagarParamsForm>
+  <FinTributoPagarParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>CodTdoTributo</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">079</Conteudo>
+  </FinTributoPagarParamsForm>
+  <FinTributoPagarParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>CodCfoTributo</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">00000033289</Conteudo>
+  </FinTributoPagarParamsForm>
+  <FisGeraGuiasDARFContribuicoesParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>RegrasDARFContribuicoes</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FisGeraGuiasDARFContribuicoesParamsForm>
+</_x0030_3.02>

@@ -31,6 +31,7 @@ export function PaginaFerramenta({
   selo,
   largura = "5xl",
   voltar = true,
+  voltarPara,
   children,
 }: {
   titulo: string;
@@ -39,6 +40,8 @@ export function PaginaFerramenta({
   largura?: "3xl" | "4xl" | "5xl" | "6xl";
   /** Mostra "← Ferramentas" (a página pública do cliente não mostra). */
   voltar?: boolean;
+  /** Caminho extra depois de "Ferramentas" (ex.: o módulo de onde a pessoa veio). */
+  voltarPara?: { href: string; rotulo: string } | null;
   children: ReactNode;
 }) {
   const max = { "3xl": "max-w-3xl", "4xl": "max-w-4xl", "5xl": "max-w-5xl", "6xl": "max-w-6xl" }[largura];
@@ -54,6 +57,14 @@ export function PaginaFerramenta({
             </svg>
             Ferramentas
           </Link>
+          {voltarPara && (
+            <>
+              <span className="mx-1.5 text-line">/</span>
+              <Link href={voltarPara.href} className="transition hover:text-ink">
+                {voltarPara.rotulo}
+              </Link>
+            </>
+          )}
         </nav>
         )}
         <header className={voltar ? "mt-3" : "mt-10"}>

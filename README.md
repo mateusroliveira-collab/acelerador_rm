@@ -1,7 +1,7 @@
 # Acelerador RM — Ferramentas de implantação TOTVS RM
 
-Conjunto de ferramentas internas para analistas de implantação do TOTVS RM (Backoffice: Compras,
-Estoque, Faturamento, Financeiro). Elas aceleram tarefas manuais, repetitivas e sujeitas a erro
+Conjunto de ferramentas internas para analistas de implantação do TOTVS RM (BackOffice:
+Patrimônio, Fiscal, Financeiro, Contábil, Compras, Estoque e Faturamento). Elas aceleram tarefas manuais, repetitivas e sujeitas a erro
 humano: ler a MIT 41, achar e limpar XMLs de parametrização, validar arquivos de banco e carregar
 cadastros no RM.
 
@@ -24,15 +24,27 @@ cadastros no RM.
 
 ## As ferramentas
 
+A página inicial é organizada **por módulo** (`/modulos/<modulo>`): cada módulo mostra as
+ferramentas dele e as bibliotecas (parâmetros, fórmulas, XMLs) já filtradas. As ferramentas que
+servem a todos os módulos ficam em "Para todos os módulos".
+
+| Módulo | Ferramentas próprias |
+|---|---|
+| Patrimônio, Fiscal, Financeiro, Contábil | **Interpretador MIT 041 do módulo** (`/interpretador-mit041/<modulo>`), um por módulo, cada um com a sua MIT de referência e as suas regras |
+| Financeiro | + Validador de CNAB |
+| Contábil | + Evento Contábil Automático |
+| Compras, Estoque, Faturamento | Hub MIT 41 e Dicionário de XMLs (tipos de movimento) |
+
 | # | Tela | Para quê | Guia |
 |---|---|---|---|
 | 01 | **Hub MIT 41** (`/hub-mit41`) | Lê a MIT 041 uma vez: subprocessos (AS IS / TO BE / GAP) e cruzamento com a biblioteca de XMLs (pronto, ajustar, ficha do que criar) | [guia](docs/GUIA_DO_ANALISTA.md#1-hub-mit-41) |
-| 02 | **Buscador de XML** (`/buscador-xml`) | Acha XML de tipo de movimento, mostra a **regra de negócio** dele e baixa higienizado | [guia](docs/GUIA_DO_ANALISTA.md#2-buscador-de-xml) |
+| 02 | **Dicionário de XMLs** (`/buscador-xml`) | Acha XML de tipo de movimento por nome amigável, código ou descrição, filtra por módulo, mostra a **regra de negócio** e baixa higienizado | [guia](docs/GUIA_DO_ANALISTA.md#2-dicionário-de-xmls) |
 | 03 | **Validador de CNAB** (`/validador-cnab`) | Valida CNAB 240/400 e registro online (BB e Caixa), apontando linha, posição e onde corrigir | [guia](docs/GUIA_DO_ANALISTA.md#3-validador-de-cnab-e-registro-online) |
 | 04 | **Cadastro da GUSUARIO** (`/gerador-dataserver`) | Planilha-modelo para o cliente, validação em lote, JSON no formato do GET e envio ao RM com um clique | [guia](docs/GUIA_DO_ANALISTA.md#4-cadastro-da-gusuario) |
 | 05 | **Evento Contábil Automático** (`/evento-contabil-automatico`) | Postman facilitado: puxa eventos contábeis de uma base, junta arquivos JSON e envia para outra | [guia](docs/GUIA_DO_ANALISTA.md#5-evento-contábil-automático-e-o-conector) |
-| 06 | **Parâmetros Gerais** (`/parametros-gerais`) | Biblioteca de XMLs de parâmetros gerais do RM: mostra cada página com os valores, recebe vários arquivos e baixa um ou vários (.zip) | [guia](docs/GUIA_DO_ANALISTA.md#6-parâmetros-gerais) |
-| 07 | **Cadastro de Fórmulas** (`/cadastro-formulas`) | Biblioteca de fórmulas do RM (`.TotvsFormula`): classifica por código, título e sistema, mostra o texto e baixa uma ou várias num arquivo que o RM importa | [guia](docs/GUIA_DO_ANALISTA.md#7-cadastro-de-fórmulas) |
+| 06 | **Parâmetros Gerais** (`/parametros-gerais`) | Biblioteca de XMLs de parâmetros do RM por **módulo e categoria** (279 páginas na base): nome amigável, descrição editável, página por página com os valores, envio de vários arquivos e download de um ou vários (.zip) | [guia](docs/GUIA_DO_ANALISTA.md#6-parâmetros-gerais) |
+| 07 | **Cadastro de Fórmulas** (`/cadastro-formulas`) | Biblioteca de fórmulas do RM (`.TotvsFormula`) por **módulo**: código, título, descrição, texto e download de uma ou várias num arquivo que o RM importa | [guia](docs/GUIA_DO_ANALISTA.md#7-cadastro-de-fórmulas) |
+| 08 | **Interpretadores MIT 041** (`/interpretador-mit041/patrimonio`, `fiscal`, `financeiro`, `contabil`) | Lê a MIT 041 do módulo (PDF ou texto): seções esperadas, dados extraídos (máscaras, tributos, bancos, períodos, eventos...), escopo e **pontos de atenção** com o trecho que os justifica | [guia](docs/GUIA_DO_ANALISTA.md#8-interpretadores-mit-041-por-módulo) |
 | — | **Planilha-modelo** (`/planilha-modelo`) | Página pública para o **cliente** baixar a planilha de cadastro | [guia](docs/PLANILHA_MODELO.md) |
 
 Fluxo típico de uma implantação de Compras/Estoque/Faturamento:
@@ -41,7 +53,7 @@ Fluxo típico de uma implantação de Compras/Estoque/Faturamento:
 MIT 41 (PDF) ──► Hub MIT 41 ──► fichas: pronto / ajustar / criar
                                          │
                                          ▼
-                      Buscador de XML (regra de negócio + XML higienizado)
+                      Dicionário de XMLs (regra de negócio + XML higienizado)
                                          │
                                          ▼
                               parametrização no RM
@@ -53,6 +65,15 @@ Cadastros: planilha-modelo ──► cliente preenche ──► Cadastro da GUSU
 
 Eventos contábeis: base de origem ──GET──► Evento Contábil Automático ──POST──► base de destino
                                          ▲ (+ arquivos .json)
+```
+
+Fluxo de Patrimônio, Fiscal, Financeiro e Contábil:
+
+```
+MIT 041 do módulo (PDF) ──► Interpretador do módulo ──► pontos de atenção (com o trecho)
+                                    │                     + dados extraídos + escopo
+                                    ▼
+                Parâmetros Gerais / Fórmulas do módulo (links por seção da MIT)
 ```
 
 ---

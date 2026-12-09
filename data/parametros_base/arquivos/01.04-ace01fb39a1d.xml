@@ -1,0 +1,32 @@
+<?xml version="1.0" standalone="yes"?>
+<_x0030_1.04>
+  <CtbParPeriodoContabil>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>DataCorteEliminacao</ClassProps>
+  </CtbParPeriodoContabil>
+  <CtbParPeriodoContabil>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>GetUserCheckDtFechamento</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"></Conteudo>
+  </CtbParPeriodoContabil>
+  <CtbParPeriodoContabil>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>DtFechamento</ClassProps>
+    <Conteudo xsi:type="xs:dateTime" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">2019-12-31T00:00:00</Conteudo>
+  </CtbParPeriodoContabil>
+  <CtbParPeriodoContabil>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>DtFinal</ClassProps>
+    <Conteudo xsi:type="xs:dateTime" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">2027-12-31T00:00:00</Conteudo>
+  </CtbParPeriodoContabil>
+  <CtbParPeriodoContabil>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>DtInicial</ClassProps>
+    <Conteudo xsi:type="xs:dateTime" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">2020-01-01T00:00:00</Conteudo>
+  </CtbParPeriodoContabil>
+  <CtbParBloqueioContabilidade>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>VerificaBloqueioContabilidade</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParBloqueioContabilidade>
+</_x0030_1.04>

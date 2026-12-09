@@ -280,7 +280,8 @@ def test_post_pula_ou_altera_o_que_ja_existe(ambiente):
     _, _, r = _chamar(base, LOTE, {**pedido, "se_existir": "pular"})
     assert [x["acao"] for x in r["resultados"]] == ["pulado", "incluido"] and r["pulados"] == 1
     enviados = [(x["metodo"], x["caminho"]) for x in _RmFalso.recebidos]
-    assert enviados == [("GET", f"{DS}/ana"), ("GET", f"{DS}/naoexiste"), ("POST", DS)]
+    # as consultas de existência rodam em paralelo: a ordem entre elas varia
+    assert sorted(enviados[:2]) == [("GET", f"{DS}/ana"), ("GET", f"{DS}/naoexiste")] and enviados[2:] == [("POST", DS)]
 
     _RmFalso.recebidos.clear()
     _, _, r = _chamar(base, LOTE, {**pedido, "se_existir": "alterar"})

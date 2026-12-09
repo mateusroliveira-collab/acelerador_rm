@@ -47,6 +47,7 @@ SISTEMAS = {
     "D": "Gestão Fiscal",
     "F": "Gestão Financeira",
     "C": "Gestão Contábil",
+    "I": "Gestão Patrimonial",
     "G": "Globais",
     "P": "Folha de Pagamento",
     "V": "Recursos Humanos",

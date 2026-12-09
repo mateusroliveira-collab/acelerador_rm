@@ -2,7 +2,9 @@
 Biblioteca de fórmulas do RM (arquivos "Fórmulas TOTVS", *.TotvsFormula).
 
 Enviar: um arquivo por chamada (a Vercel limita o corpo a ~4,5 MB; a tela manda vários em
-sequência). Cada fórmula do arquivo vira uma linha, classificada por código, título e sistema.
+sequência). Cada fórmula do arquivo vira uma linha, classificada por código, título, sistema e
+módulo (do sistema: F -> Financeiro, I -> Patrimônio, T -> Compras/Estoque/Faturamento...; o
+analista pode escolher o módulo no envio ou corrigir depois, com uma descrição).
 Baixar: uma ou várias fórmulas num .TotvsFormula só, que o RM importa de uma vez.
 """
 
@@ -10,9 +12,12 @@ from collections import Counter
 from datetime import datetime
 
 from fastapi import APIRouter, BackgroundTasks, File, HTTPException, UploadFile
+from pydantic import BaseModel
 from sqlalchemy.exc import IntegrityError
 
+from .. import anotacoes
 from .. import formulas_totvs as ft
+from .. import modulos as mod
 from ..db import SessionLocal
 from ..download import resposta_download
 from ..models import FormulaTotvs, ImpExpPreview
@@ -30,6 +35,18 @@ def _ativas(db):
     return db.query(FormulaTotvs).filter(FormulaTotvs.excluido.isnot(True))
 
 
+def _modulos(modulos: str | None, aplicacao: str | None) -> list[str]:
+    """Módulos escolhidos pelo analista; sem escolha, os do sistema da fórmula."""
+    return mod.ler_lista(modulos) or mod.da_formula(aplicacao)
+
+
+def _modulos_validos(lista) -> list[str]:
+    invalidos = [m for m in (lista or []) if not mod.existe(m)]
+    if invalidos:
+        raise HTTPException(status_code=422, detail=f"Módulo desconhecido: {', '.join(invalidos)}.")
+    return mod.ordenar(lista)
+
+
 def _guardar_previews(db, previews: dict[str, str]) -> None:
     """Grava as imagens que ainda não existem (duas pessoas enviando ao mesmo tempo: ok)."""
     for h, img in previews.items():
@@ -43,8 +60,12 @@ def _guardar_previews(db, previews: dict[str, str]) -> None:
 
 
 @router.post("/enviar")
-async def enviar(tarefas: BackgroundTasks, arquivo: UploadFile = File(...)):
-    """Guarda as fórmulas de um .TotvsFormula. Fórmula idêntica já guardada não duplica."""
+async def enviar(tarefas: BackgroundTasks, arquivo: UploadFile = File(...), modulo: str = ""):
+    """
+    Guarda as fórmulas de um .TotvsFormula. Fórmula idêntica já guardada não duplica.
+    modulo (opcional) classifica todas as fórmulas do arquivo; vazio = módulo do sistema.
+    """
+    escolhido = _modulos_validos([modulo] if modulo else [])
     conteudo = await arquivo.read()
     if len(conteudo) > LIMITE_ARQUIVO:
         raise HTTPException(status_code=413, detail="Arquivo grande demais (limite de 4 MB). Exporte em partes.")
@@ -79,12 +100,16 @@ async def enviar(tarefas: BackgroundTasks, arquivo: UploadFile = File(...)):
                 item_xml=f.item_xml,
                 hash=f.hash,
                 arquivo_origem=nome,
+                modulos=mod.gravar_lista(escolhido),
             )
             db.add(reg)
             novos.append((reg, f))
         db.commit()
         for reg, f in novos:
-            adicionadas.append({"id": reg.id, "codigo": f.codigo, "titulo": f.titulo, "sistema": f.sistema})
+            adicionadas.append({
+                "id": reg.id, "codigo": f.codigo, "titulo": f.titulo, "sistema": f.sistema,
+                "modulos": _modulos(reg.modulos, f.aplicacao),
+            })
     finally:
         db.close()
 
@@ -106,10 +131,11 @@ def _casa(tokens: list[str], *campos: str) -> bool:
 
 
 @router.get("/listar")
-def listar(tarefas: BackgroundTasks, q: str = "", aplicacao: str = "", no_texto: bool = False):
+def listar(tarefas: BackgroundTasks, q: str = "", aplicacao: str = "", modulo: str = "", no_texto: bool = False):
     """
-    Fórmulas guardadas (sem o XML), com filtro por sistema e pesquisa por código e título
-    (e no texto da fórmula, se no_texto). Todas as palavras precisam casar; sem acento.
+    Fórmulas guardadas (sem o XML), com filtro por módulo e sistema e pesquisa por código,
+    título e descrição (e no texto da fórmula, se no_texto). Todas as palavras precisam casar;
+    sem acento. As contagens por sistema respeitam o módulo escolhido.
     """
     tokens = normalizar(q.strip()[:200]).split()
     db = SessionLocal()
@@ -117,6 +143,7 @@ def listar(tarefas: BackgroundTasks, q: str = "", aplicacao: str = "", no_texto:
         colunas = [
             FormulaTotvs.id, FormulaTotvs.codcoligada, FormulaTotvs.aplicacao, FormulaTotvs.codigo,
             FormulaTotvs.titulo, FormulaTotvs.dependencias, FormulaTotvs.arquivo_origem, FormulaTotvs.criado_em,
+            FormulaTotvs.descricao, FormulaTotvs.modulos,
         ]
         if no_texto:
             colunas.append(FormulaTotvs.texto)
@@ -124,18 +151,24 @@ def listar(tarefas: BackgroundTasks, q: str = "", aplicacao: str = "", no_texto:
     finally:
         db.close()
 
-    sistemas = Counter(l.aplicacao or "" for l in linhas)
+    modulos_de = {l.id: _modulos(l.modulos, l.aplicacao) for l in linhas}
+    por_modulo = Counter(m for ms in modulos_de.values() for m in ms)
+    do_modulo = [l for l in linhas if not modulo or modulo in modulos_de[l.id]]
+    sistemas = Counter(l.aplicacao or "" for l in do_modulo)
     versoes = Counter((l.aplicacao, l.codcoligada, l.codigo) for l in linhas)
     filtradas = [
-        l for l in linhas
+        l for l in do_modulo
         if (not aplicacao or (l.aplicacao or "") == aplicacao)
-        and (not tokens or _casa(tokens, l.codigo, l.titulo, getattr(l, "texto", "") if no_texto else ""))
+        and (not tokens or _casa(tokens, l.codigo, l.titulo, l.descricao or "", getattr(l, "texto", "") if no_texto else ""))
     ]
     if len(tokens) and len(q.strip()) >= 3:
-        tarefas.add_task(registrar_uso, "formulas", "pesquisar", {"busca": q.strip()[:100], "total": len(filtradas)})
+        tarefas.add_task(
+            registrar_uso, "formulas", "pesquisar", {"busca": q.strip()[:100], "modulo": modulo, "total": len(filtradas)}
+        )
     return {
         "total": len(filtradas),
         "total_geral": len(linhas),
+        "modulos": {m: por_modulo.get(m, 0) for m in mod.ORDEM},
         "sistemas": [
             {"aplicacao": a, "sistema": ft.nome_do_sistema(a), "total": n} for a, n in sorted(sistemas.items())
         ],
@@ -147,6 +180,8 @@ def listar(tarefas: BackgroundTasks, q: str = "", aplicacao: str = "", no_texto:
                 "sistema": ft.nome_do_sistema(l.aplicacao),
                 "codigo": l.codigo,
                 "titulo": l.titulo,
+                "descricao": l.descricao or "",
+                "modulos": modulos_de[l.id],
                 "dependencias": [d for d in (l.dependencias or "").split(",") if d],
                 "arquivo_origem": l.arquivo_origem,
                 "criado_em": l.criado_em.isoformat() if l.criado_em else None,
@@ -205,11 +240,37 @@ def detalhe(formula_id: int):
         "sistema": ft.nome_do_sistema(r.aplicacao),
         "codigo": r.codigo,
         "titulo": r.titulo,
+        "descricao": r.descricao or "",
+        "modulos": _modulos(r.modulos, r.aplicacao),
         "texto": r.texto or "",
         "dependencias": [d for d in (r.dependencias or "").split(",") if d],
         "arquivo_origem": r.arquivo_origem,
         "criado_em": r.criado_em.isoformat() if r.criado_em else None,
     }
+
+
+class Cadastro(BaseModel):
+    descricao: str | None = None
+    modulos: list[str] = []  # vazio = módulos do sistema da fórmula
+
+
+@router.patch("/{formula_id}")
+def cadastrar(formula_id: int, pedido: Cadastro, tarefas: BackgroundTasks):
+    """Descrição e módulos de uma fórmula (o código e o título vêm do RM e não mudam aqui)."""
+    modulos = _modulos_validos(pedido.modulos)
+    db = SessionLocal()
+    try:
+        r = _ativas(db).filter(FormulaTotvs.id == formula_id).first()
+        if not r:
+            raise HTTPException(status_code=404, detail="Fórmula não encontrada.")
+        r.descricao = anotacoes.limpar(pedido.descricao, anotacoes.LIMITE_DESCRICAO)
+        r.modulos = mod.gravar_lista(modulos)
+        db.commit()
+        saida = {"id": r.id, "descricao": r.descricao or "", "modulos": _modulos(r.modulos, r.aplicacao)}
+    finally:
+        db.close()
+    tarefas.add_task(registrar_uso, "formulas", "cadastrar", {"id": formula_id})
+    return saida
 
 
 @router.delete("/{formula_id}")

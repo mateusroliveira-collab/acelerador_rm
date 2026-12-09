@@ -57,6 +57,33 @@ sobem um RM falso local: nada sai da máquina.
 3. `pytest` (o teste `test_indice_em_dia_com_a_biblioteca` falha se esquecer o passo 2).
 4. XML que não deve ser usado: inclua "NÃO UTILIZAR" ou "CONCLUIR" no nome — a análise da MIT ignora.
 
+### Base fixa de Parâmetros Gerais
+A base fica em `data/parametros_base/`: `catalogo.json` (um item por página: chave
+`modulo/categoria/nome`, módulos, categoria, nome, nome original, código, arquivo, descrição) e
+`arquivos/` (cada conteúdo uma vez só, `<código>-<hash>.xml`).
+1. Organize os XMLs exportados do RM numa pasta por módulo, com uma subpasta por categoria.
+2. `python scripts/montar_catalogo_parametros.py "<pasta>" financeiro [...]` — idempotente: rodar
+   de novo atualiza os itens (mesmo módulo e mesmo arquivo de origem) sem duplicar.
+3. Revise nomes, categorias e descrições no `catalogo.json`; **não mude a `chave`** de um item que
+   já existe (as anotações do time no banco apontam para ela).
+4. O script apaga sozinho valores de texto de parâmetros de usuário/senha/credencial e e-mails
+   (`sem_dados_pessoais`; ex.: `GetUserCheckDtFechamento` traz o login de quem exportou). Mesmo
+   assim, antes de commitar confira que nenhum arquivo traz CNPJ, nome de cliente ou usuário.
+
+### Interpretador MIT 041 de um módulo (`api/_lib/backoffice/`)
+Cada módulo é um arquivo próprio com `MODULO`, `PRODUTO`, `SECOES` (lista de `SecaoEsperada`, com
+os parâmetros relacionados de cada seção) e `interpretar(doc) -> dict`. A leitura do PDF
+(`documento.py`) e as conferências gerais (`comum.py`) são compartilhadas; as regras do módulo não.
+- **Regra nova:** escreva a extração/conferência no arquivo do módulo, crie o `Ponto` com o trecho
+  (`comum.onde`/`frase_com`) e um teste em `tests/test_interpretadores_mit041.py` com texto
+  **sintético** (nunca trecho de MIT de cliente).
+- **Módulo novo:** crie o arquivo, registre em `INTERPRETADORES` (`backoffice/__init__.py`), em
+  `generateStaticParams` de `app/interpretador-mit041/[modulo]/page.tsx` e no link do módulo em
+  `app/lib/modulos.ts`.
+- **Título não reconhecido:** as regras ficam em `documento._eh_titulo` (até 2 dígitos por nível,
+  sem zero à esquerda, numeração não volta, pai precisa existir salvo se o sumário confirmar).
+  Teste com as MITs reais localmente; não as coloque no repositório.
+
 ### Ajustar a leitura da MIT (requisitos)
 - Expressões de negócio: `REGRAS` em `api/_lib/mit41/requisitos.py`. Cada dimensão tem regras de
   **negação** (vencem na mesma frase) e **positivas** (em ordem de especificidade; a primeira vale,
@@ -137,6 +164,7 @@ python scripts/cliente_config.py listar
 | `scripts/gerar_indice_regras_xml.py` | Regera `data/regras_xml.json` |
 | `scripts/gerar_planilha_teste.py` | Planilha fictícia de teste (30 usuários, 3 erros) |
 | `scripts/cliente_config.py` | listar/mostrar/definir/ativar/desativar cliente |
+| `scripts/montar_catalogo_parametros.py` | Monta/atualiza a base fixa de Parâmetros Gerais a partir de pastas por módulo |
 
 ## 6. Pegadinhas conhecidas
 

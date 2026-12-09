@@ -1,0 +1,18 @@
+<?xml version="1.0" standalone="yes"?>
+<_x0030_2.07>
+  <FinAIParamsForm>
+    <ClassName>RM.Fin.Parametros.FinAIParams</ClassName>
+    <ClassProps>HabilitarAssistentesIA</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinAIParamsForm>
+  <FinAIParamsForm>
+    <ClassName>RM.Fin.Parametros.FinAIParams</ClassName>
+    <ClassProps>UsarIAParaLerDadosBoletoaPagar</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinAIParamsForm>
+  <FinAIParamsForm>
+    <ClassName>RM.Fin.Parametros.FinAIParams</ClassName>
+    <ClassProps>UsarIAParaLerDadosCartaoCnpj</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinAIParamsForm>
+</_x0030_2.07>

@@ -1,0 +1,483 @@
+<?xml version="1.0" standalone="yes"?>
+<_x0030_1.02>
+  <CtbParHistPadrao>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>TipoHistP</ClassProps>
+    <Conteudo xsi:type="xs:short" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </CtbParHistPadrao>
+  <CtbParCentroCusto>
+    <ClassName>RM.Ctb.Parametros.CtbCCustoParamClass</ClassName>
+    <ClassProps>UsaCodEstruturadoCCustoPorModulo</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParCentroCusto>
+  <CtbParCentroCusto>
+    <ClassName>RM.Ctb.Parametros.CtbCCustoParamClass</ClassName>
+    <ClassProps>MascaraCC</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">##.##.##.##############</Conteudo>
+  </CtbParCentroCusto>
+  <CtbParCentroCusto>
+    <ClassName>RM.Ctb.Parametros.CtbCCustoParamClass</ClassName>
+    <ClassProps>ExibeCCNaoPermiteLcto</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParCentroCusto>
+  <CtbParCentroCusto>
+    <ClassName>RM.Ctb.Parametros.CtbCCustoParamClass</ClassName>
+    <ClassProps>UsaReduzidoCC</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </CtbParCentroCusto>
+  <CtbParPlanoContas>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>ReduzidoSequencialSemPreencLacunas</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParPlanoContas>
+  <CtbParPlanoContas>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>OrdenaRedContabil</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </CtbParPlanoContas>
+  <CtbParPlanoContas>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>TipoDigito</ClassProps>
+    <Conteudo xsi:type="xs:short" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </CtbParPlanoContas>
+  <CtbParPlanoContas>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>DigitoVerificador</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParPlanoContas>
+  <CtbParPlanoContas>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>NaoSugereCodigoContabil</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </CtbParPlanoContas>
+  <CtbParPlanoContas>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>IncluirContaComoGlobal</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParPlanoContas>
+  <CtbParPlanoContas>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>AcessaGlobais</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </CtbParPlanoContas>
+  <CtbParPlanoContas>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>EditaReduzido</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </CtbParPlanoContas>
+  <CtbParPlanoContas>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>UsaReduzido</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </CtbParPlanoContas>
+  <CtbParPlanoContasContabil>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>NaoUsaMascara</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParPlanoContasContabil>
+  <CtbParPlanoContasContabil>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>AmarraCmpCompl</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParPlanoContasContabil>
+  <CtbParPlanoContasContabil>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>Mascara0</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">#.#.##.##.##.###</Conteudo>
+  </CtbParPlanoContasContabil>
+  <CtbParPlanoContasContabil>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>Mascara1</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">#.#.##.##.##.###</Conteudo>
+  </CtbParPlanoContasContabil>
+  <CtbParPlanoContasContabil>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>Mascara2</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">#.#.##.##.##.###</Conteudo>
+  </CtbParPlanoContasContabil>
+  <CtbParPlanoContasContabil>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>Mascara3</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">#.#.##.##.##.###</Conteudo>
+  </CtbParPlanoContasContabil>
+  <CtbParPlanoContasContabil>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>Mascara4</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">#.#.##.##.##.###</Conteudo>
+  </CtbParPlanoContasContabil>
+  <CtbParPlanoContasContabil>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>Mascara5</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">#.#.##.##.##.###</Conteudo>
+  </CtbParPlanoContasContabil>
+  <CtbParPlanoContasContabil>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>Mascara6</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">#.#.##.##.##.###</Conteudo>
+  </CtbParPlanoContasContabil>
+  <CtbParPlanoContasContabil>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>Mascara7</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">#.#.##.##.##.###</Conteudo>
+  </CtbParPlanoContasContabil>
+  <CtbParPlanoContasContabil>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>Mascara8</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">#.#.##.##.##.###</Conteudo>
+  </CtbParPlanoContasContabil>
+  <CtbParPlanoContasContabil>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>Mascara9</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">#.#.##.##.##.###</Conteudo>
+  </CtbParPlanoContasContabil>
+  <CtbParPlanoContasGerencial>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>MascarasGer9</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">#.#.##.##.##.###</Conteudo>
+  </CtbParPlanoContasGerencial>
+  <CtbParPlanoContasGerencial>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>MascarasGer8</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">#.#.##.##.##.###</Conteudo>
+  </CtbParPlanoContasGerencial>
+  <CtbParPlanoContasGerencial>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>MascarasGer7</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">#.#.##.##.##.###</Conteudo>
+  </CtbParPlanoContasGerencial>
+  <CtbParPlanoContasGerencial>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>MascarasGer6</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">#.#.##.##.##.###</Conteudo>
+  </CtbParPlanoContasGerencial>
+  <CtbParPlanoContasGerencial>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>MascarasGer5</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">#.#.##.##.##.###</Conteudo>
+  </CtbParPlanoContasGerencial>
+  <CtbParPlanoContasGerencial>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>MascarasGer4</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">#.#.##.##.##.###</Conteudo>
+  </CtbParPlanoContasGerencial>
+  <CtbParPlanoContasGerencial>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>MascarasGer3</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">#.#.##.##.##.###</Conteudo>
+  </CtbParPlanoContasGerencial>
+  <CtbParPlanoContasGerencial>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>MascarasGer2</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">#.#.##.##.##.###</Conteudo>
+  </CtbParPlanoContasGerencial>
+  <CtbParPlanoContasGerencial>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>MascarasGer1</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">#.#.##.##.##.###</Conteudo>
+  </CtbParPlanoContasGerencial>
+  <CtbParPlanoContasGerencial>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>MascarasGer0</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">#.#.##.##.##.###</Conteudo>
+  </CtbParPlanoContasGerencial>
+  <CtbParPeriodoContabil>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>DataCorteEliminacao</ClassProps>
+    <Conteudo xsi:type="xs:dateTime" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">1899-12-30T00:00:00</Conteudo>
+  </CtbParPeriodoContabil>
+  <CtbParPeriodoContabil>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>GetUserCheckDtFechamento</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"></Conteudo>
+  </CtbParPeriodoContabil>
+  <CtbParPeriodoContabil>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>DtFechamento</ClassProps>
+    <Conteudo xsi:type="xs:dateTime" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">2019-12-31T00:00:00</Conteudo>
+  </CtbParPeriodoContabil>
+  <CtbParPeriodoContabil>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>DtFinal</ClassProps>
+    <Conteudo xsi:type="xs:dateTime" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">2027-12-31T00:00:00</Conteudo>
+  </CtbParPeriodoContabil>
+  <CtbParPeriodoContabil>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>DtInicial</ClassProps>
+    <Conteudo xsi:type="xs:dateTime" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">2020-01-01T00:00:00</Conteudo>
+  </CtbParPeriodoContabil>
+  <CtbParMoedaCorrente>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>SimboloMoeda</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">R$</Conteudo>
+  </CtbParMoedaCorrente>
+  <CtbParMoedaConversao>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>CodCentroCustoAjusteMultiMoeda</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </CtbParMoedaConversao>
+  <CtbParMoedaConversao>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>CodHistPadraoAjusteMultiMoeda</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </CtbParMoedaConversao>
+  <CtbParMoedaConversao>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>CodContaDebAjusteMultiMoeda</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </CtbParMoedaConversao>
+  <CtbParMoedaConversao>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>CodContaCredAjusteMultiMoeda</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </CtbParMoedaConversao>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>TamDocumento</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">16</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>PermiteMaisDeUmaDiferenca</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>DiferencaFiliais</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>PreencheDocComZero</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>ObrigaDoc</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>IncDoc</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>DesabilitaComplemento</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>TamFixoVarCompl</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>HistFechaEmQualquerLancto</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>CompletaHistP</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>ObrigaHistOUCompl</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>HistPObrig</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>UsaDepTransfGrupoContab</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>IdentificaContrapartidaAutomaticamente</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>AplicaSegurancaCampoDataLancamento</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>MostraNomeUsurLancamento</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>UsaPartida</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>CCObrig</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>UsaDepartamento</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>UsaCC</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>ManterPercentuais</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>ManterDistribuicaoDoRateioValorDif</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>MostraRateio</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>TratarLctLabore</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>BarrarExclusaoLctFluxus</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>TratarLctFluxus</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>UsaValor2</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>RecalcSegVrLancamento</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>MultiplasMoedas</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>MoedaValor2</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>ManterPartidaOrdemDigitada</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>OrdemGravacaoValorPartida</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">2</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>OrdemGravacaoPartida3</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">3</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>OrdemGravacaoPartida2</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">2</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>OrdemGravacaoPartida1</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">1</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>UsaOrdemGravacaoPartidaParametrizada</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>UsaRegraValidaSomaDebitoXSomaCredito</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>UsaRegraValidacaoFormulaIntegracaoLote</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>UsaRegraValidacaoFormulaAgrupamento</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>UsaRegras</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>PermiteAlteraComp_HistLanEstorno_Estornado</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>PermitirContCCustoInativoPorModulo</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>PermiteAlteraContaLanEstorno_Estornado</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>BarrarLctCCustoInativo</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParLancamento>
+  <CtbParLote>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>UtilizarFluxoAprovacao</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParLote>
+  <CtbParLote>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>NaoAtualizarCapaLoteAutomaticamenteVisao</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParLote>
+  <CtbParLote>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>VerificaLoteDup</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParLote>
+  <CtbParLote>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>ControlaBloqueioNoProcessoPorLancamento</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParLote>
+  <CtbParLote>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>VerificaLoteDupCriacao</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParLote>
+  <CtbParLote>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>VerLtesSemLctsDeOutroSistemas</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParLote>
+</_x0030_1.02>

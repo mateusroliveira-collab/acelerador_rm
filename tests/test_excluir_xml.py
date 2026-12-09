@@ -77,3 +77,42 @@ def test_migracao_adiciona_colunas_em_tabela_antiga():
     assert "antigo.xml" in _nomes_busca()  # linha antiga continua visível
     assert client.delete("/api/xml/personalizado/1").status_code == 200
     assert "antigo.xml" not in _nomes_busca()
+
+
+# --- Módulo e cadastro (nome amigável e finalidade) -------------------------------------
+
+
+def test_grupos_trazem_o_modulo():
+    grupos = {g["codigo"]: g["modulos"] for g in client.get("/api/xml/grupos").json()}
+    assert grupos["1.2"] == ["compras"] and grupos["2.2"] == ["faturamento"] and grupos["4.1"] == ["estoque"]
+
+
+def test_pesquisa_filtra_por_modulo():
+    todos = client.get("/api/xml/pesquisar", params={"q": "nf"}).json()["resultados"]
+    assert {r["grupo"][0] for r in todos} >= {"1", "2"}
+    so_compras = client.get("/api/xml/pesquisar", params={"q": "nf", "modulo": "compras"}).json()["resultados"]
+    assert so_compras and all(r["grupo"].startswith("1.") and r["modulos"] == ["compras"] for r in so_compras)
+    assert client.get("/api/xml/pesquisar", params={"q": "nf", "modulo": "rh"}).status_code == 422
+
+
+def test_cadastro_de_descricao_entra_na_busca():
+    from api._lib.pesquisa_xml import indice_base_fixa
+
+    item = next(i for i in indice_base_fixa() if i.grupo == "2.2")
+    r = client.put("/api/xml/cadastro", json={
+        "grupo": "2.2", "arquivo": item.nome, "nome": "Nota de serviço municipal", "descricao": "Usada na prefeitura zyxwv",
+    })
+    assert r.status_code == 200, r.text
+    achados = client.get("/api/xml/pesquisar", params={"q": "zyxwv"}).json()["resultados"]
+    assert [(a["grupo"], a["nome"], a["nome_amigavel"]) for a in achados] == [("2.2", item.nome, "Nota de serviço municipal")]
+    lista = client.get("/api/xml/buscar", params={"grupo": "2.2"}).json()["arquivos"]
+    assert next(a for a in lista if a["nome"] == item.nome)["descricao"] == "Usada na prefeitura zyxwv"
+
+    novo = _enviar("cadastro_teste.xml", "4.1")
+    assert client.put("/api/xml/cadastro", json={"id": novo, "descricao": "ajuste de inventário qwpzk"}).status_code == 200
+    assert [a.get("id") for a in client.get("/api/xml/pesquisar", params={"q": "qwpzk", "modulo": "estoque"}).json()["resultados"]] == [novo]
+    assert client.get("/api/xml/pesquisar", params={"q": "qwpzk", "modulo": "compras"}).json()["total"] == 0
+
+    assert client.put("/api/xml/cadastro", json={"grupo": "2.2", "arquivo": "../../x.xml"}).status_code == 404
+    assert client.put("/api/xml/cadastro", json={"id": 999999}).status_code == 404
+    assert client.put("/api/xml/cadastro", json={}).status_code == 400

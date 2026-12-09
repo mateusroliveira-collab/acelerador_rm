@@ -3,7 +3,7 @@ Modelos de dados (tabelas) do banco.
 """
 
 from datetime import datetime
-from sqlalchemy import Column, Integer, String, DateTime, Boolean, Text
+from sqlalchemy import Column, Integer, String, DateTime, Boolean, Text, UniqueConstraint
 from sqlalchemy.sql import false as sa_false, true as sa_true
 
 from .db import Base
@@ -77,6 +77,10 @@ class FormulaTotvs(Base):
     item_xml = Column(Text)
     hash = Column(String(64), index=True)  # mesma fórmula (código, título, texto...) já guardada = não duplica
     arquivo_origem = Column(String(255))
+    # Cadastro do analista: título descritivo (o TITULO do RM fica como veio) e módulos
+    # (vazio = os da aplicação, ex.: F -> financeiro; ver modulos.py).
+    descricao = Column(Text, nullable=True)
+    modulos = Column(String(120), nullable=True)
     excluido = Column(Boolean, default=False, nullable=False, server_default=sa_false())
     excluido_em = Column(DateTime, nullable=True)
 
@@ -107,6 +111,31 @@ class ParametroPersonalizado(Base):
     hash = Column(String(64), index=True)
     excluido = Column(Boolean, default=False, nullable=False, server_default=sa_false())
     excluido_em = Column(DateTime, nullable=True)
+    # Classificação (vazio = deduzida do código: 02.xx -> financeiro...).
+    nome = Column(String(255), nullable=True)
+    modulos = Column(String(120), nullable=True)
+    categoria = Column(String(120), nullable=True)
+    descricao = Column(Text, nullable=True)
+
+
+class AnotacaoBiblioteca(Base):
+    """
+    Nome, descrição, categoria e módulos que o analista cadastra num item da BASE FIXA de uma
+    biblioteca (que fica no Git e não muda pelo site). Vale por cima do que vem do arquivo.
+    biblioteca: "parametros" (chave do catálogo) ou "xml" ("grupo/arquivo" ou "id:N").
+    """
+
+    __tablename__ = "anotacao_biblioteca"
+    __table_args__ = (UniqueConstraint("biblioteca", "chave", name="uq_anotacao_biblioteca"),)
+
+    id = Column(Integer, primary_key=True, index=True)
+    biblioteca = Column(String(20), index=True, nullable=False)
+    chave = Column(String(255), nullable=False)
+    nome = Column(String(255), nullable=True)
+    descricao = Column(Text, nullable=True)
+    categoria = Column(String(120), nullable=True)
+    modulos = Column(String(120), nullable=True)
+    atualizado_em = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
 
 
 class Cliente(Base):

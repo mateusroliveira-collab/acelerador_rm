@@ -1,0 +1,173 @@
+<?xml version="1.0" standalone="yes"?>
+<_x0030_1.05>
+  <CtbParMoedaCorrente>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>SimboloMoeda</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">R$</Conteudo>
+  </CtbParMoedaCorrente>
+  <CtbParImpressao>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>MascarasImpressaoGer9</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </CtbParImpressao>
+  <CtbParImpressao>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>MascarasImpressaoGer8</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </CtbParImpressao>
+  <CtbParImpressao>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>MascarasImpressaoGer7</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </CtbParImpressao>
+  <CtbParImpressao>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>MascarasImpressaoGer6</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </CtbParImpressao>
+  <CtbParImpressao>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>MascarasImpressaoGer5</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </CtbParImpressao>
+  <CtbParImpressao>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>MascarasImpressaoGer4</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </CtbParImpressao>
+  <CtbParImpressao>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>MascarasImpressaoGer3</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </CtbParImpressao>
+  <CtbParImpressao>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>MascarasImpressaoGer2</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </CtbParImpressao>
+  <CtbParImpressao>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>MascarasImpressaoGer1</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </CtbParImpressao>
+  <CtbParImpressao>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>MascarasImpressaoGer0</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </CtbParImpressao>
+  <CtbParImpressao>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>UsaMascaraImp</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParImpressao>
+  <CtbParImpressao>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>MascaraImpressao9</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </CtbParImpressao>
+  <CtbParImpressao>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>MascaraImpressao8</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </CtbParImpressao>
+  <CtbParImpressao>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>MascaraImpressao7</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </CtbParImpressao>
+  <CtbParImpressao>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>MascaraImpressao6</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </CtbParImpressao>
+  <CtbParImpressao>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>MascaraImpressao5</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </CtbParImpressao>
+  <CtbParImpressao>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>MascaraImpressao4</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </CtbParImpressao>
+  <CtbParImpressao>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>MascaraImpressao3</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </CtbParImpressao>
+  <CtbParImpressao>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>MascaraImpressao2</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </CtbParImpressao>
+  <CtbParImpressao>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>MascaraImpressao1</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </CtbParImpressao>
+  <CtbParImpressao>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>MascaraImpressao0</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </CtbParImpressao>
+  <CtbParImpressao>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>NoSeqRelatorios</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </CtbParImpressao>
+  <CtbParImpressao>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>RMargemInferior</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </CtbParImpressao>
+  <CtbParImpressao>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>RMargemEsquerda</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </CtbParImpressao>
+  <CtbParImpressao>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>UsaFolhaPadraoA4Default</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </CtbParImpressao>
+  <CtbParImpressao>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>UsaNoSeqRelatorios</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParImpressao>
+  <CtbParImpressao>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>SinalSaldoInverso</ClassProps>
+    <Conteudo msdata:InstanceType="System.Char" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">?</Conteudo>
+  </CtbParImpressao>
+  <CtbParImpressao>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>QuebraHistPorPalavra</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParImpressao>
+  <CtbParImpressao>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>CacheImpressaoDeDetalhes</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </CtbParImpressao>
+  <CtbParImpressao>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>PrintHoraRel</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParImpressao>
+  <CtbParImpressao>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>SinalSaldo</ClassProps>
+    <Conteudo msdata:InstanceType="System.Char" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">-</Conteudo>
+  </CtbParImpressao>
+  <CtbParImpressao>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>TipoImpressaoSd</ClassProps>
+    <Conteudo xsi:type="xs:short" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </CtbParImpressao>
+  <CtbParImpressao>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>SalvarConfigApenasQuandoSolicitado</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParImpressao>
+</_x0030_1.05>

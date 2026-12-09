@@ -57,7 +57,13 @@ Consequências:
 | `config.py` | Grupos de movimento (1.1 a 4.1), pastas da biblioteca |
 | `xml_cleaner.py` | Higienização de XML (zera campos que amarram ao ambiente de origem) |
 | `pesquisa_xml.py` | Pesquisa global por código/descrição (sem acento, com cache) |
-| `parametros_gerais.py` | Lê XMLs de parâmetros gerais do RM (código, páginas, tipos e valores) e indexa a base fixa `data/parametros_base/` |
+| `parametros_gerais.py` | Lê XMLs de parâmetros gerais do RM (código, páginas, tipos e valores) e indexa a base fixa `data/parametros_base/` (`catalogo.json` + `arquivos/`, um arquivo por conteúdo) |
+| `modulos.py` | Os 7 módulos do BackOffice e as traduções: prefixo do código de parâmetro, letra de aplicação da fórmula e grupo de XML → módulo |
+| `nomenclatura.py` | Nome amigável em português a partir de nome de arquivo/código técnico (siglas mantidas) |
+| `anotacoes.py` | Nome, descrição, categoria e módulos cadastrados pelo analista por cima da base fixa (tabela `anotacao_biblioteca`) |
+| `backoffice/documento.py` | Leitura da MIT 041 (pdfplumber): limpa cabeçalho/marcadores, acha títulos numerados (sumário + regras de numeração), junta tabelas que continuam na página seguinte |
+| `backoffice/comum.py` | Peças comuns aos interpretadores: seções esperadas, pontos (erro/atenção/info com trecho e página), conferências gerais do documento e leitura da tabela de escopo |
+| `backoffice/patrimonio.py`, `fiscal.py`, `financeiro.py`, `contabil.py` | Um interpretador por módulo, cada um com as suas seções, extrações e conferências (independentes entre si) |
 | `formulas_totvs.py` | Lê e monta arquivos `.TotvsFormula` (gzip + `ArrayOfRMSImpExpDataItem`): separa as fórmulas sem alterar os itens (o `Crc` continua válido) |
 | `download.py` | Resposta de download com nome de arquivo seguro (ASCII + UTF-8) |
 | `regras_xml.py` | Lê os parâmetros do XML de tipo de movimento e gera a **regra de negócio** |
@@ -78,12 +84,13 @@ Consequências:
 
 Todas sob `/api`. A documentação interativa fica em `/docs` (local).
 
-### Buscador de XML e MIT 41 (`/api/xml`)
+### Dicionário de XMLs e MIT 41 (`/api/xml`)
 | Método | Rota | O que faz |
 |---|---|---|
 | GET | `/grupos` | Grupos de movimento (cache de borda) |
 | GET | `/buscar?grupo=&busca=` | XMLs de um grupo (biblioteca + contribuições) |
-| GET | `/pesquisar?q=` | Pesquisa global por código/descrição |
+| GET | `/pesquisar?q=&modulo=` | Pesquisa global por código/descrição/nome amigável (módulo: compras, estoque, faturamento) |
+| PUT | `/cadastro` | `{grupo, arquivo` ou `id, nome, descricao}`: nome amigável e descrição do XML |
 | GET | `/regra?grupo=&arquivo=` ou `?id=` | Regra de negócio de um XML |
 | POST | `/limpar?grupo=&arquivo=` | Baixa XML da biblioteca higienizado |
 | POST | `/limpar-avulso` | Higieniza um XML enviado, sem salvar |
@@ -120,21 +127,35 @@ Todas sob `/api`. A documentação interativa fica em `/docs` (local).
 ### Parâmetros Gerais (`/api/parametros`)
 | Método | Rota | O que faz |
 |---|---|---|
-| GET | `/listar?q=` | Base fixa + enviados, filtrando pelo nome |
-| POST | `/enviar` | Um XML por chamada (validado; o mesmo arquivo não duplica) |
-| GET | `/resumo?arquivo=` ou `?id=` | Parâmetros por página, com tipo e valor |
-| GET | `/baixar?arquivo=` ou `?id=` | O arquivo exatamente como foi guardado |
-| POST | `/baixar-varios` | `{arquivos: [...], ids: [...]}` → `.zip` (até 200) |
+| GET | `/listar?q=&modulo=&categoria=` | Base fixa + enviados, com contagem por módulo e por categoria |
+| POST | `/enviar?modulo=&categoria=&descricao=` | Um XML por chamada (validado; o mesmo arquivo não duplica). Sem módulo, vale o prefixo do código |
+| PUT | `/cadastro` | `{chave` ou `id, nome, descricao, categoria, modulos}`: campo vazio volta ao original |
+| GET | `/resumo?chave=` ou `?id=` | Parâmetros por página, com tipo, valor e as páginas relacionadas ao nome |
+| GET | `/baixar?chave=` ou `?id=` | O arquivo exatamente como foi guardado, com o nome amigável |
+| POST | `/baixar-varios` | `{chaves: [...], ids: [...]}` → `.zip` (até 200) |
 | DELETE | `/{id}` | Exclusão reversível de um enviado |
 
 ### Cadastro de Fórmulas (`/api/formulas`)
 | Método | Rota | O que faz |
 |---|---|---|
 | POST | `/enviar` | Um `.TotvsFormula` por chamada (até 4 MB): cada fórmula vira uma linha; a mesma fórmula não duplica |
-| GET | `/listar?q=&aplicacao=&no_texto=` | Fórmulas (sem o XML), contagem por sistema e de versões; até 500 por resposta |
-| GET | `/{id}` | Código, título, sistema, texto e dependências |
+| GET | `/listar?q=&aplicacao=&modulo=&no_texto=` | Fórmulas (sem o XML), contagem por sistema, por módulo e de versões; até 500 por resposta |
+| GET | `/{id}` | Código, título, sistema, módulos, descrição, texto e dependências |
+| PATCH | `/{id}` | `{descricao, modulos}` |
 | GET | `/baixar?ids=1,2,3` | Um `.TotvsFormula` com as fórmulas na ordem pedida (até 1000) |
 | DELETE | `/{id}` | Exclusão reversível |
+
+### Módulos e interpretadores MIT 041
+| Método | Rota | O que faz |
+|---|---|---|
+| GET | `/api/modulos` | Os módulos com a contagem de cada biblioteca (parâmetros, fórmulas, XMLs) |
+| GET | `/api/backoffice/{modulo}/referencia` | O que o interpretador procura (seções e conferências) |
+| POST | `/api/backoffice/{modulo}/interpretar` | `{texto}` → resultado |
+| POST | `/api/backoffice/{modulo}/interpretar-pdf` | PDF (campo `arquivo`, até 15 MB) → resultado. `modulo` = `patrimonio`, `fiscal`, `financeiro` ou `contabil` (outro → 404; arquivo que não é PDF → 400) |
+
+O resultado traz `resumo`, `pontos` (nível, título, detalhe, trecho, página), `secoes` (com
+parâmetros relacionados), `dados` do módulo e `escopo`. O documento não é guardado; o log leva só
+módulo e contagens.
 
 ### Outras
 | Método | Rota | O que faz |
@@ -149,8 +170,9 @@ Todas sob `/api`. A documentação interativa fica em `/docs` (local).
 | `registro_uso` | Ferramenta, ação, detalhes (JSON: contagens, termos de busca, nomes de arquivo), sucesso, data |
 | `xml_personalizado` | XMLs contribuídos: original, higienizado, campos zerados, `excluido`/`excluido_em` |
 | `cliente` | Código, nome, ativo e `config` (JSON por módulo, ex.: `codigos_acesso`) |
-| `parametro_personalizado` | XMLs de parâmetros enviados: código (ex.: 04.01), nome, conteúdo original, total de parâmetros, hash, `excluido`/`excluido_em` |
-| `formula_totvs` | Uma linha por fórmula: coligada, aplicação, código, título, texto, dependências, `item_xml` (item original), hash do conteúdo, arquivo de origem, `excluido`/`excluido_em` |
+| `parametro_personalizado` | XMLs de parâmetros enviados: código (ex.: 04.01), nome, conteúdo original, total de parâmetros, hash, `modulos`, `categoria`, `descricao`, `excluido`/`excluido_em` |
+| `formula_totvs` | Uma linha por fórmula: coligada, aplicação, código, título, texto, dependências, `item_xml` (item original), hash do conteúdo, arquivo de origem, `modulos`, `descricao`, `excluido`/`excluido_em` |
+| `anotacao_biblioteca` | Nome, descrição, categoria e módulos que o analista cadastrou num item da base fixa (`biblioteca` = `parametros` ou `xml` + `chave`) |
 | `impexp_preview` | A imagem `<preview>` dos itens de exportação do RM (igual em todos), guardada uma vez e recolocada no download |
 
 - `criar_tabelas()` roda no startup e é **idempotente**: cria tabelas novas e adiciona colunas que
@@ -243,6 +265,11 @@ O servidor recebe a planilha, devolve o resultado e descarta. A senha só existe
 | `/evento-contabil-automatico` | `app/evento-contabil-automatico/page.tsx` |
 | `/parametros-gerais` | `app/parametros-gerais/page.tsx` |
 | `/cadastro-formulas` | `app/cadastro-formulas/page.tsx` |
+| `/modulos/[modulo]` | `app/modulos/[modulo]/` (página do módulo: ferramentas e bibliotecas filtradas) |
+| `/interpretador-mit041/[modulo]` | `app/interpretador-mit041/[modulo]/Interpretador.tsx` (patrimonio, fiscal, financeiro, contabil) |
+
+Os módulos, as ferramentas de cada um e os links das bibliotecas ficam num lugar só:
+`app/lib/modulos.ts` (com `app/components/modulos.tsx` para ícones, filtro de módulos e cards).
 
 Endereços antigos redirecionados em `next.config.mjs`: `/pre-processador-mit41` e `/analise-mit41`
 → `/hub-mit41`; `/conector-rm` → `/evento-contabil-automatico`.

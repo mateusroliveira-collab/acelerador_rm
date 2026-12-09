@@ -113,6 +113,16 @@ _COLUNAS_NOVAS = {
         ("excluido", "BOOLEAN NOT NULL DEFAULT FALSE"),
         ("excluido_em", "TIMESTAMP"),
     ],
+    "formula_totvs": [
+        ("descricao", "TEXT"),
+        ("modulos", "VARCHAR(120)"),
+    ],
+    "parametro_personalizado": [
+        ("nome", "VARCHAR(255)"),
+        ("modulos", "VARCHAR(120)"),
+        ("categoria", "VARCHAR(120)"),
+        ("descricao", "TEXT"),
+    ],
 }
 
 

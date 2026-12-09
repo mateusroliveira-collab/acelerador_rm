@@ -1,8 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { FiltroModulos } from "../components/modulos";
 import { AreaArquivos, Aviso, BarraProgresso, PaginaFerramenta, Secao, Selo, erroDaApi, estilo } from "../components/ui";
 import { baixarBlob } from "../lib/download";
+import { MODULOS, POR_CHAVE, ehModulo, gravarModuloNaUrl, moduloDaUrl, nomeDoModulo } from "../lib/modulos";
 
 type Formula = {
   id: number;
@@ -11,6 +13,8 @@ type Formula = {
   sistema: string;
   codigo: string;
   titulo: string;
+  descricao: string;
+  modulos: string[];
   dependencias: string[];
   arquivo_origem: string;
   criado_em: string | null;
@@ -39,8 +43,15 @@ export default function CadastroFormulasPage() {
   const [recusados, setRecusados] = useState<string[]>([]);
   const [enviando, setEnviando] = useState<{ feitos: number; total: number } | null>(null);
   const [resultados, setResultados] = useState<ResultadoEnvio[]>([]);
+  const [moduloEnvio, setModuloEnvio] = useState("");
 
   // Biblioteca
+  const [modulo, setModulo] = useState("");
+  const [contModulos, setContModulos] = useState<Record<string, number>>({});
+  const [pronto, setPronto] = useState(false);
+  const [editando, setEditando] = useState<number | null>(null);
+  const [edicao, setEdicao] = useState<{ descricao: string; modulos: string[] } | null>(null);
+  const [salvando, setSalvando] = useState(false);
   const [busca, setBusca] = useState("");
   const [noTexto, setNoTexto] = useState(false);
   const [aplicacao, setAplicacao] = useState("");
@@ -57,11 +68,25 @@ export default function CadastroFormulasPage() {
   const [excluindo, setExcluindo] = useState<number | null>(null);
   const idBusca = useRef(0);
 
+  useEffect(() => {
+    const m = moduloDaUrl();
+    setModulo(m);
+    setModuloEnvio(m);
+    setPronto(true);
+  }, []);
+
+  function escolherModulo(m: string) {
+    setModulo(m);
+    setAplicacao("");
+    if (!fila.length) setModuloEnvio(m);
+    gravarModuloNaUrl(m);
+  }
+
   const carregar = useCallback(async () => {
     const id = ++idBusca.current;
     setCarregando(true);
     try {
-      const params = new URLSearchParams({ q: busca, aplicacao, no_texto: String(noTexto) });
+      const params = new URLSearchParams({ q: busca, aplicacao, modulo, no_texto: String(noTexto) });
       const r = await fetch(`/api/formulas/listar?${params}`);
       if (!r.ok) throw new Error(await erroDaApi(r, "Não foi possível carregar as fórmulas."));
       const dados = await r.json();
@@ -70,18 +95,20 @@ export default function CadastroFormulasPage() {
       setSistemas(dados.sistemas ?? []);
       setTotal(dados.total ?? 0);
       setTotalGeral(dados.total_geral ?? 0);
+      setContModulos(dados.modulos ?? {});
       setErro(null);
     } catch (e) {
       if (id === idBusca.current) setErro(e instanceof Error ? e.message : "Não foi possível carregar as fórmulas.");
     } finally {
       if (id === idBusca.current) setCarregando(false);
     }
-  }, [busca, aplicacao, noTexto]);
+  }, [busca, aplicacao, modulo, noTexto]);
 
   useEffect(() => {
+    if (!pronto) return;
     const t = setTimeout(carregar, 250);
     return () => clearTimeout(t);
-  }, [carregar]);
+  }, [carregar, pronto]);
 
   async function enviarTodos() {
     if (!fila.length) return;
@@ -94,7 +121,7 @@ export default function CadastroFormulasPage() {
       try {
         const corpo = new FormData();
         corpo.append("arquivo", arq);
-        const r = await fetch("/api/formulas/enviar", { method: "POST", body: corpo });
+        const r = await fetch(`/api/formulas/enviar?${new URLSearchParams({ modulo: moduloEnvio })}`, { method: "POST", body: corpo });
         if (!r.ok) throw new Error(await erroDaApi(r, "Não foi possível enviar."));
         saida.push(await r.json());
       } catch (e) {
@@ -162,6 +189,35 @@ export default function CadastroFormulasPage() {
     }
   }
 
+  function abrirEdicao(f: Formula) {
+    if (editando === f.id) {
+      setEditando(null);
+      return;
+    }
+    setEditando(f.id);
+    setEdicao({ descricao: f.descricao, modulos: f.modulos });
+  }
+
+  async function salvarEdicao(f: Formula) {
+    if (!edicao) return;
+    setSalvando(true);
+    setErro(null);
+    try {
+      const r = await fetch(`/api/formulas/${f.id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(edicao),
+      });
+      if (!r.ok) throw new Error(await erroDaApi(r, "Não foi possível salvar."));
+      setEditando(null);
+      await carregar();
+    } catch (e) {
+      setErro(e instanceof Error ? e.message : "Não foi possível salvar.");
+    } finally {
+      setSalvando(false);
+    }
+  }
+
   function alternarSelecao(id: number) {
     setSelecionadas((s) => {
       const n = new Set(s);
@@ -180,13 +236,14 @@ export default function CadastroFormulasPage() {
 
   return (
     <PaginaFerramenta
-      titulo="Cadastro de Fórmulas"
-      selo="Fórmulas TOTVS (.TotvsFormula)"
+      titulo={ehModulo(modulo) ? `Fórmulas TOTVS — ${POR_CHAVE[modulo].nome}` : "Fórmulas TOTVS"}
+      selo="biblioteca de fórmulas (.TotvsFormula)"
+      voltarPara={ehModulo(modulo) ? { href: `/modulos/${modulo}`, rotulo: POR_CHAVE[modulo].nome } : null}
       descricao={
         <>
-          Biblioteca de fórmulas do RM: suba os arquivos exportados pelo RM (um ou vários), encontre cada fórmula pelo{" "}
-          <strong>código</strong>, <strong>título</strong> e <strong>sistema</strong>, leia o texto antes de usar e baixe
-          uma ou várias num arquivo pronto para importar no RM.
+          Biblioteca de fórmulas do RM por módulo: suba os arquivos exportados pelo RM (um ou vários), encontre cada fórmula
+          pelo <strong>código</strong>, <strong>título</strong> ou <strong>descrição</strong>, leia o texto antes de usar e
+          baixe uma ou várias num arquivo pronto para importar no RM.
         </>
       }
     >
@@ -194,8 +251,19 @@ export default function CadastroFormulasPage() {
         <Secao
           numero={1}
           titulo="Enviar fórmulas"
-          descricao="No RM, exporte as fórmulas pelo cadastro de Fórmulas (gera um arquivo .TotvsFormula, com uma ou várias). A mesma fórmula enviada de novo não duplica."
+          descricao="No RM, exporte as fórmulas pelo cadastro de Fórmulas (gera um arquivo .TotvsFormula, com uma ou várias). O módulo sai do sistema da fórmula (F Financeiro, I Patrimônio, D Fiscal, C Contábil, T Estoque/Compras/Faturamento) se você não escolher. A mesma fórmula enviada de novo não duplica."
         >
+          <label className="mb-3 block max-w-sm space-y-1">
+            <span className={estilo.rotulo}>Módulo das fórmulas enviadas</span>
+            <select value={moduloEnvio} onChange={(e) => setModuloEnvio(e.target.value)} className={estilo.campo} disabled={!!enviando}>
+              <option value="">Pelo sistema de cada fórmula</option>
+              {MODULOS.map((m) => (
+                <option key={m.chave} value={m.chave}>
+                  {m.nome}
+                </option>
+              ))}
+            </select>
+          </label>
           <AreaArquivos
             extensoes={[EXTENSAO]}
             titulo={fila.length ? `${fila.length} arquivo(s) escolhido(s) -- clique para trocar` : "Arraste os arquivos .TotvsFormula aqui ou clique para escolher"}
@@ -264,10 +332,11 @@ export default function CadastroFormulasPage() {
         <Secao
           numero={2}
           titulo="Encontrar e baixar"
-          descricao="Pesquise pelo código ou título (sem acento, em qualquer ordem). Marque uma ou várias e baixe um .TotvsFormula só -- no RM, importe pelo processo de importação do cadastro de Fórmulas."
+          descricao="Pesquise pelo código, título ou descrição (sem acento, em qualquer ordem). Marque uma ou várias e baixe um .TotvsFormula só -- no RM, importe pelo processo de importação do cadastro de Fórmulas."
           direita={<Selo tipo="neutro">{totalGeral} na biblioteca</Selo>}
         >
-          <div className="flex flex-wrap items-center gap-3">
+          <FiltroModulos valor={modulo} contagens={contModulos} onChange={escolherModulo} />
+          <div className="mt-3 flex flex-wrap items-center gap-3">
             <input
               value={busca}
               onChange={(e) => setBusca(e.target.value)}
@@ -283,7 +352,7 @@ export default function CadastroFormulasPage() {
 
           {sistemas.length > 0 && (
             <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Filtrar por sistema">
-              {[{ aplicacao: "", sistema: "Todos os sistemas", total: totalGeral }, ...sistemas].map((s) => (
+              {[{ aplicacao: "", sistema: "Todos os sistemas", total: sistemas.reduce((n, s) => n + s.total, 0) }, ...sistemas].map((s) => (
                 <button
                   key={s.aplicacao || "todos"}
                   onClick={() => setAplicacao(s.aplicacao)}
@@ -361,7 +430,10 @@ export default function CadastroFormulasPage() {
                     aria-label={`Marcar ${f.codigo}`}
                   />
                   <span className="min-w-[5.5rem] font-mono text-sm font-bold text-ink">{f.codigo}</span>
-                  <span className="min-w-0 flex-1 text-sm text-ink">{f.titulo || <em className="text-muted">sem título</em>}</span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-sm text-ink">{f.titulo || <em className="text-muted">sem título</em>}</span>
+                    {f.descricao && <span className="block text-xs text-muted">{f.descricao}</span>}
+                  </span>
                   <span className="flex flex-wrap items-center gap-1.5">
                     <span title={f.sistema} className="rounded-full bg-brand/15 px-2 py-0.5 font-mono text-[11px] font-bold text-brand-light">
                       {f.aplicacao || "?"}
@@ -369,6 +441,7 @@ export default function CadastroFormulasPage() {
                     {f.codcoligada !== null && <Selo tipo="neutro">colig. {f.codcoligada}</Selo>}
                     {f.dependencias.length > 0 && <Selo tipo="neutro">usa {f.dependencias.length}</Selo>}
                     {f.versoes > 1 && <Selo tipo="atencao">{f.versoes} versões</Selo>}
+                    {!modulo && f.modulos.length > 0 && <Selo tipo="neutro">{f.modulos.map(nomeDoModulo).join(" · ")}</Selo>}
                   </span>
                   <span className="flex gap-1.5">
                     <button onClick={() => alternarDetalhe(f)} aria-expanded={aberta === f.id} className={estilo.botaoSecundario}>
@@ -381,6 +454,9 @@ export default function CadastroFormulasPage() {
                     >
                       {baixando === `f${f.id}` ? "..." : "Baixar"}
                     </button>
+                    <button onClick={() => abrirEdicao(f)} aria-expanded={editando === f.id} className={estilo.botaoSecundario}>
+                      {editando === f.id ? "Fechar" : "Descrever"}
+                    </button>
                     <button
                       onClick={() => excluir(f)}
                       disabled={excluindo === f.id}
@@ -391,6 +467,50 @@ export default function CadastroFormulasPage() {
                     </button>
                   </span>
                 </div>
+                {editando === f.id && edicao && (
+                  <div className="mt-2 space-y-2 rounded-lg border border-line bg-paper p-3">
+                    <label className="block space-y-1">
+                      <span className={estilo.rotulo}>Descrição (o que a fórmula calcula e onde é usada)</span>
+                      <textarea
+                        value={edicao.descricao}
+                        onChange={(e) => setEdicao({ ...edicao, descricao: e.target.value })}
+                        rows={2}
+                        maxLength={2000}
+                        className={estilo.campo}
+                      />
+                    </label>
+                    <fieldset>
+                      <legend className={estilo.rotulo}>Módulos (nenhum marcado = pelo sistema da fórmula)</legend>
+                      <div className="mt-1 flex flex-wrap gap-3 text-xs text-ink">
+                        {MODULOS.map((m) => (
+                          <label key={m.chave} className="flex items-center gap-1.5">
+                            <input
+                              type="checkbox"
+                              checked={edicao.modulos.includes(m.chave)}
+                              onChange={() =>
+                                setEdicao({
+                                  ...edicao,
+                                  modulos: edicao.modulos.includes(m.chave)
+                                    ? edicao.modulos.filter((x) => x !== m.chave)
+                                    : [...edicao.modulos, m.chave],
+                                })
+                              }
+                            />
+                            {m.nome}
+                          </label>
+                        ))}
+                      </div>
+                    </fieldset>
+                    <div className="flex gap-2">
+                      <button onClick={() => salvarEdicao(f)} disabled={salvando} className={estilo.botao}>
+                        {salvando ? "Salvando..." : "Salvar"}
+                      </button>
+                      <button onClick={() => setEditando(null)} className={estilo.botaoSecundario}>
+                        Cancelar
+                      </button>
+                    </div>
+                  </div>
+                )}
                 {aberta === f.id && (
                   <div className="mt-2 space-y-2 rounded-lg border border-line bg-paper p-3 text-xs">
                     <p className="text-muted">

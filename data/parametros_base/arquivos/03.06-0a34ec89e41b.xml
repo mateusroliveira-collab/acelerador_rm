@@ -1,0 +1,13 @@
+<?xml version="1.0" standalone="yes"?>
+<_x0030_3.06>
+  <FisParGeralParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>VerificaAcessos</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FisParGeralParamsForm>
+  <FisParGeralParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>HabilitaNovoCadParamProcesso</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FisParGeralParamsForm>
+</_x0030_3.06>

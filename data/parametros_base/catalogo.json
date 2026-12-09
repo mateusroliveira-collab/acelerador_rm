@@ -1,0 +1,3413 @@
+{
+ "versao": 1,
+ "itens": [
+  {
+   "chave": "estoque/parametros-gerais/calendario-oficial",
+   "modulos": [
+    "compras",
+    "estoque",
+    "faturamento"
+   ],
+   "categoria": "Parâmetros gerais",
+   "nome": "Calendário oficial",
+   "nome_original": "Calendário Oficial.xml",
+   "codigo": "04.01",
+   "arquivo": "arquivos/04.01-0311f50b8cdf.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "estoque/parametros-gerais/campos-opcionais",
+   "modulos": [
+    "compras",
+    "estoque",
+    "faturamento"
+   ],
+   "categoria": "Parâmetros gerais",
+   "nome": "Campos opcionais",
+   "nome_original": "Campos opcionais.xml",
+   "codigo": "04.01",
+   "arquivo": "arquivos/04.01-0e1c566c8a34.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "estoque/parametros-gerais/datas-opcionais-tela-1",
+   "modulos": [
+    "compras",
+    "estoque",
+    "faturamento"
+   ],
+   "categoria": "Parâmetros gerais",
+   "nome": "Datas opcionais (tela 1)",
+   "nome_original": "Datas opcionais1.xml",
+   "codigo": "04.01",
+   "arquivo": "arquivos/04.01-0e1c566c8a34.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "estoque/parametros-gerais/datas-opcionais-tela-2",
+   "modulos": [
+    "compras",
+    "estoque",
+    "faturamento"
+   ],
+   "categoria": "Parâmetros gerais",
+   "nome": "Datas opcionais (tela 2)",
+   "nome_original": "Datas opcionais2.xml",
+   "codigo": "04.01",
+   "arquivo": "arquivos/04.01-0e1c566c8a34.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "estoque/parametros-gerais/definicao-de-natureza-orcamentaria-financeira",
+   "modulos": [
+    "compras",
+    "estoque",
+    "faturamento"
+   ],
+   "categoria": "Parâmetros gerais",
+   "nome": "Definição de natureza orçamentária/financeira",
+   "nome_original": "Definição de natureza orcamentaria - financeira.xml",
+   "codigo": "04.01",
+   "arquivo": "arquivos/04.01-0e1c566c8a34.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "estoque/parametros-gerais/definicoes-de-produto-tela-1",
+   "modulos": [
+    "compras",
+    "estoque",
+    "faturamento"
+   ],
+   "categoria": "Parâmetros gerais",
+   "nome": "Definições de produto (tela 1)",
+   "nome_original": "Definições de Produto1.xml",
+   "codigo": "04.01",
+   "arquivo": "arquivos/04.01-0e1c566c8a34.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "estoque/parametros-gerais/definicoes-de-produto-tela-2",
+   "modulos": [
+    "compras",
+    "estoque",
+    "faturamento"
+   ],
+   "categoria": "Parâmetros gerais",
+   "nome": "Definições de produto (tela 2)",
+   "nome_original": "Definições de Produto2.xml",
+   "codigo": "04.01",
+   "arquivo": "arquivos/04.01-0e1c566c8a34.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "estoque/parametros-gerais/definicoes-de-produto-tela-3",
+   "modulos": [
+    "compras",
+    "estoque",
+    "faturamento"
+   ],
+   "categoria": "Parâmetros gerais",
+   "nome": "Definições de produto (tela 3)",
+   "nome_original": "Definições de Produto3.xml",
+   "codigo": "04.01",
+   "arquivo": "arquivos/04.01-0e1c566c8a34.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "estoque/parametros-gerais/definicoes-gerais-tela-1-de-3",
+   "modulos": [
+    "compras",
+    "estoque",
+    "faturamento"
+   ],
+   "categoria": "Parâmetros gerais",
+   "nome": "Definições gerais (tela 1 de 3)",
+   "nome_original": "Definições gerais 1-3.xml",
+   "codigo": "04.01",
+   "arquivo": "arquivos/04.01-0311f50b8cdf.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "estoque/parametros-gerais/definicoes-gerais-tela-2-de-3",
+   "modulos": [
+    "compras",
+    "estoque",
+    "faturamento"
+   ],
+   "categoria": "Parâmetros gerais",
+   "nome": "Definições gerais (tela 2 de 3)",
+   "nome_original": "Definições gerais 2-3.xml",
+   "codigo": "04.01",
+   "arquivo": "arquivos/04.01-0311f50b8cdf.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "estoque/parametros-gerais/definicoes-gerais-tela-3-de-3",
+   "modulos": [
+    "compras",
+    "estoque",
+    "faturamento"
+   ],
+   "categoria": "Parâmetros gerais",
+   "nome": "Definições gerais (tela 3 de 3)",
+   "nome_original": "Definições gerais 3-3.xml",
+   "codigo": "04.01",
+   "arquivo": "arquivos/04.01-0311f50b8cdf.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "estoque/parametros-gerais/fabricantes",
+   "modulos": [
+    "compras",
+    "estoque",
+    "faturamento"
+   ],
+   "categoria": "Parâmetros gerais",
+   "nome": "Fabricantes",
+   "nome_original": "Fabricantes.xml",
+   "codigo": "04.01",
+   "arquivo": "arquivos/04.01-0311f50b8cdf.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "estoque/parametros-gerais/filial",
+   "modulos": [
+    "compras",
+    "estoque",
+    "faturamento"
+   ],
+   "categoria": "Parâmetros gerais",
+   "nome": "Filial",
+   "nome_original": "Filial.xml",
+   "codigo": "04.01",
+   "arquivo": "arquivos/04.01-0311f50b8cdf.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "estoque/parametros-gerais/funcionario",
+   "modulos": [
+    "compras",
+    "estoque",
+    "faturamento"
+   ],
+   "categoria": "Parâmetros gerais",
+   "nome": "Funcionário",
+   "nome_original": "Funcionário.xml",
+   "codigo": "04.01",
+   "arquivo": "arquivos/04.01-0311f50b8cdf.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "estoque/parametros-gerais/grade-numerada",
+   "modulos": [
+    "compras",
+    "estoque",
+    "faturamento"
+   ],
+   "categoria": "Parâmetros gerais",
+   "nome": "Grade numerada",
+   "nome_original": "Grade Numerada.xml",
+   "codigo": "04.01",
+   "arquivo": "arquivos/04.01-0e1c566c8a34.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "estoque/parametros-gerais/grupo-de-produtos",
+   "modulos": [
+    "compras",
+    "estoque",
+    "faturamento"
+   ],
+   "categoria": "Parâmetros gerais",
+   "nome": "Grupo de produtos",
+   "nome_original": "Grupo de produtos.xml",
+   "codigo": "04.01",
+   "arquivo": "arquivos/04.01-0e1c566c8a34.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "estoque/parametros-gerais/local-de-estoque",
+   "modulos": [
+    "compras",
+    "estoque",
+    "faturamento"
+   ],
+   "categoria": "Parâmetros gerais",
+   "nome": "Local de estoque",
+   "nome_original": "Local de estoque.xml",
+   "codigo": "04.01",
+   "arquivo": "arquivos/04.01-0311f50b8cdf.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "estoque/parametros-gerais/lote",
+   "modulos": [
+    "compras",
+    "estoque",
+    "faturamento"
+   ],
+   "categoria": "Parâmetros gerais",
+   "nome": "Lote",
+   "nome_original": "lote.xml",
+   "codigo": "04.01",
+   "arquivo": "arquivos/04.01-0e1c566c8a34.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "estoque/parametros-gerais/marcas",
+   "modulos": [
+    "compras",
+    "estoque",
+    "faturamento"
+   ],
+   "categoria": "Parâmetros gerais",
+   "nome": "Marcas",
+   "nome_original": "marcas.xml",
+   "codigo": "04.01",
+   "arquivo": "arquivos/04.01-0e1c566c8a34.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "estoque/parametros-gerais/numeracao-geral",
+   "modulos": [
+    "compras",
+    "estoque",
+    "faturamento"
+   ],
+   "categoria": "Parâmetros gerais",
+   "nome": "Numeração geral",
+   "nome_original": "Numeração Geral.xml",
+   "codigo": "04.01",
+   "arquivo": "arquivos/04.01-0311f50b8cdf.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "estoque/parametros-gerais/numeracao-por-filial",
+   "modulos": [
+    "compras",
+    "estoque",
+    "faturamento"
+   ],
+   "categoria": "Parâmetros gerais",
+   "nome": "Numeração por filial",
+   "nome_original": "Numeração por filial.xml",
+   "codigo": "04.01",
+   "arquivo": "arquivos/04.01-0311f50b8cdf.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "estoque/parametros-gerais/precos-tela-1",
+   "modulos": [
+    "compras",
+    "estoque",
+    "faturamento"
+   ],
+   "categoria": "Parâmetros gerais",
+   "nome": "Preços (tela 1)",
+   "nome_original": "Preços1.xml",
+   "codigo": "04.01",
+   "arquivo": "arquivos/04.01-0e1c566c8a34.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "estoque/parametros-gerais/precos-tela-2",
+   "modulos": [
+    "compras",
+    "estoque",
+    "faturamento"
+   ],
+   "categoria": "Parâmetros gerais",
+   "nome": "Preços (tela 2)",
+   "nome_original": "Preços2.xml",
+   "codigo": "04.01",
+   "arquivo": "arquivos/04.01-0e1c566c8a34.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "estoque/parametros-gerais/precos-tela-3",
+   "modulos": [
+    "compras",
+    "estoque",
+    "faturamento"
+   ],
+   "categoria": "Parâmetros gerais",
+   "nome": "Preços (tela 3)",
+   "nome_original": "Preços3.xml",
+   "codigo": "04.01",
+   "arquivo": "arquivos/04.01-0e1c566c8a34.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "estoque/parametros-gerais/produto-global",
+   "modulos": [
+    "compras",
+    "estoque",
+    "faturamento"
+   ],
+   "categoria": "Parâmetros gerais",
+   "nome": "Produto global",
+   "nome_original": "produto global.xml",
+   "codigo": "04.01",
+   "arquivo": "arquivos/04.01-0e1c566c8a34.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "estoque/parametros-gerais/segundo-numero",
+   "modulos": [
+    "compras",
+    "estoque",
+    "faturamento"
+   ],
+   "categoria": "Parâmetros gerais",
+   "nome": "Segundo número",
+   "nome_original": "segundo número.xml",
+   "codigo": "04.01",
+   "arquivo": "arquivos/04.01-0e1c566c8a34.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "estoque/parametros-gerais/tabela-de-classificacao",
+   "modulos": [
+    "compras",
+    "estoque",
+    "faturamento"
+   ],
+   "categoria": "Parâmetros gerais",
+   "nome": "Tabela de classificação",
+   "nome_original": "tabela de classificação.xml",
+   "codigo": "04.01",
+   "arquivo": "arquivos/04.01-0311f50b8cdf.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "estoque/parametros-gerais/tabela-de-representante",
+   "modulos": [
+    "compras",
+    "estoque",
+    "faturamento"
+   ],
+   "categoria": "Parâmetros gerais",
+   "nome": "Tabela de representante",
+   "nome_original": "Tabela de Representante.xml",
+   "codigo": "04.01",
+   "arquivo": "arquivos/04.01-0e1c566c8a34.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "estoque/parametros-gerais/tabelas-mensagem",
+   "modulos": [
+    "compras",
+    "estoque",
+    "faturamento"
+   ],
+   "categoria": "Parâmetros gerais",
+   "nome": "Tabelas-mensagem",
+   "nome_original": "Tabelas-Mensagem.xml",
+   "codigo": "04.01",
+   "arquivo": "arquivos/04.01-0311f50b8cdf.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "estoque/parametros-gerais/transportadora",
+   "modulos": [
+    "compras",
+    "estoque",
+    "faturamento"
+   ],
+   "categoria": "Parâmetros gerais",
+   "nome": "Transportadora",
+   "nome_original": "Transportadora.xml",
+   "codigo": "04.01",
+   "arquivo": "arquivos/04.01-0e1c566c8a34.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "contabil/fechamento/periodo-contabil",
+   "modulos": [
+    "contabil"
+   ],
+   "categoria": "Fechamento",
+   "nome": "Período contábil",
+   "nome_original": "Fechamento/Periodo contabil.xml",
+   "codigo": "01.04",
+   "arquivo": "arquivos/01.04-ace01fb39a1d.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "contabil/lancamentos/centro-de-custo",
+   "modulos": [
+    "contabil"
+   ],
+   "categoria": "Lançamentos",
+   "nome": "Centro de custo",
+   "nome_original": "Lançamentos/Centro de custo.xml",
+   "codigo": "01.02",
+   "arquivo": "arquivos/01.02-c5853312fa3a.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "contabil/lancamentos/conversao-de-valores-entre-moedas",
+   "modulos": [
+    "contabil"
+   ],
+   "categoria": "Lançamentos",
+   "nome": "Conversão de valores entre moedas",
+   "nome_original": "Lançamentos/conversão de valores entre moedas.xml",
+   "codigo": "01.02",
+   "arquivo": "arquivos/01.02-6f2f5efa8b70.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "contabil/lancamentos/historico-padrao",
+   "modulos": [
+    "contabil"
+   ],
+   "categoria": "Lançamentos",
+   "nome": "Histórico padrão",
+   "nome_original": "Lançamentos/Historico Padrão.xml",
+   "codigo": "01.02",
+   "arquivo": "arquivos/01.02-c5853312fa3a.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "contabil/lancamentos/lote-contabil",
+   "modulos": [
+    "contabil"
+   ],
+   "categoria": "Lançamentos",
+   "nome": "Lote contábil",
+   "nome_original": "Lançamentos/lote contábil.xml",
+   "codigo": "01.02",
+   "arquivo": "arquivos/01.02-6f2f5efa8b70.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "contabil/lancamentos/manutencao-dos-lancamentos-contabeis-tela-1",
+   "modulos": [
+    "contabil"
+   ],
+   "categoria": "Lançamentos",
+   "nome": "Manutenção dos lançamentos contábeis (tela 1)",
+   "nome_original": "Lançamentos/manutenção dos lançamentos contábeis1.xml",
+   "codigo": "01.02",
+   "arquivo": "arquivos/01.02-6f2f5efa8b70.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "contabil/lancamentos/manutencao-dos-lancamentos-contabeis-tela-2",
+   "modulos": [
+    "contabil"
+   ],
+   "categoria": "Lançamentos",
+   "nome": "Manutenção dos lançamentos contábeis (tela 2)",
+   "nome_original": "Lançamentos/manutenção dos lançamentos contábeis2.xml",
+   "codigo": "01.02",
+   "arquivo": "arquivos/01.02-6f2f5efa8b70.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "contabil/lancamentos/manutencao-dos-lancamentos-contabeis-tela-3",
+   "modulos": [
+    "contabil"
+   ],
+   "categoria": "Lançamentos",
+   "nome": "Manutenção dos lançamentos contábeis (tela 3)",
+   "nome_original": "Lançamentos/manutenção dos lançamentos contábeis3.xml",
+   "codigo": "01.02",
+   "arquivo": "arquivos/01.02-6f2f5efa8b70.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "contabil/lancamentos/manutencao-dos-lancamentos-contabeis-tela-4",
+   "modulos": [
+    "contabil"
+   ],
+   "categoria": "Lançamentos",
+   "nome": "Manutenção dos lançamentos contábeis (tela 4)",
+   "nome_original": "Lançamentos/Manutenção dos Lançmentos contábeis4.xml",
+   "codigo": "01.02",
+   "arquivo": "arquivos/01.02-6f2f5efa8b70.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "contabil/lancamentos/periodo-contabil",
+   "modulos": [
+    "contabil"
+   ],
+   "categoria": "Lançamentos",
+   "nome": "Período contábil",
+   "nome_original": "Lançamentos/período contábil.xml",
+   "codigo": "01.02",
+   "arquivo": "arquivos/01.02-6f2f5efa8b70.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "contabil/plano-de-contas/plano-de-contas-contabil",
+   "modulos": [
+    "contabil"
+   ],
+   "categoria": "Plano de contas",
+   "nome": "Plano de contas contábil",
+   "nome_original": "Plano de contas/Plano Contas Contábil.xml",
+   "codigo": "01.01",
+   "arquivo": "arquivos/01.01-cab31aab3b3d.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "contabil/plano-de-contas/plano-de-contas-gerencial",
+   "modulos": [
+    "contabil"
+   ],
+   "categoria": "Plano de contas",
+   "nome": "Plano de contas gerencial",
+   "nome_original": "Plano de contas/Plano contas gerencial.xml",
+   "codigo": "01.01",
+   "arquivo": "arquivos/01.01-cab31aab3b3d.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "contabil/plano-de-contas/plano-de-contas",
+   "modulos": [
+    "contabil"
+   ],
+   "categoria": "Plano de contas",
+   "nome": "Plano de contas",
+   "nome_original": "Plano de contas/Plano de contas.xml",
+   "codigo": "01.01",
+   "arquivo": "arquivos/01.01-cab31aab3b3d.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "contabil/rotinas-legais/sped-contabil-tela-1",
+   "modulos": [
+    "contabil"
+   ],
+   "categoria": "Rotinas legais",
+   "nome": "SPED Contábil (tela 1)",
+   "nome_original": "Rotinas Legais/Sped contabil 1.xml",
+   "codigo": "01.06",
+   "arquivo": "arquivos/01.06-1eabb230854d.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "contabil/utilitarios/impressao-dos-relatorios-da-contabilidade-tela-1",
+   "modulos": [
+    "contabil"
+   ],
+   "categoria": "Utilitários",
+   "nome": "Impressão dos relatórios da contabilidade (tela 1)",
+   "nome_original": "Utilitários/Impressão dos relaórios da contabilidade1.xml",
+   "codigo": "01.05",
+   "arquivo": "arquivos/01.05-9c77ef51cee8.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "contabil/utilitarios/impressao-dos-relatorios-da-contabilidade-tela-2",
+   "modulos": [
+    "contabil"
+   ],
+   "categoria": "Utilitários",
+   "nome": "Impressão dos relatórios da contabilidade (tela 2)",
+   "nome_original": "Utilitários/Impressão dos relaórios da contabilidade2.xml",
+   "codigo": "01.05",
+   "arquivo": "arquivos/01.05-9c77ef51cee8.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-pagar/acordo",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a pagar",
+   "nome": "Acordo",
+   "nome_original": "Contas a pagar/Acordo.xml",
+   "codigo": "02.01",
+   "arquivo": "arquivos/02.01-539fabe68a1e.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-pagar/campos-alfanumericos-opcionais",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a pagar",
+   "nome": "Campos alfanuméricos opcionais",
+   "nome_original": "Contas a pagar/Alfa opcionais.xml",
+   "codigo": "02.01",
+   "arquivo": "arquivos/02.01-539fabe68a1e.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-pagar/alteracao",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a pagar",
+   "nome": "Alteração",
+   "nome_original": "Contas a pagar/alteração.xml",
+   "codigo": "02.01",
+   "arquivo": "arquivos/02.01-539fabe68a1e.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-pagar/baixa-tela-1",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a pagar",
+   "nome": "Baixa (tela 1)",
+   "nome_original": "Contas a pagar/Baixa 1.xml",
+   "codigo": "02.01",
+   "arquivo": "arquivos/02.01-539fabe68a1e.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-pagar/baixa-tela-2",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a pagar",
+   "nome": "Baixa (tela 2)",
+   "nome_original": "Contas a pagar/Baixa 2.xml",
+   "codigo": "02.01",
+   "arquivo": "arquivos/02.01-539fabe68a1e.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-pagar/baixa-tela-3",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a pagar",
+   "nome": "Baixa (tela 3)",
+   "nome_original": "Contas a pagar/Baixa 3.xml",
+   "codigo": "02.01",
+   "arquivo": "arquivos/02.01-539fabe68a1e.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-pagar/baixa-tela-4",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a pagar",
+   "nome": "Baixa (tela 4)",
+   "nome_original": "Contas a pagar/Baixa 4.xml",
+   "codigo": "02.01",
+   "arquivo": "arquivos/02.01-539fabe68a1e.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-pagar/baixa-tela-5",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a pagar",
+   "nome": "Baixa (tela 5)",
+   "nome_original": "Contas a pagar/Baixa 5.xml",
+   "codigo": "02.01",
+   "arquivo": "arquivos/02.01-539fabe68a1e.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-pagar/baixa-tela-6",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a pagar",
+   "nome": "Baixa (tela 6)",
+   "nome_original": "Contas a pagar/Baixa 6.xml",
+   "codigo": "02.01",
+   "arquivo": "arquivos/02.01-539fabe68a1e.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-pagar/baixa-a-pagar",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a pagar",
+   "nome": "Baixa a pagar",
+   "nome_original": "Contas a pagar/Baixa a pagar.xml",
+   "codigo": "02.01",
+   "arquivo": "arquivos/02.01-539fabe68a1e.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-pagar/calendario-oficial",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a pagar",
+   "nome": "Calendário oficial",
+   "nome_original": "Contas a pagar/Calendario oficial.xml",
+   "codigo": "02.01",
+   "arquivo": "arquivos/02.01-539fabe68a1e.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-pagar/cancelamento-da-baixa",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a pagar",
+   "nome": "Cancelamento da baixa",
+   "nome_original": "Contas a pagar/Cancelamento da baixa.xml",
+   "codigo": "02.01",
+   "arquivo": "arquivos/02.01-539fabe68a1e.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-pagar/cancelamento-da-inclusao",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a pagar",
+   "nome": "Cancelamento da inclusão",
+   "nome_original": "Contas a pagar/Cancelamento da inclusão.xml",
+   "codigo": "02.01",
+   "arquivo": "arquivos/02.01-539fabe68a1e.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-pagar/centro-de-custo",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a pagar",
+   "nome": "Centro de custo",
+   "nome_original": "Contas a pagar/Centro de custo.xml",
+   "codigo": "02.01",
+   "arquivo": "arquivos/02.01-539fabe68a1e.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-pagar/cheque-a-pagar",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a pagar",
+   "nome": "Cheque a pagar",
+   "nome_original": "Contas a pagar/Cheque a pagar.xml",
+   "codigo": "02.01",
+   "arquivo": "arquivos/02.01-539fabe68a1e.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-pagar/cheque",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a pagar",
+   "nome": "Cheque",
+   "nome_original": "Contas a pagar/Cheque.xml",
+   "codigo": "02.01",
+   "arquivo": "arquivos/02.01-539fabe68a1e.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-pagar/cliente-fornecedor-campos-opcionais",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a pagar",
+   "nome": "Cliente/fornecedor (campos opcionais)",
+   "nome_original": "Contas a pagar/Cli for opcional.xml",
+   "codigo": "02.01",
+   "arquivo": "arquivos/02.01-539fabe68a1e.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-pagar/cliente-fornecedor",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a pagar",
+   "nome": "Cliente/fornecedor",
+   "nome_original": "Contas a pagar/Cliente - fornecedor.xml",
+   "codigo": "02.01",
+   "arquivo": "arquivos/02.01-539fabe68a1e.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-pagar/conta-financeira",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a pagar",
+   "nome": "Conta financeira",
+   "nome_original": "Contas a pagar/Conta-financeiro.xml",
+   "codigo": "02.01",
+   "arquivo": "arquivos/02.01-539fabe68a1e.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-pagar/contabilizacao-da-baixa",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a pagar",
+   "nome": "Contabilização da baixa",
+   "nome_original": "Contas a pagar/contab da baixa.xml",
+   "codigo": "02.01",
+   "arquivo": "arquivos/02.01-539fabe68a1e.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-pagar/contabilizacao-da-inclusao-a-pagar",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a pagar",
+   "nome": "Contabilização da inclusão a pagar",
+   "nome_original": "Contas a pagar/Contab-inclusao a pagar.xml",
+   "codigo": "02.01",
+   "arquivo": "arquivos/02.01-539fabe68a1e.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-pagar/contabilizacao-do-lancamento",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a pagar",
+   "nome": "Contabilização do lançamento",
+   "nome_original": "Contas a pagar/Contab-lançamento.xml",
+   "codigo": "02.01",
+   "arquivo": "arquivos/02.01-539fabe68a1e.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-pagar/contabilizacao-da-inclusao",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a pagar",
+   "nome": "Contabilização da inclusão",
+   "nome_original": "Contas a pagar/Contabil iinclusao.xml",
+   "codigo": "02.01",
+   "arquivo": "arquivos/02.01-539fabe68a1e.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-pagar/controle-de-aprovacao",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a pagar",
+   "nome": "Controle de aprovação",
+   "nome_original": "Contas a pagar/controle de aprovação.xml",
+   "codigo": "02.01",
+   "arquivo": "arquivos/02.01-539fabe68a1e.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-pagar/datas-opcionais",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a pagar",
+   "nome": "Datas opcionais",
+   "nome_original": "Contas a pagar/Datas opcionais.xml",
+   "codigo": "02.01",
+   "arquivo": "arquivos/02.01-539fabe68a1e.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-pagar/estorno-da-contabilizacao-da-baixa",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a pagar",
+   "nome": "Estorno da contabilização da baixa",
+   "nome_original": "Contas a pagar/estorno contab baixa.xml",
+   "codigo": "02.01",
+   "arquivo": "arquivos/02.01-539fabe68a1e.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-pagar/estorno-da-contabilizacao-da-inclusao",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a pagar",
+   "nome": "Estorno da contabilização da inclusão",
+   "nome_original": "Contas a pagar/estrono contab- inclusão.xml",
+   "codigo": "02.01",
+   "arquivo": "arquivos/02.01-539fabe68a1e.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-pagar/fatura",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a pagar",
+   "nome": "Fatura",
+   "nome_original": "Contas a pagar/Fatura.xml",
+   "codigo": "02.01",
+   "arquivo": "arquivos/02.01-539fabe68a1e.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-pagar/geracao-de-retencoes",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a pagar",
+   "nome": "Geração de retenções",
+   "nome_original": "Contas a pagar/Geração de retenções.xml",
+   "codigo": "02.01",
+   "arquivo": "arquivos/02.01-76ac366f81e8.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-pagar/geracao-de-inss",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a pagar",
+   "nome": "Geração de INSS",
+   "nome_original": "Contas a pagar/geração inss.xml",
+   "codigo": "02.01",
+   "arquivo": "arquivos/02.01-539fabe68a1e.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-pagar/geracao-de-irrf-pf",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a pagar",
+   "nome": "Geração de IRRF PF",
+   "nome_original": "Contas a pagar/geração irrf - pf.xml",
+   "codigo": "02.01",
+   "arquivo": "arquivos/02.01-539fabe68a1e.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-pagar/geracao-de-irrf-pj",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a pagar",
+   "nome": "Geração de IRRF PJ",
+   "nome_original": "Contas a pagar/geração irrf pj.xml",
+   "codigo": "02.01",
+   "arquivo": "arquivos/02.01-539fabe68a1e.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-pagar/geracao-de-irrf",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a pagar",
+   "nome": "Geração de IRRF",
+   "nome_original": "Contas a pagar/geração irrf.xml",
+   "codigo": "02.01",
+   "arquivo": "arquivos/02.01-539fabe68a1e.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-pagar/impressora-de-cheque",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a pagar",
+   "nome": "Impressora de cheque",
+   "nome_original": "Contas a pagar/Impressora cheque.xml",
+   "codigo": "02.01",
+   "arquivo": "arquivos/02.01-539fabe68a1e.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-pagar/inclusao-a-pagar",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a pagar",
+   "nome": "Inclusão a pagar",
+   "nome_original": "Contas a pagar/Inclusao a pagar.xml",
+   "codigo": "02.01",
+   "arquivo": "arquivos/02.01-539fabe68a1e.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-pagar/inclusao",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a pagar",
+   "nome": "Inclusão",
+   "nome_original": "Contas a pagar/Inclusao.xml",
+   "codigo": "02.01",
+   "arquivo": "arquivos/02.01-539fabe68a1e.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-pagar/integracao-bancaria",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a pagar",
+   "nome": "Integração bancária",
+   "nome_original": "Contas a pagar/Integração bancaria.xml",
+   "codigo": "02.01",
+   "arquivo": "arquivos/02.01-539fabe68a1e.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-pagar/integracao-fiscal",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a pagar",
+   "nome": "Integração fiscal",
+   "nome_original": "Contas a pagar/integração fiscal.xml",
+   "codigo": "02.01",
+   "arquivo": "arquivos/02.01-539fabe68a1e.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-pagar/integracao-labore",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a pagar",
+   "nome": "Integração Labore",
+   "nome_original": "Contas a pagar/Integração labore.xml",
+   "codigo": "02.01",
+   "arquivo": "arquivos/02.01-539fabe68a1e.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-pagar/irrf-e-inss",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a pagar",
+   "nome": "IRRF e INSS",
+   "nome_original": "Contas a pagar/IRRF - INSS.xml",
+   "codigo": "02.01",
+   "arquivo": "arquivos/02.01-539fabe68a1e.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-pagar/opcoes-gerais",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a pagar",
+   "nome": "Opções gerais",
+   "nome_original": "Contas a pagar/opções gerais.xml",
+   "codigo": "02.01",
+   "arquivo": "arquivos/02.01-539fabe68a1e.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-pagar/pagamento-eletronico",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a pagar",
+   "nome": "Pagamento eletrônico",
+   "nome_original": "Contas a pagar/Pagamento eletronico.xml",
+   "codigo": "02.01",
+   "arquivo": "arquivos/02.01-539fabe68a1e.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-pagar/recursos-adicionais",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a pagar",
+   "nome": "Recursos adicionais",
+   "nome_original": "Contas a pagar/Recursos Adicionais.xml",
+   "codigo": "02.01",
+   "arquivo": "arquivos/02.01-539fabe68a1e.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-pagar/retorno-bancario",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a pagar",
+   "nome": "Retorno bancário",
+   "nome_original": "Contas a pagar/Retorno Bancária.xml",
+   "codigo": "02.01",
+   "arquivo": "arquivos/02.01-539fabe68a1e.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-pagar/saques-contabilizacao-do-extrato",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a pagar",
+   "nome": "Saques: contabilização do extrato",
+   "nome_original": "Contas a pagar/saques/contab do extrato.xml",
+   "codigo": "02.01",
+   "arquivo": "arquivos/02.01-76ac366f81e8.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-pagar/saques-extrato-de-caixa",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a pagar",
+   "nome": "Saques: extrato de caixa",
+   "nome_original": "Contas a pagar/saques/extrato de caixa.xml",
+   "codigo": "02.01",
+   "arquivo": "arquivos/02.01-76ac366f81e8.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-pagar/situacao-do-cliente-fornecedor",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a pagar",
+   "nome": "Situação do cliente/fornecedor",
+   "nome_original": "Contas a pagar/situação cli for.xml",
+   "codigo": "02.01",
+   "arquivo": "arquivos/02.01-539fabe68a1e.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-pagar/tabelas-opcionais",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a pagar",
+   "nome": "Tabelas opcionais",
+   "nome_original": "Contas a pagar/Tabelas Opcionais.xml",
+   "codigo": "02.01",
+   "arquivo": "arquivos/02.01-539fabe68a1e.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-pagar/valor-liquido",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a pagar",
+   "nome": "Valor líquido",
+   "nome_original": "Contas a pagar/Valor liquido.xml",
+   "codigo": "02.01",
+   "arquivo": "arquivos/02.01-539fabe68a1e.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-pagar/valores-de-integracao",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a pagar",
+   "nome": "Valores de integração",
+   "nome_original": "Contas a pagar/valores de integração.xml",
+   "codigo": "02.01",
+   "arquivo": "arquivos/02.01-539fabe68a1e.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-pagar/valores-opcionais",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a pagar",
+   "nome": "Valores opcionais",
+   "nome_original": "Contas a pagar/Valores opcionais.xml",
+   "codigo": "02.01",
+   "arquivo": "arquivos/02.01-539fabe68a1e.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-receber/acordo",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a receber",
+   "nome": "Acordo",
+   "nome_original": "Contas a receber/Acordo.xml",
+   "codigo": "02.02",
+   "arquivo": "arquivos/02.02-36f0748dd6d4.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-receber/campos-alfanumericos-opcionais",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a receber",
+   "nome": "Campos alfanuméricos opcionais",
+   "nome_original": "Contas a receber/Alfa operacionais.xml",
+   "codigo": "02.02",
+   "arquivo": "arquivos/02.02-36f0748dd6d4.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-receber/alteracao",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a receber",
+   "nome": "Alteração",
+   "nome_original": "Contas a receber/Alteração.xml",
+   "codigo": "02.02",
+   "arquivo": "arquivos/02.02-36f0748dd6d4.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-receber/autenticacao-do-caixa",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a receber",
+   "nome": "Autenticação do caixa",
+   "nome_original": "Contas a receber/Autenticação do caixa.xml",
+   "codigo": "02.02",
+   "arquivo": "arquivos/02.02-cc27e0c3c4cd.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-receber/baixa-tela-1",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a receber",
+   "nome": "Baixa (tela 1)",
+   "nome_original": "Contas a receber/Baixa 1.xml",
+   "codigo": "02.02",
+   "arquivo": "arquivos/02.02-36f0748dd6d4.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-receber/baixa-tela-2",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a receber",
+   "nome": "Baixa (tela 2)",
+   "nome_original": "Contas a receber/Baixa 2.xml",
+   "codigo": "02.02",
+   "arquivo": "arquivos/02.02-36f0748dd6d4.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-receber/baixa-tela-3",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a receber",
+   "nome": "Baixa (tela 3)",
+   "nome_original": "Contas a receber/Baixa 3.xml",
+   "codigo": "02.02",
+   "arquivo": "arquivos/02.02-36f0748dd6d4.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-receber/baixa-tela-4",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a receber",
+   "nome": "Baixa (tela 4)",
+   "nome_original": "Contas a receber/Baixa 4.xml",
+   "codigo": "02.02",
+   "arquivo": "arquivos/02.02-36f0748dd6d4.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-receber/baixa-tela-5",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a receber",
+   "nome": "Baixa (tela 5)",
+   "nome_original": "Contas a receber/Baixa 5.xml",
+   "codigo": "02.02",
+   "arquivo": "arquivos/02.02-36f0748dd6d4.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-receber/baixa-tela-6",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a receber",
+   "nome": "Baixa (tela 6)",
+   "nome_original": "Contas a receber/Baixa 6.xml",
+   "codigo": "02.02",
+   "arquivo": "arquivos/02.02-36f0748dd6d4.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-receber/baixa-a-receber",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a receber",
+   "nome": "Baixa a receber",
+   "nome_original": "Contas a receber/Baixa a receber.xml",
+   "codigo": "02.02",
+   "arquivo": "arquivos/02.02-36f0748dd6d4.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-receber/baixa",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a receber",
+   "nome": "Baixa",
+   "nome_original": "Contas a receber/Baixa.xml",
+   "codigo": "02.02",
+   "arquivo": "arquivos/02.02-5cd3b2c577dd.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-receber/calendario-oficial",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a receber",
+   "nome": "Calendário oficial",
+   "nome_original": "Contas a receber/Calendario oficial.xml",
+   "codigo": "02.02",
+   "arquivo": "arquivos/02.02-36f0748dd6d4.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-receber/cancelamento-da-baixa",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a receber",
+   "nome": "Cancelamento da baixa",
+   "nome_original": "Contas a receber/Cancelamento da baixa.xml",
+   "codigo": "02.02",
+   "arquivo": "arquivos/02.02-36f0748dd6d4.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-receber/cancelamento-da-inclusao",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a receber",
+   "nome": "Cancelamento da inclusão",
+   "nome_original": "Contas a receber/Cancelamento da inclusão.xml",
+   "codigo": "02.02",
+   "arquivo": "arquivos/02.02-36f0748dd6d4.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-receber/centro-de-custo",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a receber",
+   "nome": "Centro de custo",
+   "nome_original": "Contas a receber/Centro de Custo.xml",
+   "codigo": "02.02",
+   "arquivo": "arquivos/02.02-36f0748dd6d4.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-receber/cliente-fornecedor-campos-opcionais",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a receber",
+   "nome": "Cliente/fornecedor (campos opcionais)",
+   "nome_original": "Contas a receber/Cli for opcionais.xml",
+   "codigo": "02.02",
+   "arquivo": "arquivos/02.02-36f0748dd6d4.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-receber/cliente-fornecedor",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a receber",
+   "nome": "Cliente/fornecedor",
+   "nome_original": "Contas a receber/Cliente - Fornecedor.xml",
+   "codigo": "02.02",
+   "arquivo": "arquivos/02.02-36f0748dd6d4.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-receber/cobranca-eletronica",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a receber",
+   "nome": "Cobrança eletrônica",
+   "nome_original": "Contas a receber/Cobrança eletrônica.xml",
+   "codigo": "02.02",
+   "arquivo": "arquivos/02.02-36f0748dd6d4.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-receber/conciliacao",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a receber",
+   "nome": "Conciliação",
+   "nome_original": "Contas a receber/Conciliação.xml",
+   "codigo": "02.02",
+   "arquivo": "arquivos/02.02-cc27e0c3c4cd.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-receber/configuracoes-e-commerce",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a receber",
+   "nome": "Configurações e-commerce",
+   "nome_original": "Contas a receber/Configurações e - commerce.xml",
+   "codigo": "02.02",
+   "arquivo": "arquivos/02.02-0e2535528612.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-receber/configuracoes-gerais",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a receber",
+   "nome": "Configurações gerais",
+   "nome_original": "Contas a receber/Configurações gerais.xml",
+   "codigo": "02.02",
+   "arquivo": "arquivos/02.02-36f0748dd6d4.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-receber/configuracoes",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a receber",
+   "nome": "Configurações",
+   "nome_original": "Contas a receber/Configurações.xml",
+   "codigo": "02.02",
+   "arquivo": "arquivos/02.02-36f0748dd6d4.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-receber/configuracoes-tela-2",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a receber",
+   "nome": "Configurações (tela 2)",
+   "nome_original": "Contas a receber/Configurações2.xml",
+   "codigo": "02.02",
+   "arquivo": "arquivos/02.02-36f0748dd6d4.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-receber/contabilizacao-da-baixa",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a receber",
+   "nome": "Contabilização da baixa",
+   "nome_original": "Contas a receber/Contab - baixa.xml",
+   "codigo": "02.02",
+   "arquivo": "arquivos/02.02-36f0748dd6d4.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-receber/contabilizacao-da-baixa-a-receber",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a receber",
+   "nome": "Contabilização da baixa a receber",
+   "nome_original": "Contas a receber/Contab baixa receber.xml",
+   "codigo": "02.02",
+   "arquivo": "arquivos/02.02-36f0748dd6d4.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-receber/contabilizacao-do-financeiro",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a receber",
+   "nome": "Contabilização do financeiro",
+   "nome_original": "Contas a receber/Contab financeiro.xml",
+   "codigo": "02.02",
+   "arquivo": "arquivos/02.02-36f0748dd6d4.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-receber/contabilizacao-da-inclusao-a-receber",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a receber",
+   "nome": "Contabilização da inclusão a receber",
+   "nome_original": "Contas a receber/Contab inclusao receber.xml",
+   "codigo": "02.02",
+   "arquivo": "arquivos/02.02-36f0748dd6d4.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-receber/contabilizacao-da-inclusao",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a receber",
+   "nome": "Contabilização da inclusão",
+   "nome_original": "Contas a receber/Contab inclusao.xml",
+   "codigo": "02.02",
+   "arquivo": "arquivos/02.02-36f0748dd6d4.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-receber/contabilizacao-do-lancamento",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a receber",
+   "nome": "Contabilização do lançamento",
+   "nome_original": "Contas a receber/Contab lancamento.xml",
+   "codigo": "02.02",
+   "arquivo": "arquivos/02.02-36f0748dd6d4.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-receber/datas-opcionais",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a receber",
+   "nome": "Datas opcionais",
+   "nome_original": "Contas a receber/Datas opcionais.xml",
+   "codigo": "02.02",
+   "arquivo": "arquivos/02.02-36f0748dd6d4.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-receber/desconto-por-antecipacao",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a receber",
+   "nome": "Desconto por antecipação",
+   "nome_original": "Contas a receber/desconto por antecipação.xml",
+   "codigo": "02.02",
+   "arquivo": "arquivos/02.02-36f0748dd6d4.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-receber/estorno-da-contabilizacao-da-baixa",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a receber",
+   "nome": "Estorno da contabilização da baixa",
+   "nome_original": "Contas a receber/Estorno contab - baixa.xml",
+   "codigo": "02.02",
+   "arquivo": "arquivos/02.02-36f0748dd6d4.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-receber/estorno-da-contabilizacao-da-inclusao",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a receber",
+   "nome": "Estorno da contabilização da inclusão",
+   "nome_original": "Contas a receber/Estorno contab inclusao.xml",
+   "codigo": "02.02",
+   "arquivo": "arquivos/02.02-36f0748dd6d4.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-receber/fatura",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a receber",
+   "nome": "Fatura",
+   "nome_original": "Contas a receber/Fatura.xml",
+   "codigo": "02.02",
+   "arquivo": "arquivos/02.02-36f0748dd6d4.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-receber/gerais",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a receber",
+   "nome": "Gerais",
+   "nome_original": "Contas a receber/Gerais.xml",
+   "codigo": "02.02",
+   "arquivo": "arquivos/02.02-cc27e0c3c4cd.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-receber/geracao-de-irrf-pj",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a receber",
+   "nome": "Geração de IRRF PJ",
+   "nome_original": "Contas a receber/geração do IRRF - PJ.xml",
+   "codigo": "02.02",
+   "arquivo": "arquivos/02.02-36f0748dd6d4.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-receber/impressora-de-cheque",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a receber",
+   "nome": "Impressora de cheque",
+   "nome_original": "Contas a receber/Impressora cheque.xml",
+   "codigo": "02.02",
+   "arquivo": "arquivos/02.02-36f0748dd6d4.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-receber/inclusao-a-receber",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a receber",
+   "nome": "Inclusão a receber",
+   "nome_original": "Contas a receber/Inclusao a receber.xml",
+   "codigo": "02.02",
+   "arquivo": "arquivos/02.02-36f0748dd6d4.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-receber/inclusao",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a receber",
+   "nome": "Inclusão",
+   "nome_original": "Contas a receber/Inclusao.xml",
+   "codigo": "02.02",
+   "arquivo": "arquivos/02.02-36f0748dd6d4.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-receber/inicializacao",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a receber",
+   "nome": "Inicialização",
+   "nome_original": "Contas a receber/Inicialização.xml",
+   "codigo": "02.02",
+   "arquivo": "arquivos/02.02-36f0748dd6d4.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-receber/integracao-bancaria",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a receber",
+   "nome": "Integração bancária",
+   "nome_original": "Contas a receber/Integração bancária.xml",
+   "codigo": "02.02",
+   "arquivo": "arquivos/02.02-36f0748dd6d4.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-receber/opcoes-gerais",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a receber",
+   "nome": "Opções gerais",
+   "nome_original": "Contas a receber/Opções gerais.xml",
+   "codigo": "02.02",
+   "arquivo": "arquivos/02.02-36f0748dd6d4.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-receber/recorrencia",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a receber",
+   "nome": "Recorrência",
+   "nome_original": "Contas a receber/recorrência.xml",
+   "codigo": "02.02",
+   "arquivo": "arquivos/02.02-cc27e0c3c4cd.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-receber/recursos-adicionais",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a receber",
+   "nome": "Recursos adicionais",
+   "nome_original": "Contas a receber/Recursos adicionais.xml",
+   "codigo": "02.02",
+   "arquivo": "arquivos/02.02-36f0748dd6d4.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-receber/relatorios-do-caixa",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a receber",
+   "nome": "Relatórios do caixa",
+   "nome_original": "Contas a receber/Relatorios do caixa.xml",
+   "codigo": "02.02",
+   "arquivo": "arquivos/02.02-cc27e0c3c4cd.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-receber/retorno-bancario",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a receber",
+   "nome": "Retorno bancário",
+   "nome_original": "Contas a receber/Retorno bancário.xml",
+   "codigo": "02.02",
+   "arquivo": "arquivos/02.02-36f0748dd6d4.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-receber/situacao-do-cliente-fornecedor",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a receber",
+   "nome": "Situação do cliente/fornecedor",
+   "nome_original": "Contas a receber/situação cli for.xml",
+   "codigo": "02.02",
+   "arquivo": "arquivos/02.02-36f0748dd6d4.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-receber/situacao-dos-clientes",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a receber",
+   "nome": "Situação dos clientes",
+   "nome_original": "Contas a receber/Situação dos cleintes.xml",
+   "codigo": "02.02",
+   "arquivo": "arquivos/02.02-36f0748dd6d4.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-receber/tabelas-opcionais",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a receber",
+   "nome": "Tabelas opcionais",
+   "nome_original": "Contas a receber/Tabelas Opcionais.xml",
+   "codigo": "02.02",
+   "arquivo": "arquivos/02.02-36f0748dd6d4.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-receber/tef",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a receber",
+   "nome": "TEF",
+   "nome_original": "Contas a receber/TEF.xml",
+   "codigo": "02.02",
+   "arquivo": "arquivos/02.02-564a33fa4225.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-receber/valor-liquido",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a receber",
+   "nome": "Valor líquido",
+   "nome_original": "Contas a receber/Valor líquido.xml",
+   "codigo": "02.02",
+   "arquivo": "arquivos/02.02-36f0748dd6d4.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-receber/valores-de-integracao",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a receber",
+   "nome": "Valores de integração",
+   "nome_original": "Contas a receber/Valores de integração.xml",
+   "codigo": "02.02",
+   "arquivo": "arquivos/02.02-36f0748dd6d4.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/contas-a-receber/valores-opcionais",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Contas a receber",
+   "nome": "Valores opcionais",
+   "nome_original": "Contas a receber/Valores Opcionais.xml",
+   "codigo": "02.02",
+   "arquivo": "arquivos/02.02-36f0748dd6d4.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/controle-bancario/aplicacao-financeira",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Controle bancário",
+   "nome": "Aplicação financeira",
+   "nome_original": "Controle bancario/aplicação finaceira.xml",
+   "codigo": "02.03",
+   "arquivo": "arquivos/02.03-5522eb30b373.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/controle-bancario/calendario-oficial",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Controle bancário",
+   "nome": "Calendário oficial",
+   "nome_original": "Controle bancario/Calendario oficial.xml",
+   "codigo": "02.03",
+   "arquivo": "arquivos/02.03-5522eb30b373.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/controle-bancario/centro-de-custo",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Controle bancário",
+   "nome": "Centro de custo",
+   "nome_original": "Controle bancario/Centro de custo.xml",
+   "codigo": "02.03",
+   "arquivo": "arquivos/02.03-5522eb30b373.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/controle-bancario/conta-caixa",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Controle bancário",
+   "nome": "Conta/caixa",
+   "nome_original": "Controle bancario/Conta caixa.xml",
+   "codigo": "02.03",
+   "arquivo": "arquivos/02.03-5522eb30b373.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/controle-bancario/contabilizacao-do-extrato",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Controle bancário",
+   "nome": "Contabilização do extrato",
+   "nome_original": "Controle bancario/Contab-extrato.xml",
+   "codigo": "02.03",
+   "arquivo": "arquivos/02.03-5522eb30b373.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/controle-bancario/contabilizacao-do-financeiro",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Controle bancário",
+   "nome": "Contabilização do financeiro",
+   "nome_original": "Controle bancario/Contab.fiananceiro.xml",
+   "codigo": "02.03",
+   "arquivo": "arquivos/02.03-5522eb30b373.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/controle-bancario/extrato-de-caixa",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Controle bancário",
+   "nome": "Extrato de caixa",
+   "nome_original": "Controle bancario/Extrato de caixa.xml",
+   "codigo": "02.03",
+   "arquivo": "arquivos/02.03-5522eb30b373.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/controle-bancario/gestao-de-caixa",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Controle bancário",
+   "nome": "Gestão de caixa",
+   "nome_original": "Controle bancario/Gestão de caixa.xml",
+   "codigo": "02.03",
+   "arquivo": "arquivos/02.03-5522eb30b373.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/controle-bancario/inicializacao",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Controle bancário",
+   "nome": "Inicialização",
+   "nome_original": "Controle bancario/Inicialização.xml",
+   "codigo": "02.03",
+   "arquivo": "arquivos/02.03-5522eb30b373.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/controle-bancario/opcoes-gerais",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Controle bancário",
+   "nome": "Opções gerais",
+   "nome_original": "Controle bancario/opções gerais.xml",
+   "codigo": "02.03",
+   "arquivo": "arquivos/02.03-5522eb30b373.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/controle-bancario/tabelas-opcionais",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Controle bancário",
+   "nome": "Tabelas opcionais",
+   "nome_original": "Controle bancario/Tabelas opcionais.xml",
+   "codigo": "02.03",
+   "arquivo": "arquivos/02.03-5522eb30b373.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/controle-gerencial/centro-de-custo",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Controle gerencial",
+   "nome": "Centro de custo",
+   "nome_original": "Controle Gerencial/Centro de custo.xml",
+   "codigo": "02.04",
+   "arquivo": "arquivos/02.04-ab34a2274184.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/controle-gerencial/definicao-de-orcamento",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Controle gerencial",
+   "nome": "Definição de orçamento",
+   "nome_original": "Controle Gerencial/Definição de Orçamento.xml",
+   "codigo": "02.04",
+   "arquivo": "arquivos/02.04-ab34a2274184.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/controle-gerencial/integracao-financeira",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Controle gerencial",
+   "nome": "Integração financeira",
+   "nome_original": "Controle Gerencial/Integração financeira.xml",
+   "codigo": "02.04",
+   "arquivo": "arquivos/02.04-ab34a2274184.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/controle-gerencial/tabelas-opcionais",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Controle gerencial",
+   "nome": "Tabelas opcionais",
+   "nome_original": "Controle Gerencial/Tabela opcionais.xml",
+   "codigo": "02.04",
+   "arquivo": "arquivos/02.04-ab34a2274184.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/integracao-contabil/ajuste-a-valor-presente-avp",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Integração contábil",
+   "nome": "Ajuste a valor presente (AVP)",
+   "nome_original": "Integração contábil/AVP.xml",
+   "codigo": "02.05",
+   "arquivo": "arquivos/02.05-9e26e4294b1b.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/integracao-contabil/contabilizacao-do-extrato",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Integração contábil",
+   "nome": "Contabilização do extrato",
+   "nome_original": "Integração contábil/Contab extrato.xml",
+   "codigo": "02.05",
+   "arquivo": "arquivos/02.05-9e26e4294b1b.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/integracao-contabil/contabilizacao-do-financeiro",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Integração contábil",
+   "nome": "Contabilização do financeiro",
+   "nome_original": "Integração contábil/Contab fianceiro.xml",
+   "codigo": "02.05",
+   "arquivo": "arquivos/02.05-9e26e4294b1b.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/integracao-contabil/contabilizacao-da-inclusao-a-pagar",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Integração contábil",
+   "nome": "Contabilização da inclusão a pagar",
+   "nome_original": "Integração contábil/Contab inclusao pagar.xml",
+   "codigo": "02.05",
+   "arquivo": "arquivos/02.05-9e26e4294b1b.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/integracao-contabil/contabilizacao-da-inclusao-a-receber",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Integração contábil",
+   "nome": "Contabilização da inclusão a receber",
+   "nome_original": "Integração contábil/Contab inclusao receber.xml",
+   "codigo": "02.05",
+   "arquivo": "arquivos/02.05-9e26e4294b1b.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/integracao-contabil/contabilizacao-da-inclusao",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Integração contábil",
+   "nome": "Contabilização da inclusão",
+   "nome_original": "Integração contábil/Contab inclusao.xml",
+   "codigo": "02.05",
+   "arquivo": "arquivos/02.05-9e26e4294b1b.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/integracao-contabil/contabilizacao-do-lancamento",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Integração contábil",
+   "nome": "Contabilização do lançamento",
+   "nome_original": "Integração contábil/Contab lançamento.xml",
+   "codigo": "02.05",
+   "arquivo": "arquivos/02.05-9e26e4294b1b.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/integracao-contabil/integracao-contabil-do-financeiro",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Integração contábil",
+   "nome": "Integração contábil do financeiro",
+   "nome_original": "Integração contábil/Financeiro » Integração Contábil.xml",
+   "codigo": "02.05",
+   "arquivo": "arquivos/02.05-9e26e4294b1b.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/integracao-contabil/lote-da-aplicacao-financeira",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Integração contábil",
+   "nome": "Lote da aplicação financeira",
+   "nome_original": "Integração contábil/Lote aplicação financeira.xml",
+   "codigo": "02.05",
+   "arquivo": "arquivos/02.05-9e26e4294b1b.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/integracao-contabil/lote-do-avp",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Integração contábil",
+   "nome": "Lote do AVP",
+   "nome_original": "Integração contábil/lote AVP.xml",
+   "codigo": "02.05",
+   "arquivo": "arquivos/02.05-9e26e4294b1b.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/integracao-contabil/lote-do-extrato",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Integração contábil",
+   "nome": "Lote do extrato",
+   "nome_original": "Integração contábil/lote extrato.xml",
+   "codigo": "02.05",
+   "arquivo": "arquivos/02.05-9e26e4294b1b.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/integracao-contabil/lote-a-pagar",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Integração contábil",
+   "nome": "Lote a pagar",
+   "nome_original": "Integração contábil/lote pagar.xml",
+   "codigo": "02.05",
+   "arquivo": "arquivos/02.05-9e26e4294b1b.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/integracao-contabil/lote-a-receber",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Integração contábil",
+   "nome": "Lote a receber",
+   "nome_original": "Integração contábil/lote receber.xml",
+   "codigo": "02.05",
+   "arquivo": "arquivos/02.05-9e26e4294b1b.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/integracao-imobiliaria/reajuste",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Integração imobiliária",
+   "nome": "Reajuste",
+   "nome_original": "integração imobiliaria/Reajuste.xml",
+   "codigo": "02.06",
+   "arquivo": "arquivos/02.06-45b599c5f24d.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "financeiro/inteligencia-artificial/inteligencia-artificial",
+   "modulos": [
+    "financeiro"
+   ],
+   "categoria": "Inteligência artificial",
+   "nome": "Inteligência artificial",
+   "nome_original": "Inteligencia artificial/Intelegencia artificial.xml",
+   "codigo": "02.07",
+   "arquivo": "arquivos/02.07-0a7c5868004c.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "fiscal/apuracao-de-tributos/filial-matriz",
+   "modulos": [
+    "fiscal"
+   ],
+   "categoria": "Apuração de tributos",
+   "nome": "Filial matriz",
+   "nome_original": "Apuração de Tributos/Filial Matriz.xml",
+   "codigo": "03.02",
+   "arquivo": "arquivos/03.02-3a22663a1374.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "fiscal/apuracao-de-tributos/guias-de-recolhimento-tela-3-de-3",
+   "modulos": [
+    "fiscal"
+   ],
+   "categoria": "Apuração de tributos",
+   "nome": "Guias de recolhimento (tela 3 de 3)",
+   "nome_original": "Apuração de Tributos/Guia de recolhimento 3-3.xml",
+   "codigo": "03.02",
+   "arquivo": "arquivos/03.02-3a22663a1374.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "fiscal/apuracao-de-tributos/guias-de-recolhimento-tela-4-de-4",
+   "modulos": [
+    "fiscal"
+   ],
+   "categoria": "Apuração de tributos",
+   "nome": "Guias de recolhimento (tela 4 de 4)",
+   "nome_original": "Apuração de Tributos/Guia de Recolhimento 4-4.xml",
+   "codigo": "03.02",
+   "arquivo": "arquivos/03.02-3a22663a1374.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "fiscal/apuracao-de-tributos/guias-de-recolhimento-tela-4",
+   "modulos": [
+    "fiscal"
+   ],
+   "categoria": "Apuração de tributos",
+   "nome": "Guias de recolhimento (tela 4)",
+   "nome_original": "Apuração de Tributos/Guia de recolhimento 4.xml",
+   "codigo": "03.02",
+   "arquivo": "arquivos/03.02-3a22663a1374.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "fiscal/apuracao-de-tributos/guias-de-recolhimento-tela-1",
+   "modulos": [
+    "fiscal"
+   ],
+   "categoria": "Apuração de tributos",
+   "nome": "Guias de recolhimento (tela 1)",
+   "nome_original": "Apuração de Tributos/Guias de recolhimento 1.xml",
+   "codigo": "03.02",
+   "arquivo": "arquivos/03.02-3a22663a1374.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "fiscal/apuracao-de-tributos/guias-de-recolhimento-tela-2",
+   "modulos": [
+    "fiscal"
+   ],
+   "categoria": "Apuração de tributos",
+   "nome": "Guias de recolhimento (tela 2)",
+   "nome_original": "Apuração de Tributos/Guias de recolhimento 2.xml",
+   "codigo": "03.02",
+   "arquivo": "arquivos/03.02-3a22663a1374.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "fiscal/apuracao-de-tributos/guias-de-recolhimento-tela-4-de-4-2",
+   "modulos": [
+    "fiscal"
+   ],
+   "categoria": "Apuração de tributos",
+   "nome": "Guias de recolhimento (tela 4 de 4)",
+   "nome_original": "Apuração de Tributos/Guias de recolhimento 4-4.xml",
+   "codigo": "03.02",
+   "arquivo": "arquivos/03.02-3a22663a1374.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "fiscal/apuracao-de-tributos/natureza-de-operacao-tela-2-de-2",
+   "modulos": [
+    "fiscal"
+   ],
+   "categoria": "Apuração de tributos",
+   "nome": "Natureza de operação (tela 2 de 2)",
+   "nome_original": "Apuração de Tributos/Natureza da operação 2-2.xml",
+   "codigo": "03.02",
+   "arquivo": "arquivos/03.02-3a22663a1374.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "fiscal/apuracao-de-tributos/natureza-de-operacao-tela-1-de-2",
+   "modulos": [
+    "fiscal"
+   ],
+   "categoria": "Apuração de tributos",
+   "nome": "Natureza de operação (tela 1 de 2)",
+   "nome_original": "Apuração de Tributos/Natureza operação 1-2.xml",
+   "codigo": "03.02",
+   "arquivo": "arquivos/03.02-3a22663a1374.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "fiscal/apuracao-de-tributos/outros-debitos-e-creditos",
+   "modulos": [
+    "fiscal"
+   ],
+   "categoria": "Apuração de tributos",
+   "nome": "Outros débitos e créditos",
+   "nome_original": "Apuração de Tributos/Outros deb - Credito.xml",
+   "codigo": "03.02",
+   "arquivo": "arquivos/03.02-3a22663a1374.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "fiscal/apuracao-de-tributos/regras-de-apuracao-do-irpj",
+   "modulos": [
+    "fiscal"
+   ],
+   "categoria": "Apuração de tributos",
+   "nome": "Regras de apuração do IRPJ",
+   "nome_original": "Apuração de Tributos/regras apura IRPJ.xml",
+   "codigo": "03.02",
+   "arquivo": "arquivos/03.02-3a22663a1374.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "fiscal/escrituracao/campos-opcionais",
+   "modulos": [
+    "fiscal"
+   ],
+   "categoria": "Escrituração",
+   "nome": "Campos opcionais",
+   "nome_original": "Escrituração/Campos Opcionais.xml",
+   "codigo": "03.03",
+   "arquivo": "arquivos/03.03-e98263f22b69.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "fiscal/escrituracao/classificacao-federal-por-municipio",
+   "modulos": [
+    "fiscal"
+   ],
+   "categoria": "Escrituração",
+   "nome": "Classificação federal por município",
+   "nome_original": "Escrituração/Classifcação federal municipio.xml",
+   "codigo": "03.04",
+   "arquivo": "arquivos/03.04-6a06effd0c7c.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "fiscal/escrituracao/classificacao-ibge-do-municipio",
+   "modulos": [
+    "fiscal"
+   ],
+   "categoria": "Escrituração",
+   "nome": "Classificação IBGE do município",
+   "nome_original": "Escrituração/Classificação IBGE Municipio.xml",
+   "codigo": "03.04",
+   "arquivo": "arquivos/03.04-6a06effd0c7c.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "fiscal/escrituracao/cliente-fornecedor-campos-opcionais",
+   "modulos": [
+    "fiscal"
+   ],
+   "categoria": "Escrituração",
+   "nome": "Cliente/fornecedor (campos opcionais)",
+   "nome_original": "Escrituração/Cli for opcionais.xml",
+   "codigo": "03.03",
+   "arquivo": "arquivos/03.03-e98263f22b69.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "fiscal/escrituracao/cliente-fornecedor",
+   "modulos": [
+    "fiscal"
+   ],
+   "categoria": "Escrituração",
+   "nome": "Cliente/fornecedor",
+   "nome_original": "Escrituração/Clinetes - fornecedor.xml",
+   "codigo": "03.03",
+   "arquivo": "arquivos/03.03-e98263f22b69.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "fiscal/escrituracao/dados-gerais-tela-1",
+   "modulos": [
+    "fiscal"
+   ],
+   "categoria": "Escrituração",
+   "nome": "Dados gerais (tela 1)",
+   "nome_original": "Escrituração/dados gerais 1.xml",
+   "codigo": "03.03",
+   "arquivo": "arquivos/03.03-e98263f22b69.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "fiscal/escrituracao/dados-gerais-tela-2",
+   "modulos": [
+    "fiscal"
+   ],
+   "categoria": "Escrituração",
+   "nome": "Dados gerais (tela 2)",
+   "nome_original": "Escrituração/Dados gerais 2.xml",
+   "codigo": "03.03",
+   "arquivo": "arquivos/03.03-e98263f22b69.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "fiscal/escrituracao/diretorio-de-arquivos-temporarios",
+   "modulos": [
+    "fiscal"
+   ],
+   "categoria": "Escrituração",
+   "nome": "Diretório de arquivos temporários",
+   "nome_original": "Escrituração/Diretorio arq temporário.xml",
+   "codigo": "03.04",
+   "arquivo": "arquivos/03.04-6a06effd0c7c.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "fiscal/escrituracao/integracao-com-o-faturamento",
+   "modulos": [
+    "fiscal"
+   ],
+   "categoria": "Escrituração",
+   "nome": "Integração com o faturamento",
+   "nome_original": "Escrituração/Integração faturamento.xml",
+   "codigo": "03.03",
+   "arquivo": "arquivos/03.03-e98263f22b69.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "fiscal/escrituracao/natureza-de-operacao-tela-1",
+   "modulos": [
+    "fiscal"
+   ],
+   "categoria": "Escrituração",
+   "nome": "Natureza de operação (tela 1)",
+   "nome_original": "Escrituração/Naturaza da operação 1.xml",
+   "codigo": "03.03",
+   "arquivo": "arquivos/03.03-e98263f22b69.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "fiscal/escrituracao/natureza-de-operacao-tela-2",
+   "modulos": [
+    "fiscal"
+   ],
+   "categoria": "Escrituração",
+   "nome": "Natureza de operação (tela 2)",
+   "nome_original": "Escrituração/Natureza de operação 2.xml",
+   "codigo": "03.03",
+   "arquivo": "arquivos/03.03-e98263f22b69.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "fiscal/escrituracao/operacoes-de-saida",
+   "modulos": [
+    "fiscal"
+   ],
+   "categoria": "Escrituração",
+   "nome": "Operações de saída",
+   "nome_original": "Escrituração/operações de saída.xml",
+   "codigo": "03.03",
+   "arquivo": "arquivos/03.03-e98263f22b69.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "fiscal/escrituracao/outros-debitos-e-creditos",
+   "modulos": [
+    "fiscal"
+   ],
+   "categoria": "Escrituração",
+   "nome": "Outros débitos e créditos",
+   "nome_original": "Escrituração/Outros déb - cred.xml",
+   "codigo": "03.03",
+   "arquivo": "arquivos/03.03-e98263f22b69.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "fiscal/escrituracao/rateios",
+   "modulos": [
+    "fiscal"
+   ],
+   "categoria": "Escrituração",
+   "nome": "Rateios",
+   "nome_original": "Escrituração/rateios.xml",
+   "codigo": "03.03",
+   "arquivo": "arquivos/03.03-e98263f22b69.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "fiscal/escrituracao/rotinas-dapi-mg",
+   "modulos": [
+    "fiscal"
+   ],
+   "categoria": "Escrituração",
+   "nome": "Rotinas DAPI (MG)",
+   "nome_original": "Escrituração/Rotinas DAPi MG.xml",
+   "codigo": "03.04",
+   "arquivo": "arquivos/03.04-6a06effd0c7c.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "fiscal/escrituracao/tabela-de-classificacao",
+   "modulos": [
+    "fiscal"
+   ],
+   "categoria": "Escrituração",
+   "nome": "Tabela de classificação",
+   "nome_original": "Escrituração/tabela de classificação.xml",
+   "codigo": "03.03",
+   "arquivo": "arquivos/03.03-e98263f22b69.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "fiscal/escrituracao/tabela-de-tributos",
+   "modulos": [
+    "fiscal"
+   ],
+   "categoria": "Escrituração",
+   "nome": "Tabela de tributos",
+   "nome_original": "Escrituração/tabela de tributos.xml",
+   "codigo": "03.03",
+   "arquivo": "arquivos/03.03-e98263f22b69.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "fiscal/escrituracao/tabelas-opcionais-de-cliente-fornecedor",
+   "modulos": [
+    "fiscal"
+   ],
+   "categoria": "Escrituração",
+   "nome": "Tabelas opcionais de cliente/fornecedor",
+   "nome_original": "Escrituração/tabelas cli for opcionais.xml",
+   "codigo": "03.03",
+   "arquivo": "arquivos/03.03-e98263f22b69.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "fiscal/escrituracao/valores-padrao",
+   "modulos": [
+    "fiscal"
+   ],
+   "categoria": "Escrituração",
+   "nome": "Valores padrão",
+   "nome_original": "Escrituração/Valores Defaults.xml",
+   "codigo": "03.03",
+   "arquivo": "arquivos/03.03-e98263f22b69.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "fiscal/identificacao-de-regras-de-apuracao/cliente-fornecedor-campos-opcionais",
+   "modulos": [
+    "fiscal"
+   ],
+   "categoria": "Identificação de regras de apuração",
+   "nome": "Cliente/fornecedor (campos opcionais)",
+   "nome_original": "Indentificação de regras de apuração/Cli for opcional.xml",
+   "codigo": "03.01",
+   "arquivo": "arquivos/03.01-3b44b5951e10.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "fiscal/identificacao-de-regras-de-apuracao/cliente-fornecedor",
+   "modulos": [
+    "fiscal"
+   ],
+   "categoria": "Identificação de regras de apuração",
+   "nome": "Cliente/fornecedor",
+   "nome_original": "Indentificação de regras de apuração/Cli For.xml",
+   "codigo": "03.01",
+   "arquivo": "arquivos/03.01-3b44b5951e10.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "fiscal/identificacao-de-regras-de-apuracao/compensacao-de-tributo",
+   "modulos": [
+    "fiscal"
+   ],
+   "categoria": "Identificação de regras de apuração",
+   "nome": "Compensação de tributo",
+   "nome_original": "Indentificação de regras de apuração/Compensação de tributo.xml",
+   "codigo": "03.01",
+   "arquivo": "arquivos/03.01-3b44b5951e10.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "fiscal/identificacao-de-regras-de-apuracao/geracao-de-inss",
+   "modulos": [
+    "fiscal"
+   ],
+   "categoria": "Identificação de regras de apuração",
+   "nome": "Geração de INSS",
+   "nome_original": "Indentificação de regras de apuração/Geração de INSS.xml",
+   "codigo": "03.01",
+   "arquivo": "arquivos/03.01-3b44b5951e10.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "fiscal/identificacao-de-regras-de-apuracao/geracao-de-retencoes",
+   "modulos": [
+    "fiscal"
+   ],
+   "categoria": "Identificação de regras de apuração",
+   "nome": "Geração de retenções",
+   "nome_original": "Indentificação de regras de apuração/Geração de retenções.xml",
+   "codigo": "03.01",
+   "arquivo": "arquivos/03.01-3b44b5951e10.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "fiscal/identificacao-de-regras-de-apuracao/geracao-de-irrf-pf",
+   "modulos": [
+    "fiscal"
+   ],
+   "categoria": "Identificação de regras de apuração",
+   "nome": "Geração de IRRF PF",
+   "nome_original": "Indentificação de regras de apuração/Geração Irrf - PF.xml",
+   "codigo": "03.01",
+   "arquivo": "arquivos/03.01-3b44b5951e10.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "fiscal/identificacao-de-regras-de-apuracao/geracao-de-irrf",
+   "modulos": [
+    "fiscal"
+   ],
+   "categoria": "Identificação de regras de apuração",
+   "nome": "Geração de IRRF",
+   "nome_original": "Indentificação de regras de apuração/Geração IRRF.xml",
+   "codigo": "03.01",
+   "arquivo": "arquivos/03.01-3b44b5951e10.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "fiscal/identificacao-de-regras-de-apuracao/lancamento-tela-1",
+   "modulos": [
+    "fiscal"
+   ],
+   "categoria": "Identificação de regras de apuração",
+   "nome": "Lançamento (tela 1)",
+   "nome_original": "Indentificação de regras de apuração/Lançamento 1.xml",
+   "codigo": "03.01",
+   "arquivo": "arquivos/03.01-3b44b5951e10.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "fiscal/identificacao-de-regras-de-apuracao/lancamento-fiscal-tela-2",
+   "modulos": [
+    "fiscal"
+   ],
+   "categoria": "Identificação de regras de apuração",
+   "nome": "Lançamento fiscal (tela 2)",
+   "nome_original": "Indentificação de regras de apuração/Lançamento fiscal 2.xml",
+   "codigo": "03.01",
+   "arquivo": "arquivos/03.01-3b44b5951e10.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "fiscal/identificacao-de-regras-de-apuracao/lancamento-fiscal-tela-3",
+   "modulos": [
+    "fiscal"
+   ],
+   "categoria": "Identificação de regras de apuração",
+   "nome": "Lançamento fiscal (tela 3)",
+   "nome_original": "Indentificação de regras de apuração/Lançamento fiscal 3.xml",
+   "codigo": "03.01",
+   "arquivo": "arquivos/03.01-3b44b5951e10.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "fiscal/identificacao-de-regras-de-apuracao/lancamento-fiscal-tela-4",
+   "modulos": [
+    "fiscal"
+   ],
+   "categoria": "Identificação de regras de apuração",
+   "nome": "Lançamento fiscal (tela 4)",
+   "nome_original": "Indentificação de regras de apuração/Lançamento fiscal 4.xml",
+   "codigo": "03.01",
+   "arquivo": "arquivos/03.01-3b44b5951e10.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "fiscal/identificacao-de-regras-de-apuracao/lancamento-fiscal-tela-5-de-5",
+   "modulos": [
+    "fiscal"
+   ],
+   "categoria": "Identificação de regras de apuração",
+   "nome": "Lançamento fiscal (tela 5 de 5)",
+   "nome_original": "Indentificação de regras de apuração/lançamento fiscal 5-5.xml",
+   "codigo": "03.01",
+   "arquivo": "arquivos/03.01-3b44b5951e10.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "fiscal/identificacao-de-regras-de-apuracao/lancamento-fiscal-tela-5",
+   "modulos": [
+    "fiscal"
+   ],
+   "categoria": "Identificação de regras de apuração",
+   "nome": "Lançamento fiscal (tela 5)",
+   "nome_original": "Indentificação de regras de apuração/Lançamento fiscal 5.xml",
+   "codigo": "03.01",
+   "arquivo": "arquivos/03.01-3b44b5951e10.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "fiscal/identificacao-de-regras-de-apuracao/lancamento-fiscal-tela-6",
+   "modulos": [
+    "fiscal"
+   ],
+   "categoria": "Identificação de regras de apuração",
+   "nome": "Lançamento fiscal (tela 6)",
+   "nome_original": "Indentificação de regras de apuração/Lançamento fiscal 6.xml",
+   "codigo": "03.01",
+   "arquivo": "arquivos/03.01-3b44b5951e10.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "fiscal/identificacao-de-regras-de-apuracao/lancamento-fiscal-tela-7",
+   "modulos": [
+    "fiscal"
+   ],
+   "categoria": "Identificação de regras de apuração",
+   "nome": "Lançamento fiscal (tela 7)",
+   "nome_original": "Indentificação de regras de apuração/Lançamento fiscal 7.xml",
+   "codigo": "03.01",
+   "arquivo": "arquivos/03.01-3b44b5951e10.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "fiscal/identificacao-de-regras-de-apuracao/regras-de-apuracao-do-irpj",
+   "modulos": [
+    "fiscal"
+   ],
+   "categoria": "Identificação de regras de apuração",
+   "nome": "Regras de apuração do IRPJ",
+   "nome_original": "Indentificação de regras de apuração/Regras Apur . IRPJ.xml",
+   "codigo": "03.01",
+   "arquivo": "arquivos/03.01-3b44b5951e10.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "fiscal/identificacao-de-regras-de-apuracao/regras-de-apuracao-do-icms",
+   "modulos": [
+    "fiscal"
+   ],
+   "categoria": "Identificação de regras de apuração",
+   "nome": "Regras de apuração do ICMS",
+   "nome_original": "Indentificação de regras de apuração/Regras Apur ICMS.xml",
+   "codigo": "03.01",
+   "arquivo": "arquivos/03.01-3b44b5951e10.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "fiscal/identificacao-de-regras-de-apuracao/regras-de-apuracao-do-ipi",
+   "modulos": [
+    "fiscal"
+   ],
+   "categoria": "Identificação de regras de apuração",
+   "nome": "Regras de apuração do IPI",
+   "nome_original": "Indentificação de regras de apuração/regras de apur . IPI.xml",
+   "codigo": "03.01",
+   "arquivo": "arquivos/03.01-3b44b5951e10.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "fiscal/identificacao-de-regras-de-apuracao/regras-de-apuracao-do-pis",
+   "modulos": [
+    "fiscal"
+   ],
+   "categoria": "Identificação de regras de apuração",
+   "nome": "Regras de apuração do PIS",
+   "nome_original": "Indentificação de regras de apuração/Regras de apuração do PIS.xml",
+   "codigo": "03.01",
+   "arquivo": "arquivos/03.01-3b44b5951e10.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "fiscal/identificacao-de-regras-de-apuracao/tabela-de-classificacao",
+   "modulos": [
+    "fiscal"
+   ],
+   "categoria": "Identificação de regras de apuração",
+   "nome": "Tabela de classificação",
+   "nome_original": "Indentificação de regras de apuração/Tabela de Classifição.xml",
+   "codigo": "03.01",
+   "arquivo": "arquivos/03.01-3b44b5951e10.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "fiscal/identificacao-de-regras-de-apuracao/tabela-de-tributos",
+   "modulos": [
+    "fiscal"
+   ],
+   "categoria": "Identificação de regras de apuração",
+   "nome": "Tabela de tributos",
+   "nome_original": "Indentificação de regras de apuração/Tabela de tributos.xml",
+   "codigo": "03.01",
+   "arquivo": "arquivos/03.01-3b44b5951e10.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "fiscal/identificacao-de-regras-de-apuracao/tabelas-opcionais-de-cliente-fornecedor",
+   "modulos": [
+    "fiscal"
+   ],
+   "categoria": "Identificação de regras de apuração",
+   "nome": "Tabelas opcionais de cliente/fornecedor",
+   "nome_original": "Indentificação de regras de apuração/Tabelas opcionais cli for.xml",
+   "codigo": "03.01",
+   "arquivo": "arquivos/03.01-3b44b5951e10.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "fiscal/integracao/campos-opcionais",
+   "modulos": [
+    "fiscal"
+   ],
+   "categoria": "Integração",
+   "nome": "Campos opcionais",
+   "nome_original": "Integração/Campos opicionais.xml",
+   "codigo": "03.05",
+   "arquivo": "arquivos/03.05-e5d88bdbb43f.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "fiscal/integracao/centro-de-custo",
+   "modulos": [
+    "fiscal"
+   ],
+   "categoria": "Integração",
+   "nome": "Centro de custo",
+   "nome_original": "Integração/Centro de Custo.xml",
+   "codigo": "03.05",
+   "arquivo": "arquivos/03.05-e5d88bdbb43f.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "fiscal/integracao/classificacao",
+   "modulos": [
+    "fiscal"
+   ],
+   "categoria": "Integração",
+   "nome": "Classificação",
+   "nome_original": "Integração/Classficação.xml",
+   "codigo": "03.05",
+   "arquivo": "arquivos/03.05-aea79671ca52.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "fiscal/integracao/conversao-de-moedas",
+   "modulos": [
+    "fiscal"
+   ],
+   "categoria": "Integração",
+   "nome": "Conversão de moedas",
+   "nome_original": "Integração/Conversão de moedas.xml",
+   "codigo": "03.05",
+   "arquivo": "arquivos/03.05-4966897349c6.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "fiscal/integracao/dados-gerais-tela-1",
+   "modulos": [
+    "fiscal"
+   ],
+   "categoria": "Integração",
+   "nome": "Dados gerais (tela 1)",
+   "nome_original": "Integração/Dados gerais 1.xml",
+   "codigo": "03.05",
+   "arquivo": "arquivos/03.05-aea79671ca52.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "fiscal/integracao/dados-gerais-tela-2",
+   "modulos": [
+    "fiscal"
+   ],
+   "categoria": "Integração",
+   "nome": "Dados gerais (tela 2)",
+   "nome_original": "Integração/Dados gerais 2.xml",
+   "codigo": "03.05",
+   "arquivo": "arquivos/03.05-aea79671ca52.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "fiscal/integracao/dados-gerais-tela-3-de-3",
+   "modulos": [
+    "fiscal"
+   ],
+   "categoria": "Integração",
+   "nome": "Dados gerais (tela 3 de 3)",
+   "nome_original": "Integração/Dados gerais 3-3.xml",
+   "codigo": "03.05",
+   "arquivo": "arquivos/03.05-aea79671ca52.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "fiscal/integracao/definicoes-de-produtos-tela-1",
+   "modulos": [
+    "fiscal"
+   ],
+   "categoria": "Integração",
+   "nome": "Definições de produtos (tela 1)",
+   "nome_original": "Integração/Definições de produtos1.xml",
+   "codigo": "03.05",
+   "arquivo": "arquivos/03.05-aea79671ca52.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "fiscal/integracao/definicoes-de-produtos-tela-2",
+   "modulos": [
+    "fiscal"
+   ],
+   "categoria": "Integração",
+   "nome": "Definições de produtos (tela 2)",
+   "nome_original": "Integração/Definições de produtos2.xml",
+   "codigo": "03.05",
+   "arquivo": "arquivos/03.05-aea79671ca52.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "fiscal/integracao/definicoes-de-produtos-tela-3",
+   "modulos": [
+    "fiscal"
+   ],
+   "categoria": "Integração",
+   "nome": "Definições de produtos (tela 3)",
+   "nome_original": "Integração/Definições de produtos3.xml",
+   "codigo": "03.05",
+   "arquivo": "arquivos/03.05-aea79671ca52.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "fiscal/integracao/historico-padrao",
+   "modulos": [
+    "fiscal"
+   ],
+   "categoria": "Integração",
+   "nome": "Histórico padrão",
+   "nome_original": "Integração/Historico padrão.xml",
+   "codigo": "03.05",
+   "arquivo": "arquivos/03.05-e5d88bdbb43f.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "fiscal/integracao/inclusao-de-bens",
+   "modulos": [
+    "fiscal"
+   ],
+   "categoria": "Integração",
+   "nome": "Inclusão de bens",
+   "nome_original": "Integração/Inclusao de bens.xml",
+   "codigo": "03.05",
+   "arquivo": "arquivos/03.05-aea79671ca52.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "fiscal/integracao/integracao-contabil",
+   "modulos": [
+    "fiscal"
+   ],
+   "categoria": "Integração",
+   "nome": "Integração contábil",
+   "nome_original": "Integração/Integração Contabil.xml",
+   "codigo": "03.05",
+   "arquivo": "arquivos/03.05-e5d88bdbb43f.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "fiscal/integracao/integracao-com-o-taf",
+   "modulos": [
+    "fiscal"
+   ],
+   "categoria": "Integração",
+   "nome": "Integração com o TAF",
+   "nome_original": "Integração/Integração dop taf.xml",
+   "codigo": "03.05",
+   "arquivo": "arquivos/03.05-aea79671ca52.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "fiscal/integracao/lancamento-tela-2-de-4",
+   "modulos": [
+    "fiscal"
+   ],
+   "categoria": "Integração",
+   "nome": "Lançamento (tela 2 de 4)",
+   "nome_original": "Integração/Lançamento 2-4.xml",
+   "codigo": "03.05",
+   "arquivo": "arquivos/03.05-4966897349c6.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "fiscal/integracao/lancamento-contabil-tela-3-de-4",
+   "modulos": [
+    "fiscal"
+   ],
+   "categoria": "Integração",
+   "nome": "Lançamento contábil (tela 3 de 4)",
+   "nome_original": "Integração/lançamento contábil 3-4.xml",
+   "codigo": "03.05",
+   "arquivo": "arquivos/03.05-4966897349c6.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "fiscal/integracao/lancamento-contabil-tela-4-de-4",
+   "modulos": [
+    "fiscal"
+   ],
+   "categoria": "Integração",
+   "nome": "Lançamento contábil (tela 4 de 4)",
+   "nome_original": "Integração/Lançamento contábil 4-4.xml",
+   "codigo": "03.05",
+   "arquivo": "arquivos/03.05-4966897349c6.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "fiscal/integracao/lancamento-contabil-tela-1-de-4",
+   "modulos": [
+    "fiscal"
+   ],
+   "categoria": "Integração",
+   "nome": "Lançamento contábil (tela 1 de 4)",
+   "nome_original": "Integração/Lançamentos contábil 1-4.xml",
+   "codigo": "03.05",
+   "arquivo": "arquivos/03.05-4966897349c6.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "fiscal/integracao/lote-contabil",
+   "modulos": [
+    "fiscal"
+   ],
+   "categoria": "Integração",
+   "nome": "Lote contábil",
+   "nome_original": "Integração/Lote contábil.xml",
+   "codigo": "03.05",
+   "arquivo": "arquivos/03.05-4966897349c6.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "fiscal/integracao/periodo-contabil",
+   "modulos": [
+    "fiscal"
+   ],
+   "categoria": "Integração",
+   "nome": "Período contábil",
+   "nome_original": "Integração/Período contábil.xml",
+   "codigo": "03.05",
+   "arquivo": "arquivos/03.05-4966897349c6.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "fiscal/parametros-gerais/parametros-gerais-do-fiscal",
+   "modulos": [
+    "fiscal"
+   ],
+   "categoria": "Parâmetros gerais",
+   "nome": "Parâmetros gerais do fiscal",
+   "nome_original": "Parâmetros gerais/parametros gerais do fiscal.xml",
+   "codigo": "03.06",
+   "arquivo": "arquivos/03.06-0a34ec89e41b.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "fiscal/rotinas-legais/classificacao-federal-por-municipio",
+   "modulos": [
+    "fiscal"
+   ],
+   "categoria": "Rotinas legais",
+   "nome": "Classificação federal por município",
+   "nome_original": "Rotinas legais/Classificalçao federal do municipio.xml",
+   "codigo": "03.04",
+   "arquivo": "arquivos/03.04-6a06effd0c7c.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "fiscal/rotinas-legais/classificacao-ibge-do-municipio",
+   "modulos": [
+    "fiscal"
+   ],
+   "categoria": "Rotinas legais",
+   "nome": "Classificação IBGE do município",
+   "nome_original": "Rotinas legais/Classificação IBGE Municipio.xml",
+   "codigo": "03.04",
+   "arquivo": "arquivos/03.04-6a06effd0c7c.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "fiscal/rotinas-legais/diretorio-de-arquivos-temporarios",
+   "modulos": [
+    "fiscal"
+   ],
+   "categoria": "Rotinas legais",
+   "nome": "Diretório de arquivos temporários",
+   "nome_original": "Rotinas legais/diretorio arquivo temporário.xml",
+   "codigo": "03.04",
+   "arquivo": "arquivos/03.04-6a06effd0c7c.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "fiscal/rotinas-legais/editar-aliquota-da-dapi",
+   "modulos": [
+    "fiscal"
+   ],
+   "categoria": "Rotinas legais",
+   "nome": "Editar alíquota da DAPI",
+   "nome_original": "Rotinas legais/Edita aliquota da dapi.xml",
+   "codigo": "03.04",
+   "arquivo": "arquivos/03.04-6a06effd0c7c.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "patrimonio/cadastro-de-bens/baixa-de-bens",
+   "modulos": [
+    "patrimonio"
+   ],
+   "categoria": "Cadastro de bens",
+   "nome": "Baixa de bens",
+   "nome_original": "Cadastro de bens/Baixa de Bens.xml",
+   "codigo": "05.01",
+   "arquivo": "arquivos/05.01-09629fb866a9.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "patrimonio/cadastro-de-bens/cliente-fornecedor-campos-opcionais",
+   "modulos": [
+    "patrimonio"
+   ],
+   "categoria": "Cadastro de bens",
+   "nome": "Cliente/fornecedor (campos opcionais)",
+   "nome_original": "Cadastro de bens/Cli for opcional.xml",
+   "codigo": "05.01",
+   "arquivo": "arquivos/05.01-09629fb866a9.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "patrimonio/cadastro-de-bens/cliente-fornecedor",
+   "modulos": [
+    "patrimonio"
+   ],
+   "categoria": "Cadastro de bens",
+   "nome": "Cliente/fornecedor",
+   "nome_original": "Cadastro de bens/Cliente e fornecedor.xml",
+   "codigo": "05.01",
+   "arquivo": "arquivos/05.01-09629fb866a9.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "patrimonio/cadastro-de-bens/calculo-automatico",
+   "modulos": [
+    "patrimonio"
+   ],
+   "categoria": "Cadastro de bens",
+   "nome": "Cálculo automático",
+   "nome_original": "Cadastro de bens/Cálculo automático.xml",
+   "codigo": "05.01",
+   "arquivo": "arquivos/05.01-09629fb866a9.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "patrimonio/cadastro-de-bens/calculo-de-patrimonio",
+   "modulos": [
+    "patrimonio"
+   ],
+   "categoria": "Cadastro de bens",
+   "nome": "Cálculo de patrimônio",
+   "nome_original": "Cadastro de bens/Cálculo de patrimônio.xml",
+   "codigo": "05.01",
+   "arquivo": "arquivos/05.01-09629fb866a9.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "patrimonio/cadastro-de-bens/grupos-de-contas",
+   "modulos": [
+    "patrimonio"
+   ],
+   "categoria": "Cadastro de bens",
+   "nome": "Grupos de contas",
+   "nome_original": "Cadastro de bens/Grupo de contas.xml",
+   "codigo": "05.01",
+   "arquivo": "arquivos/05.01-09629fb866a9.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "patrimonio/cadastro-de-bens/inclusao-manual-de-bens-tela-2",
+   "modulos": [
+    "patrimonio"
+   ],
+   "categoria": "Cadastro de bens",
+   "nome": "Inclusão manual de bens (tela 2)",
+   "nome_original": "Cadastro de bens/Inclusao manual de bens 2.xml",
+   "codigo": "05.01",
+   "arquivo": "arquivos/05.01-09629fb866a9.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "patrimonio/cadastro-de-bens/inclusao-manual-de-bens-tela-3",
+   "modulos": [
+    "patrimonio"
+   ],
+   "categoria": "Cadastro de bens",
+   "nome": "Inclusão manual de bens (tela 3)",
+   "nome_original": "Cadastro de bens/Inclusao manual de bens 3.xml",
+   "codigo": "05.01",
+   "arquivo": "arquivos/05.01-09629fb866a9.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "patrimonio/cadastro-de-bens/inclusao-de-bens",
+   "modulos": [
+    "patrimonio"
+   ],
+   "categoria": "Cadastro de bens",
+   "nome": "Inclusão de bens",
+   "nome_original": "Cadastro de bens/Inclusão de Bens.xml",
+   "codigo": "05.01",
+   "arquivo": "arquivos/05.01-09629fb866a9.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "patrimonio/cadastro-de-bens/inclusao-manual-de-bens-tela-1",
+   "modulos": [
+    "patrimonio"
+   ],
+   "categoria": "Cadastro de bens",
+   "nome": "Inclusão manual de bens (tela 1)",
+   "nome_original": "Cadastro de bens/Inclusão manual de bens 1.xml",
+   "codigo": "05.01",
+   "arquivo": "arquivos/05.01-09629fb866a9.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "patrimonio/cadastro-de-bens/integracao-com-compras",
+   "modulos": [
+    "patrimonio"
+   ],
+   "categoria": "Cadastro de bens",
+   "nome": "Integração com compras",
+   "nome_original": "Cadastro de bens/Integração compras.xml",
+   "codigo": "05.01",
+   "arquivo": "arquivos/05.01-09629fb866a9.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "patrimonio/cadastro-de-bens/integracao-contabil",
+   "modulos": [
+    "patrimonio"
+   ],
+   "categoria": "Cadastro de bens",
+   "nome": "Integração contábil",
+   "nome_original": "Cadastro de bens/Integração contábil.xml",
+   "codigo": "05.01",
+   "arquivo": "arquivos/05.01-09629fb866a9.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "patrimonio/cadastro-de-bens/localizacoes",
+   "modulos": [
+    "patrimonio"
+   ],
+   "categoria": "Cadastro de bens",
+   "nome": "Localizações",
+   "nome_original": "Cadastro de bens/Localizações.xml",
+   "codigo": "05.01",
+   "arquivo": "arquivos/05.01-09629fb866a9.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "patrimonio/cadastro-de-bens/responsaveis",
+   "modulos": [
+    "patrimonio"
+   ],
+   "categoria": "Cadastro de bens",
+   "nome": "Responsáveis",
+   "nome_original": "Cadastro de bens/Responsáveis.xml",
+   "codigo": "05.01",
+   "arquivo": "arquivos/05.01-09629fb866a9.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "patrimonio/cadastro-de-bens/tabelas-opcionais-de-cliente-fornecedor",
+   "modulos": [
+    "patrimonio"
+   ],
+   "categoria": "Cadastro de bens",
+   "nome": "Tabelas opcionais de cliente/fornecedor",
+   "nome_original": "Cadastro de bens/tabelas opcionais do cli for.xml",
+   "codigo": "05.01",
+   "arquivo": "arquivos/05.01-09629fb866a9.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "patrimonio/cadastro-de-bens/transferencia-de-controle-de-patrimonios",
+   "modulos": [
+    "patrimonio"
+   ],
+   "categoria": "Cadastro de bens",
+   "nome": "Transferência de controle de patrimônios",
+   "nome_original": "Cadastro de bens/Transferência de controle de patrimônios.xml",
+   "codigo": "05.01",
+   "arquivo": "arquivos/05.01-09629fb866a9.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "patrimonio/calculos/avaliacao-de-leasing",
+   "modulos": [
+    "patrimonio"
+   ],
+   "categoria": "Cálculos",
+   "nome": "Avaliação de leasing",
+   "nome_original": "Cálculos/Avaliação - leasing.xml",
+   "codigo": "05.02",
+   "arquivo": "arquivos/05.02-af12b99a76ee.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "patrimonio/integracao/integracao-contabil",
+   "modulos": [
+    "patrimonio"
+   ],
+   "categoria": "Integração",
+   "nome": "Integração contábil",
+   "nome_original": "Integração/Integração contábil.xml",
+   "codigo": "05.05",
+   "arquivo": "arquivos/05.05-49b53a179590.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "patrimonio/ocorrencias/transferencia-de-controle-especificos",
+   "modulos": [
+    "patrimonio"
+   ],
+   "categoria": "Ocorrências",
+   "nome": "Transferência de controle (específicos)",
+   "nome_original": "Ocorrências/especifico transf de controle.xml",
+   "codigo": "05.03",
+   "arquivo": "arquivos/05.03-aae058254755.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "patrimonio/ocorrencias/baixa-de-bens-especificos",
+   "modulos": [
+    "patrimonio"
+   ],
+   "categoria": "Ocorrências",
+   "nome": "Baixa de bens (específicos)",
+   "nome_original": "Ocorrências/Específicos baixa de bens.xml",
+   "codigo": "05.03",
+   "arquivo": "arquivos/05.03-aae058254755.xml",
+   "descricao": ""
+  },
+  {
+   "chave": "patrimonio/ocorrencias/ocorrencias-de-bens",
+   "modulos": [
+    "patrimonio"
+   ],
+   "categoria": "Ocorrências",
+   "nome": "Ocorrências de bens",
+   "nome_original": "Ocorrências/Ocorrências de bens.xml",
+   "codigo": "05.03",
+   "arquivo": "arquivos/05.03-aae058254755.xml",
+   "descricao": ""
+  }
+ ]
+}

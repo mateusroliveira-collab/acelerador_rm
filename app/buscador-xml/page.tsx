@@ -1,18 +1,24 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { PaginaFerramenta } from "../components/ui";
+import { FiltroModulos } from "../components/modulos";
+import { PaginaFerramenta, erroDaApi, estilo } from "../components/ui";
 import { baixarBlob, nomeLimpo } from "../lib/download";
+import { MODULOS, POR_CHAVE, ehModulo, gravarModuloNaUrl, moduloDaUrl } from "../lib/modulos";
 
-type Grupo = { codigo: string; label: string | null; descricao?: string | null };
-type ArquivoResultado = { nome: string; personalizado: boolean; id?: number };
+type Grupo = { codigo: string; label: string | null; descricao?: string | null; modulos?: string[] };
+type Cadastro = { nome_amigavel?: string; descricao?: string };
+type ArquivoResultado = { nome: string; personalizado: boolean; id?: number } & Cadastro;
 type ResultadoPesquisa = {
   grupo: string;
   codigo: string;
   nome: string;
   personalizado: boolean;
   id?: number;
-};
+} & Cadastro;
+
+// Só Compras, Estoque e Faturamento têm XMLs de tipo de movimento.
+const MODULOS_XML = MODULOS.filter((m) => m.xmls).map((m) => m.chave);
 type SugestaoGrupo = { grupo: string; pontuacao: number; sinais: string[] };
 type MovimentoAnalisado = {
   nome_movimento: string | null;
@@ -34,10 +40,15 @@ export default function BuscadorXmlPage() {
   const [regras, setRegras] = useState<Record<string, string[] | null>>({});
   const [erro, setErro] = useState<string | null>(null);
 
-  const [arquivoParaEnviar, setArquivoParaEnviar] = useState<File | null>(
-    null
-  );
+  const [arquivosParaEnviar, setArquivosParaEnviar] = useState<File[]>([]);
   const [enviando, setEnviando] = useState(false);
+  const [avisoEnvio, setAvisoEnvio] = useState<string | null>(null);
+
+  // Módulo (?modulo=) e cadastro do nome amigável / finalidade
+  const [modulo, setModulo] = useState("");
+  const [editando, setEditando] = useState<string | null>(null);
+  const [edicao, setEdicao] = useState<{ nome: string; descricao: string }>({ nome: "", descricao: "" });
+  const [salvando, setSalvando] = useState(false);
 
   const [arquivoAvulso, setArquivoAvulso] = useState<File | null>(null);
   const [limpandoAvulso, setLimpandoAvulso] = useState(false);
@@ -66,7 +77,7 @@ export default function BuscadorXmlPage() {
     setPesquisando(true);
     const timer = setTimeout(async () => {
       try {
-        const params = new URLSearchParams({ q: pesquisa });
+        const params = new URLSearchParams({ q: pesquisa, modulo });
         const resposta = await fetch(`/api/xml/pesquisar?${params}`);
         if (!resposta.ok) throw new Error();
         const dados = await resposta.json();
@@ -85,7 +96,22 @@ export default function BuscadorXmlPage() {
       }
     }, 250);
     return () => clearTimeout(timer);
-  }, [pesquisa]);
+  }, [pesquisa, modulo]);
+
+  useEffect(() => {
+    const m = moduloDaUrl();
+    if (MODULOS_XML.includes(m as never)) setModulo(m);
+  }, []);
+
+  function escolherModulo(m: string) {
+    setModulo(m);
+    gravarModuloNaUrl(m);
+    // O grupo aberto sai do filtro? Fecha.
+    const g = grupos.find((x) => x.codigo === grupoSelecionado);
+    if (m && g && !(g.modulos ?? []).includes(m)) setGrupoSelecionado(null);
+  }
+
+  const gruposVisiveis = modulo ? grupos.filter((g) => (g.modulos ?? []).includes(modulo)) : grupos;
 
   function irParaResultado(r: ResultadoPesquisa) {
     setErro(null);
@@ -248,29 +274,59 @@ Ele some das buscas de todo mundo. (A exclusão é registrada e pode ser desfeit
   }
 
   async function enviarXmlPersonalizado() {
-    if (!arquivoParaEnviar || !grupoSelecionado) return;
+    if (!arquivosParaEnviar.length || !grupoSelecionado) return;
     setEnviando(true);
     setErro(null);
-    try {
-      const formData = new FormData();
-      formData.append("arquivo", arquivoParaEnviar);
-      const params = new URLSearchParams({ grupo: grupoSelecionado });
-      const resposta = await fetch(`/api/xml/enviar?${params}`, {
-        method: "POST",
-        body: formData,
-      });
-      if (!resposta.ok) {
-        const dados = await resposta.json().catch(() => null);
-        throw new Error(dados?.detail || "Erro ao enviar o arquivo.");
+    setAvisoEnvio(null);
+    const falhas: string[] = [];
+    // Um por chamada (limite de corpo da Vercel); um erro não para os outros.
+    for (const arquivo of arquivosParaEnviar) {
+      try {
+        const formData = new FormData();
+        formData.append("arquivo", arquivo);
+        const params = new URLSearchParams({ grupo: grupoSelecionado });
+        const resposta = await fetch(`/api/xml/enviar?${params}`, { method: "POST", body: formData });
+        if (!resposta.ok) throw new Error(await erroDaApi(resposta, "erro ao enviar"));
+      } catch (e) {
+        falhas.push(`${arquivo.name} (${e instanceof Error ? e.message : "erro ao enviar"})`);
       }
-      setArquivoParaEnviar(null);
+    }
+    const ok = arquivosParaEnviar.length - falhas.length;
+    setAvisoEnvio(`${ok} XML(s) contribuído(s) no grupo ${grupoSelecionado}.`);
+    if (falhas.length) setErro(`Não foi possível enviar: ${falhas.join("; ")}.`);
+    setArquivosParaEnviar([]);
+    setEnviando(false);
+    await buscarArquivos();
+  }
+
+  function abrirEdicao(item: ArquivoResultado) {
+    const k = chaveItem(item);
+    if (editando === k) {
+      setEditando(null);
+      return;
+    }
+    setEditando(k);
+    setEdicao({ nome: item.nome_amigavel ?? "", descricao: item.descricao ?? "" });
+  }
+
+  async function salvarEdicao(item: ArquivoResultado) {
+    if (!grupoSelecionado) return;
+    setSalvando(true);
+    setErro(null);
+    try {
+      const alvo = item.personalizado ? { id: item.id } : { grupo: grupoSelecionado, arquivo: item.nome };
+      const resposta = await fetch("/api/xml/cadastro", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...alvo, ...edicao }),
+      });
+      if (!resposta.ok) throw new Error(await erroDaApi(resposta, "Não foi possível salvar."));
+      setEditando(null);
       await buscarArquivos();
     } catch (e) {
-      setErro(
-        e instanceof Error ? e.message : "Não foi possível enviar o XML."
-      );
+      setErro(e instanceof Error ? e.message : "Não foi possível salvar.");
     } finally {
-      setEnviando(false);
+      setSalvando(false);
     }
   }
 
@@ -326,9 +382,15 @@ Ele some das buscas de todo mundo. (A exclusão é registrada e pode ser desfeit
 
   return (
     <PaginaFerramenta
-      titulo="Buscador de XML" largura="4xl"
-      descricao="Selecione o tipo de movimento, encontre o template certo e gere a versão limpa pronta para parametrização."
+      titulo={ehModulo(modulo) ? `Dicionário de XMLs — ${POR_CHAVE[modulo].nome}` : "Dicionário de XMLs"}
+      selo="tipos de movimento"
+      largura="4xl"
+      voltarPara={ehModulo(modulo) ? { href: `/modulos/${modulo}`, rotulo: POR_CHAVE[modulo].nome } : null}
+      descricao="Selecione o tipo de movimento, encontre o template certo pelo código, nome ou finalidade, e gere a versão limpa pronta para parametrização. Descreva para que serve cada XML: fica para todo mundo."
     >
+        <div className="mt-2">
+          <FiltroModulos valor={modulo} onChange={escolherModulo} somente={MODULOS_XML} />
+        </div>
 
         {/* Limpeza avulsa -- pra qualquer XML de qualquer projeto, sem
             salvar em lugar nenhum. Não depende de escolher um grupo. */}
@@ -373,7 +435,7 @@ Ele some das buscas de todo mundo. (A exclusão é registrada e pode ser desfeit
             Colar saída do Hub MIT 41 (opcional)
           </h2>
           <p className="mt-1 text-xs text-muted">
-            Cola aqui o texto do botão &quot;Copiar para o Buscador de XML&quot; do Hub MIT 41 -- a ferramenta sugere
+            Cola aqui o texto do botão &quot;Copiar para o Dicionário de XMLs&quot; do Hub MIT 41 -- a ferramenta sugere
             o grupo de movimento com base nos campos extraídos. Você
             confirma antes de usar.
           </p>
@@ -452,7 +514,7 @@ Ele some das buscas de todo mundo. (A exclusão é registrada e pode ser desfeit
                 type="text"
                 value={pesquisa}
                 onChange={(e) => setPesquisa(e.target.value)}
-                placeholder="Pesquisar em todos os grupos: código (ex.: 1.1.01) ou descrição..."
+                placeholder={modulo ? `Pesquisar nos grupos de ${POR_CHAVE[modulo as keyof typeof POR_CHAVE]?.nome ?? modulo}: código, nome ou finalidade...` : "Pesquisar em todos os grupos: código (ex.: 1.1.01), nome ou finalidade..."}
                 className="w-full rounded-lg border border-line bg-surface px-4 py-3 text-ink placeholder:text-muted focus:border-brand"
               />
             </div>
@@ -485,7 +547,14 @@ Ele some das buscas de todo mundo. (A exclusão é registrada e pode ser desfeit
                   <span className="shrink-0 rounded bg-brand/20 px-2 py-0.5 font-mono text-xs font-bold text-brand-light">
                     {r.grupo}
                   </span>
-                  <span className="font-mono text-sm text-ink">{r.nome}</span>
+                  <span className="min-w-0">
+                    <span className="block font-mono text-sm text-ink">{r.nome}</span>
+                    {(r.nome_amigavel || r.descricao) && (
+                      <span className="block text-xs text-muted">
+                        {[r.nome_amigavel, r.descricao].filter(Boolean).join(" — ")}
+                      </span>
+                    )}
+                  </span>
                   {r.personalizado && (
                     <span className="rounded-full bg-brand/20 px-2 py-0.5 text-[10px] font-medium text-brand-light">
                       contribuído
@@ -504,7 +573,7 @@ Ele some das buscas de todo mundo. (A exclusão é registrada e pode ser desfeit
 
         {/* Seletor de grupo -- estilo fichário técnico */}
         <div className="mt-4 grid grid-cols-3 gap-3 sm:grid-cols-6">
-          {grupos.map((g) => (
+          {gruposVisiveis.map((g) => (
             <button
               key={g.codigo}
               onClick={() => {
@@ -572,29 +641,32 @@ Ele some das buscas de todo mundo. (A exclusão é registrada e pode ser desfeit
         {grupoSelecionado && (
           <div className="mt-4 flex flex-wrap items-center gap-3 rounded-lg border border-dashed border-line bg-surface px-4 py-3">
             <label className="flex-1 cursor-pointer text-sm text-muted">
-              {arquivoParaEnviar
-                ? arquivoParaEnviar.name
-                : `Ou contribua um XML de referência pro grupo ${grupoSelecionado} -- fica salvo e visível pra todo mundo que buscar aqui depois.`}
+              {arquivosParaEnviar.length
+                ? arquivosParaEnviar.map((f) => f.name).join(", ")
+                : `Ou contribua XMLs de referência pro grupo ${grupoSelecionado} (um ou vários) -- ficam salvos e visíveis pra todo mundo que buscar aqui depois.`}
               <input
                 type="file"
                 accept=".xml"
+                multiple
                 className="hidden"
-                onChange={(e) =>
-                  setArquivoParaEnviar(e.target.files?.[0] ?? null)
-                }
+                onChange={(e) => {
+                  setArquivosParaEnviar(Array.from(e.target.files ?? []));
+                  setAvisoEnvio(null);
+                }}
               />
             </label>
-            {arquivoParaEnviar && (
+            {arquivosParaEnviar.length > 0 && (
               <button
                 onClick={enviarXmlPersonalizado}
                 disabled={enviando}
                 className="shrink-0 rounded-md bg-action px-4 py-2 text-sm font-medium text-white transition hover:bg-action-hover disabled:opacity-50"
               >
-                {enviando ? "Enviando..." : "Contribuir"}
+                {enviando ? "Enviando..." : arquivosParaEnviar.length > 1 ? `Contribuir ${arquivosParaEnviar.length}` : "Contribuir"}
               </button>
             )}
           </div>
         )}
+        {avisoEnvio && <p className="mt-2 text-xs text-emerald-700 dark:text-emerald-300">{avisoEnvio}</p>}
 
         {erro && (
           <p className="mt-4 rounded-md border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-300">
@@ -627,9 +699,13 @@ Ele some das buscas de todo mundo. (A exclusão é registrada e pode ser desfeit
           {arquivos.map((item) => (
             <div key={chaveItem(item)} className="px-4 py-3">
             <div className="flex items-center justify-between gap-4">
-              <span className="flex items-center gap-2">
-                <span className="font-mono text-sm text-ink">
-                  {item.nome}
+              <span className="flex min-w-0 items-center gap-2">
+                <span className="min-w-0">
+                  {item.nome_amigavel && <span className="block text-sm font-medium text-ink">{item.nome_amigavel}</span>}
+                  <span className={item.nome_amigavel ? "block font-mono text-xs text-muted" : "block font-mono text-sm text-ink"}>
+                    {item.nome}
+                  </span>
+                  {item.descricao && <span className="block text-xs text-muted">{item.descricao}</span>}
                 </span>
                 {item.personalizado && (
                   <span className="rounded-full bg-brand/20 px-2 py-0.5 text-[10px] font-medium text-brand-light">
@@ -661,8 +737,35 @@ Ele some das buscas de todo mundo. (A exclusão é registrada e pode ser desfeit
                 >
                   {regraAberta === chaveItem(item) ? "Ocultar regra" : "Regra de negócio"}
                 </button>
+                <button
+                  onClick={() => abrirEdicao(item)}
+                  aria-expanded={editando === chaveItem(item)}
+                  className="rounded-md border border-line px-3 py-2 text-sm text-ink transition hover:border-brand"
+                >
+                  {editando === chaveItem(item) ? "Fechar" : "Descrever"}
+                </button>
               </span>
             </div>
+            {editando === chaveItem(item) && (
+              <div className="mt-2 grid gap-2 rounded-md border border-line bg-paper p-3 sm:grid-cols-2">
+                <label className="space-y-1">
+                  <span className={estilo.rotulo}>Nome amigável (o arquivo mantém o nome original)</span>
+                  <input value={edicao.nome} onChange={(e) => setEdicao({ ...edicao, nome: e.target.value })} className={estilo.campo} />
+                </label>
+                <label className="space-y-1">
+                  <span className={estilo.rotulo}>Finalidade (quando usar este XML)</span>
+                  <input value={edicao.descricao} onChange={(e) => setEdicao({ ...edicao, descricao: e.target.value })} maxLength={2000} className={estilo.campo} />
+                </label>
+                <div className="flex gap-2 sm:col-span-2">
+                  <button onClick={() => salvarEdicao(item)} disabled={salvando} className={estilo.botao}>
+                    {salvando ? "Salvando..." : "Salvar"}
+                  </button>
+                  <button onClick={() => setEditando(null)} className={estilo.botaoSecundario}>
+                    Cancelar
+                  </button>
+                </div>
+              </div>
+            )}
             {regraAberta === chaveItem(item) && (
               <div className="mt-2 rounded-md border border-line bg-paper px-3 py-2 text-sm">
                 {regras[chaveItem(item)] === undefined ? (

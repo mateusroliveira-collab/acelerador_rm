@@ -393,10 +393,10 @@ export default function HubMit41Page() {
             {textoPonte && (
               <button
                 onClick={copiarParaPonte}
-                title="Texto no formato que a caixa do Buscador de XML reconhece"
+                title="Texto no formato que a caixa do Dicionário de XMLs reconhece"
                 className="mb-1 ml-auto rounded-md border border-line px-3 py-1.5 text-xs text-ink transition hover:border-brand"
               >
-                {copiado ? "Copiado!" : "Copiar para o Buscador de XML"}
+                {copiado ? "Copiado!" : "Copiar para o Dicionário de XMLs"}
               </button>
             )}
           </div>

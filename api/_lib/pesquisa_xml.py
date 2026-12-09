@@ -39,6 +39,11 @@ class ItemXml:
     id: int | None = None
 
     @property
+    def chave(self) -> str:
+        """Identificador estável para o cadastro do analista (nome e descrição)."""
+        return f"id:{self.id}" if self.personalizado else f"{self.grupo}/{self.nome}"
+
+    @property
     def codigo(self) -> str:
         m = _RE_CODIGO_NO_NOME.match(self.nome)
         return m.group(1).rstrip(".") if m else ""
@@ -62,8 +67,8 @@ def indice_base_fixa() -> tuple[ItemXml, ...]:
     return tuple(itens)
 
 
-def _casa(item: ItemXml, tokens: list[str]) -> bool:
-    nome_norm = normalizar(item.nome)
+def _casa(item: ItemXml, tokens: list[str], extra: str = "") -> bool:
+    nome_norm = normalizar(f"{item.nome} {extra}")
     digitos_codigo = _so_digitos(item.codigo)
     for tok in tokens:
         if tok in nome_norm:
@@ -75,11 +80,18 @@ def _casa(item: ItemXml, tokens: list[str]) -> bool:
     return True
 
 
-def pesquisar(consulta: str, personalizados: list[ItemXml] | None = None) -> list[ItemXml]:
+def pesquisar(
+    consulta: str,
+    personalizados: list[ItemXml] | None = None,
+    textos: dict[str, str] | None = None,
+    grupos: set[str] | None = None,
+) -> list[ItemXml]:
     """
     Todas as palavras da consulta precisam casar (AND, em qualquer
     ordem), ignorando acentos e maiúsculas. Palavras numéricas também
-    casam por prefixo do código, ignorando os pontos.
+    casam por prefixo do código, ignorando os pontos. textos: nome e
+    descrição cadastrados pelo analista (por chave), que também casam;
+    grupos: só esses grupos (filtro por módulo).
     """
     tokens = normalizar(consulta).split()
     if not tokens:
@@ -88,7 +100,8 @@ def pesquisar(consulta: str, personalizados: list[ItemXml] | None = None) -> lis
     todos = list(indice_base_fixa()) + sorted(
         personalizados or [], key=lambda i: (ordem.get(i.grupo, 99), -(i.id or 0))
     )
-    achados = [i for i in todos if _casa(i, tokens)]
+    textos = textos or {}
+    achados = [i for i in todos if (grupos is None or i.grupo in grupos) and _casa(i, tokens, textos.get(i.chave, ""))]
     # Ordena por grupo mantendo a ordem original dentro de cada um
     # (fixos em ordem alfabética, depois os contribuídos).
     achados.sort(key=lambda i: ordem.get(i.grupo, 99))

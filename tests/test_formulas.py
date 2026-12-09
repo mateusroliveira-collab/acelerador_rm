@@ -200,3 +200,44 @@ def test_baixar_ids_invalidos():
     assert client.get("/api/formulas/baixar", params={"ids": "a,b"}).status_code == 400
     assert client.get("/api/formulas/baixar", params={"ids": ""}).status_code == 400
     assert client.get("/api/formulas/baixar", params={"ids": "999999"}).status_code == 404
+
+
+def test_modulo_vem_do_sistema_e_pode_ser_corrigido():
+    corpo = _enviar(_arquivo(
+        _item("FIN.1", "Juros do título", "KJUROS", aplicacao="F"),
+        _item("PAT.1", "Depreciação acelerada", "KDEP", aplicacao="I"),
+        _item("EST.9", "Custo médio", "KCUSTO", aplicacao="T"),
+    )).json()
+    modulos = {f["codigo"]: f["modulos"] for f in corpo["adicionadas"]}
+    assert modulos == {"FIN.1": ["financeiro"], "PAT.1": ["patrimonio"], "EST.9": ["compras", "estoque", "faturamento"]}
+    assert ft.nome_do_sistema("I") == "Gestão Patrimonial"
+
+    lista = client.get("/api/formulas/listar", params={"modulo": "patrimonio"}).json()
+    assert [f["codigo"] for f in lista["formulas"]] == ["PAT.1"]
+    assert lista["modulos"]["patrimonio"] >= 1 and lista["modulos"]["financeiro"] >= 1
+    assert {s["aplicacao"] for s in lista["sistemas"]} == {"I"}
+
+    est = next(f for f in corpo["adicionadas"] if f["codigo"] == "EST.9")
+    r = client.patch(f"/api/formulas/{est['id']}", json={"descricao": "Usada na nota de entrada", "modulos": ["compras"]})
+    assert r.status_code == 200 and r.json()["modulos"] == ["compras"]
+    assert [f["codigo"] for f in client.get("/api/formulas/listar", params={"q": "nota de entrada"}).json()["formulas"]] == ["EST.9"]
+    assert all(f["codigo"] != "EST.9" for f in client.get("/api/formulas/listar", params={"modulo": "estoque"}).json()["formulas"])
+    assert client.get(f"/api/formulas/{est['id']}").json()["descricao"] == "Usada na nota de entrada"
+    # vazio volta ao módulo do sistema
+    assert client.patch(f"/api/formulas/{est['id']}", json={}).json()["modulos"] == ["compras", "estoque", "faturamento"]
+    assert client.patch(f"/api/formulas/{est['id']}", json={"modulos": ["rh"]}).status_code == 422
+    assert client.patch("/api/formulas/999999", json={}).status_code == 404
+
+
+def test_enviar_com_modulo_escolhido():
+    corpo = _enviar(_arquivo(_item("FAT.1", "Desconto comercial", "KDESC")), "fat.TotvsFormula")
+    r = client.post(
+        "/api/formulas/enviar", params={"modulo": "faturamento"},
+        files={"arquivo": ("fat2.TotvsFormula", _arquivo(_item("FAT.2", "Frete", "KFRETE")), "application/octet-stream")},
+    )
+    assert corpo.json()["adicionadas"][0]["modulos"] == ["compras", "estoque", "faturamento"]
+    assert r.json()["adicionadas"][0]["modulos"] == ["faturamento"]
+    assert client.post(
+        "/api/formulas/enviar", params={"modulo": "rh"},
+        files={"arquivo": ("x.TotvsFormula", _arquivo(_item("X.1", "X", "K")), "application/octet-stream")},
+    ).status_code == 422

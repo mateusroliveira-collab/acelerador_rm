@@ -15,7 +15,8 @@ from urllib.parse import quote
 from fastapi import APIRouter, BackgroundTasks, HTTPException, Response, UploadFile, File
 from pydantic import BaseModel
 
-from .. import config
+from .. import anotacoes, config
+from .. import modulos as mod
 from ..xml_cleaner import limpar_xml
 from ..mit41.parser import parsear_mit41, separar_movimentos
 from ..mit41.matcher import sugerir_grupos
@@ -26,13 +27,21 @@ from ..mit41.pre_processador import (
     gerar_texto_para_ponte,
     extrair_indice_de_tabelas,
 )
-from ..pesquisa_xml import ItemXml, LIMITE_RESULTADOS, pesquisar
+from ..pesquisa_xml import ItemXml, LIMITE_RESULTADOS, indice_base_fixa, pesquisar
 from ..regras_xml import regra_da_biblioteca, regra_de_conteudo
 from ..registro_uso import registrar_uso
 from ..db import SessionLocal
 from ..models import XmlPersonalizado
 
 router = APIRouter(prefix="/api/xml", tags=["xml"])
+
+BIBLIOTECA = "xml"
+
+
+def _cadastro(notas: dict, chave: str) -> dict:
+    """Nome amigável e descrição (finalidade) cadastrados pelo analista para um XML."""
+    n = notas.get(chave)
+    return {"nome_amigavel": (n and n.nome) or "", "descricao": (n and n.descricao) or ""}
 
 
 def _nome_limpo(nome_original: str | None) -> str:
@@ -474,17 +483,23 @@ def listar_grupos(response: Response):
             "codigo": codigo,
             "label": info["label"],
             "descricao": info.get("descricao"),
+            "modulos": mod.do_grupo_xml(codigo),
         }
         for codigo, info in config.GRUPOS.items()
     ]
 
 
 @router.get("/pesquisar")
-def pesquisar_global(tarefas: BackgroundTasks, q: str = ""):
-    """Pesquisa por código e/ou descrição em TODOS os grupos de uma vez."""
+def pesquisar_global(tarefas: BackgroundTasks, q: str = "", modulo: str = ""):
+    """
+    Pesquisa por código, nome e descrição cadastrada em TODOS os grupos de uma vez
+    (ou só nos grupos do módulo escolhido: compras = 1.x, faturamento = 2.x, estoque = 3.x/4.x).
+    """
     consulta = q.strip()[:200]
     if not consulta:
         return {"q": "", "total": 0, "resultados": []}
+    if modulo and not mod.existe(modulo):
+        raise HTTPException(status_code=422, detail=f"Módulo desconhecido: {modulo}.")
 
     personalizados = []
     try:
@@ -504,19 +519,25 @@ def pesquisar_global(tarefas: BackgroundTasks, q: str = ""):
     except Exception:
         pass  # sem banco, a pesquisa segue só com os XMLs fixos
 
-    achados = pesquisar(consulta, personalizados)
+    notas = anotacoes.todas(BIBLIOTECA)
+    textos = {c: f"{n.nome or ''} {n.descricao or ''}" for c, n in notas.items()}
+    achados = pesquisar(consulta, personalizados, textos, mod.grupos_xml(modulo))
     resultados = [
         {
             "grupo": i.grupo,
             "codigo": i.codigo,
             "nome": i.nome,
             "personalizado": i.personalizado,
+            "modulos": mod.do_grupo_xml(i.grupo),
+            **_cadastro(notas, i.chave),
             **({"id": i.id} if i.personalizado else {}),
         }
         for i in achados[:LIMITE_RESULTADOS]
     ]
     if len(consulta) >= 3:
-        tarefas.add_task(registrar_uso, "xml", "pesquisar", {"busca": consulta, "total_encontrado": len(achados)})
+        tarefas.add_task(
+            registrar_uso, "xml", "pesquisar", {"busca": consulta, "modulo": modulo, "total_encontrado": len(achados)}
+        )
 
     return {"q": consulta, "total": len(achados), "resultados": resultados}
 
@@ -564,10 +585,46 @@ def buscar_arquivos(tarefas: BackgroundTasks, grupo: str, busca: str = ""):
     except Exception:
         pass
 
-    resultado = [{"nome": nome, "personalizado": False} for nome in arquivos_pasta] + personalizados
+    notas = anotacoes.todas(BIBLIOTECA)
+    resultado = [
+        {"nome": nome, "personalizado": False, **_cadastro(notas, f"{grupo}/{nome}")} for nome in arquivos_pasta
+    ] + [{**p, **_cadastro(notas, f"id:{p['id']}")} for p in personalizados]
     tarefas.add_task(registrar_uso, "xml", "buscar", {"grupo": grupo, "busca": termo, "total_encontrado": len(resultado)})
 
     return {"grupo": grupo, "arquivos": resultado}
+
+
+class CadastroXml(BaseModel):
+    grupo: str | None = None  # XML da biblioteca fixa: grupo + arquivo
+    arquivo: str | None = None
+    id: int | None = None  # XML enviado pelos analistas
+    nome: str | None = None  # nome amigável (o arquivo continua com o nome original)
+    descricao: str | None = None  # finalidade do XML
+
+
+@router.put("/cadastro")
+def cadastrar_xml(pedido: CadastroXml, tarefas: BackgroundTasks):
+    """Nome amigável e finalidade de um XML da biblioteca (vazio = sem cadastro)."""
+    if pedido.id is not None:
+        db = SessionLocal()
+        try:
+            existe = db.query(XmlPersonalizado.id).filter(
+                XmlPersonalizado.id == pedido.id, XmlPersonalizado.excluido.isnot(True)
+            ).first()
+        finally:
+            db.close()
+        if not existe:
+            raise HTTPException(status_code=404, detail="XML personalizado não encontrado.")
+        chave = f"id:{pedido.id}"
+    else:
+        if not pedido.grupo or not pedido.arquivo or not config.grupo_existe(pedido.grupo):
+            raise HTTPException(status_code=400, detail="Informe grupo e arquivo, ou o id do XML personalizado.")
+        if not any(i.grupo == pedido.grupo and i.nome == pedido.arquivo for i in indice_base_fixa()):
+            raise HTTPException(status_code=404, detail="Arquivo não encontrado.")
+        chave = f"{pedido.grupo}/{pedido.arquivo}"
+    nota = anotacoes.gravar(BIBLIOTECA, chave, pedido.nome, pedido.descricao, None, [])
+    tarefas.add_task(registrar_uso, "xml", "cadastrar", {"chave": chave})
+    return {"chave": chave, "nome_amigavel": nota.nome or "", "descricao": nota.descricao or ""}
 
 
 @router.post("/limpar")

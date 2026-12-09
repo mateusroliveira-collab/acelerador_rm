@@ -1,0 +1,2377 @@
+<?xml version="1.0" standalone="yes"?>
+<_x0030_3.05>
+  <FisIntegContParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>UtilizaContabilizacao</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FisIntegContParamsForm>
+  <FisIntegContParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>AgrupaContabilizacao</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FisIntegContParamsForm>
+  <FisIntegContParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>NumeroLoteSaldus</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FisIntegContParamsForm>
+  <CtbParHistPadrao>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>TipoHistP</ClassProps>
+    <Conteudo xsi:type="xs:short" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </CtbParHistPadrao>
+  <CtbParCentroCusto>
+    <ClassName>RM.Ctb.Parametros.CtbCCustoParamClass</ClassName>
+    <ClassProps>UsaCodEstruturadoCCustoPorModulo</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParCentroCusto>
+  <CtbParCentroCusto>
+    <ClassName>RM.Ctb.Parametros.CtbCCustoParamClass</ClassName>
+    <ClassProps>MascaraCC</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">##.##.##.##############</Conteudo>
+  </CtbParCentroCusto>
+  <CtbParCentroCusto>
+    <ClassName>RM.Ctb.Parametros.CtbCCustoParamClass</ClassName>
+    <ClassProps>ExibeCCNaoPermiteLcto</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParCentroCusto>
+  <CtbParCentroCusto>
+    <ClassName>RM.Ctb.Parametros.CtbCCustoParamClass</ClassName>
+    <ClassProps>UsaReduzidoCC</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </CtbParCentroCusto>
+  <CtbParPlanoContas>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>ReduzidoSequencialSemPreencLacunas</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParPlanoContas>
+  <CtbParPlanoContas>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>OrdenaRedContabil</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </CtbParPlanoContas>
+  <CtbParPlanoContas>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>TipoDigito</ClassProps>
+    <Conteudo xsi:type="xs:short" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </CtbParPlanoContas>
+  <CtbParPlanoContas>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>DigitoVerificador</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParPlanoContas>
+  <CtbParPlanoContas>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>NaoSugereCodigoContabil</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </CtbParPlanoContas>
+  <CtbParPlanoContas>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>IncluirContaComoGlobal</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParPlanoContas>
+  <CtbParPlanoContas>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>AcessaGlobais</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </CtbParPlanoContas>
+  <CtbParPlanoContas>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>EditaReduzido</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </CtbParPlanoContas>
+  <CtbParPlanoContas>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>UsaReduzido</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </CtbParPlanoContas>
+  <CtbParPlanoContasContabil>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>NaoUsaMascara</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParPlanoContasContabil>
+  <CtbParPlanoContasContabil>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>AmarraCmpCompl</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParPlanoContasContabil>
+  <CtbParPlanoContasContabil>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>Mascara0</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">#.#.##.##.##.###</Conteudo>
+  </CtbParPlanoContasContabil>
+  <CtbParPlanoContasContabil>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>Mascara1</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">#.#.##.##.##.###</Conteudo>
+  </CtbParPlanoContasContabil>
+  <CtbParPlanoContasContabil>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>Mascara2</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">#.#.##.##.##.###</Conteudo>
+  </CtbParPlanoContasContabil>
+  <CtbParPlanoContasContabil>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>Mascara3</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">#.#.##.##.##.###</Conteudo>
+  </CtbParPlanoContasContabil>
+  <CtbParPlanoContasContabil>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>Mascara4</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">#.#.##.##.##.###</Conteudo>
+  </CtbParPlanoContasContabil>
+  <CtbParPlanoContasContabil>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>Mascara5</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">#.#.##.##.##.###</Conteudo>
+  </CtbParPlanoContasContabil>
+  <CtbParPlanoContasContabil>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>Mascara6</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">#.#.##.##.##.###</Conteudo>
+  </CtbParPlanoContasContabil>
+  <CtbParPlanoContasContabil>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>Mascara7</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">#.#.##.##.##.###</Conteudo>
+  </CtbParPlanoContasContabil>
+  <CtbParPlanoContasContabil>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>Mascara8</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">#.#.##.##.##.###</Conteudo>
+  </CtbParPlanoContasContabil>
+  <CtbParPlanoContasContabil>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>Mascara9</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">#.#.##.##.##.###</Conteudo>
+  </CtbParPlanoContasContabil>
+  <CtbParPlanoContasGerencial>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>MascarasGer9</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">#.#.##.##.##.###</Conteudo>
+  </CtbParPlanoContasGerencial>
+  <CtbParPlanoContasGerencial>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>MascarasGer8</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">#.#.##.##.##.###</Conteudo>
+  </CtbParPlanoContasGerencial>
+  <CtbParPlanoContasGerencial>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>MascarasGer7</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">#.#.##.##.##.###</Conteudo>
+  </CtbParPlanoContasGerencial>
+  <CtbParPlanoContasGerencial>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>MascarasGer6</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">#.#.##.##.##.###</Conteudo>
+  </CtbParPlanoContasGerencial>
+  <CtbParPlanoContasGerencial>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>MascarasGer5</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">#.#.##.##.##.###</Conteudo>
+  </CtbParPlanoContasGerencial>
+  <CtbParPlanoContasGerencial>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>MascarasGer4</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">#.#.##.##.##.###</Conteudo>
+  </CtbParPlanoContasGerencial>
+  <CtbParPlanoContasGerencial>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>MascarasGer3</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">#.#.##.##.##.###</Conteudo>
+  </CtbParPlanoContasGerencial>
+  <CtbParPlanoContasGerencial>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>MascarasGer2</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">#.#.##.##.##.###</Conteudo>
+  </CtbParPlanoContasGerencial>
+  <CtbParPlanoContasGerencial>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>MascarasGer1</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">#.#.##.##.##.###</Conteudo>
+  </CtbParPlanoContasGerencial>
+  <CtbParPlanoContasGerencial>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>MascarasGer0</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">#.#.##.##.##.###</Conteudo>
+  </CtbParPlanoContasGerencial>
+  <CtbParPeriodoContabil>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>DataCorteEliminacao</ClassProps>
+  </CtbParPeriodoContabil>
+  <CtbParPeriodoContabil>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>GetUserCheckDtFechamento</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"></Conteudo>
+  </CtbParPeriodoContabil>
+  <CtbParPeriodoContabil>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>DtFechamento</ClassProps>
+    <Conteudo xsi:type="xs:dateTime" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">2019-12-31T00:00:00</Conteudo>
+  </CtbParPeriodoContabil>
+  <CtbParPeriodoContabil>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>DtFinal</ClassProps>
+    <Conteudo xsi:type="xs:dateTime" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">2027-12-31T00:00:00</Conteudo>
+  </CtbParPeriodoContabil>
+  <CtbParPeriodoContabil>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>DtInicial</ClassProps>
+    <Conteudo xsi:type="xs:dateTime" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">2020-01-01T00:00:00</Conteudo>
+  </CtbParPeriodoContabil>
+  <CtbParMoedaCorrente>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>SimboloMoeda</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">R$</Conteudo>
+  </CtbParMoedaCorrente>
+  <CtbParMoedaConversao>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>CodCentroCustoAjusteMultiMoeda</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </CtbParMoedaConversao>
+  <CtbParMoedaConversao>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>CodHistPadraoAjusteMultiMoeda</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </CtbParMoedaConversao>
+  <CtbParMoedaConversao>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>CodContaDebAjusteMultiMoeda</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </CtbParMoedaConversao>
+  <CtbParMoedaConversao>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>CodContaCredAjusteMultiMoeda</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </CtbParMoedaConversao>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>TamDocumento</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">16</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>PermiteMaisDeUmaDiferenca</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>DiferencaFiliais</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>PreencheDocComZero</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>ObrigaDoc</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>IncDoc</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>DesabilitaComplemento</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>TamFixoVarCompl</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>HistFechaEmQualquerLancto</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>CompletaHistP</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>ObrigaHistOUCompl</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>HistPObrig</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>UsaDepTransfGrupoContab</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>IdentificaContrapartidaAutomaticamente</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>AplicaSegurancaCampoDataLancamento</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>MostraNomeUsurLancamento</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>UsaPartida</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>CCObrig</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>UsaDepartamento</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>UsaCC</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>ManterPercentuais</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>ManterDistribuicaoDoRateioValorDif</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>MostraRateio</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>TratarLctLabore</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>BarrarExclusaoLctFluxus</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>TratarLctFluxus</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>UsaValor2</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>RecalcSegVrLancamento</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>MultiplasMoedas</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>MoedaValor2</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>ManterPartidaOrdemDigitada</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>OrdemGravacaoValorPartida</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">2</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>OrdemGravacaoPartida3</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">3</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>OrdemGravacaoPartida2</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">2</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>OrdemGravacaoPartida1</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">1</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>UsaOrdemGravacaoPartidaParametrizada</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>UsaRegraValidaSomaDebitoXSomaCredito</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>UsaRegraValidacaoFormulaIntegracaoLote</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>UsaRegraValidacaoFormulaAgrupamento</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>UsaRegras</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>PermiteAlteraComp_HistLanEstorno_Estornado</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>PermitirContCCustoInativoPorModulo</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>PermiteAlteraContaLanEstorno_Estornado</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </CtbParLancamento>
+  <CtbParLancamento>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>BarrarLctCCustoInativo</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParLancamento>
+  <CtbParLote>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>UtilizarFluxoAprovacao</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParLote>
+  <CtbParLote>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>NaoAtualizarCapaLoteAutomaticamenteVisao</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParLote>
+  <CtbParLote>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>VerificaLoteDup</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParLote>
+  <CtbParLote>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>ControlaBloqueioNoProcessoPorLancamento</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParLote>
+  <CtbParLote>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>VerificaLoteDupCriacao</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParLote>
+  <CtbParLote>
+    <ClassName>RM.Ctb.Parametros.CtbParamClass</ClassName>
+    <ClassProps>VerLtesSemLctsDeOutroSistemas</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParLote>
+  <FisIntegFinParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>BuscarDtPrevBaixaFlxEm</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FisIntegFinParamsForm>
+  <FisIntegFinParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>BuscarDtEmissaoFlxEm</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FisIntegFinParamsForm>
+  <FisIntegFinParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>SetaCCustoFinComCCusto</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FisIntegFinParamsForm>
+  <FisIntegFinParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>BuscarDtVencimentoFlxEm</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FisIntegFinParamsForm>
+  <FisOPFLXParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>GerarCampoDataOP4Em</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FisOPFLXParamsForm>
+  <FisOPFLXParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>GerarCampoDataOP3Em</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FisOPFLXParamsForm>
+  <FisOPFLXParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>GerarCampoDataOP2Em</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FisOPFLXParamsForm>
+  <FisOPFLXParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>GerarCampoDataOP1Em</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FisOPFLXParamsForm>
+  <FisOPFLXParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>GerarCampoValorOP4Em</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FisOPFLXParamsForm>
+  <FisOPFLXParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>GerarCampoValorOP3Em</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FisOPFLXParamsForm>
+  <FisOPFLXParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>GerarCampoValorOP2Em</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FisOPFLXParamsForm>
+  <FisOPFLXParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>GerarCampoValorOP1Em</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FisOPFLXParamsForm>
+  <FisOPFLXParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>GerarCampoAlfaOP4Em</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FisOPFLXParamsForm>
+  <FisOPFLXParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>GerarCampoAlfaOP3Em</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FisOPFLXParamsForm>
+  <FisOPFLXParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>GerarCampoAlfaOP2Em</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FisOPFLXParamsForm>
+  <FisOPFLXParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>GerarCampoAlfaOP1Em</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FisOPFLXParamsForm>
+  <FisOPFLXParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>GerarCampoOPCFLX</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FisOPFLXParamsForm>
+  <FinTabOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTabOpcParams</ClassName>
+    <ClassProps>MostrarTbOpQNPermiteLan</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </FinTabOpcParamsForm>
+  <FinTabOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTabOpcParams</ClassName>
+    <ClassProps>ObrigTabOp5ExtratoBase</ClassProps>
+    <Conteudo xsi:type="xs:unsignedByte" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinTabOpcParamsForm>
+  <FinTabOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTabOpcParams</ClassName>
+    <ClassProps>ObrigTabOp5Base</ClassProps>
+    <Conteudo xsi:type="xs:unsignedByte" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinTabOpcParamsForm>
+  <FinTabOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTabOpcParams</ClassName>
+    <ClassProps>MascaraTabOp5</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FinTabOpcParamsForm>
+  <FinTabOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTabOpcParams</ClassName>
+    <ClassProps>NomeTabOp5</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FinTabOpcParamsForm>
+  <FinTabOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTabOpcParams</ClassName>
+    <ClassProps>UsarTabOp5</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinTabOpcParamsForm>
+  <FinTabOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTabOpcParams</ClassName>
+    <ClassProps>ObrigTabOp4ExtratoBase</ClassProps>
+    <Conteudo xsi:type="xs:unsignedByte" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinTabOpcParamsForm>
+  <FinTabOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTabOpcParams</ClassName>
+    <ClassProps>ObrigTabOp4Base</ClassProps>
+    <Conteudo xsi:type="xs:unsignedByte" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinTabOpcParamsForm>
+  <FinTabOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTabOpcParams</ClassName>
+    <ClassProps>MascaraTabOp4</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FinTabOpcParamsForm>
+  <FinTabOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTabOpcParams</ClassName>
+    <ClassProps>NomeTabOp4</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FinTabOpcParamsForm>
+  <FinTabOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTabOpcParams</ClassName>
+    <ClassProps>UsarTabOp4</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinTabOpcParamsForm>
+  <FinTabOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTabOpcParams</ClassName>
+    <ClassProps>ObrigTabOp3ExtratoBase</ClassProps>
+    <Conteudo xsi:type="xs:unsignedByte" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinTabOpcParamsForm>
+  <FinTabOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTabOpcParams</ClassName>
+    <ClassProps>ObrigTabOp3Base</ClassProps>
+    <Conteudo xsi:type="xs:unsignedByte" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinTabOpcParamsForm>
+  <FinTabOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTabOpcParams</ClassName>
+    <ClassProps>MascaraTabOp3</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FinTabOpcParamsForm>
+  <FinTabOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTabOpcParams</ClassName>
+    <ClassProps>NomeTabOp3</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FinTabOpcParamsForm>
+  <FinTabOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTabOpcParams</ClassName>
+    <ClassProps>UsarTabOp3</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinTabOpcParamsForm>
+  <FinTabOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTabOpcParams</ClassName>
+    <ClassProps>ObrigTabOp2ExtratoBase</ClassProps>
+    <Conteudo xsi:type="xs:unsignedByte" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinTabOpcParamsForm>
+  <FinTabOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTabOpcParams</ClassName>
+    <ClassProps>ObrigTabOp2Base</ClassProps>
+    <Conteudo xsi:type="xs:unsignedByte" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinTabOpcParamsForm>
+  <FinTabOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTabOpcParams</ClassName>
+    <ClassProps>MascaraTabOp2</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">#</Conteudo>
+  </FinTabOpcParamsForm>
+  <FinTabOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTabOpcParams</ClassName>
+    <ClassProps>NomeTabOp2</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">REALIZADO POSITIVO OU NEGATIVO</Conteudo>
+  </FinTabOpcParamsForm>
+  <FinTabOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTabOpcParams</ClassName>
+    <ClassProps>UsarTabOp2</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </FinTabOpcParamsForm>
+  <FinTabOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTabOpcParams</ClassName>
+    <ClassProps>ObrigTabOp1ExtratoBase</ClassProps>
+    <Conteudo xsi:type="xs:unsignedByte" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinTabOpcParamsForm>
+  <FinTabOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTabOpcParams</ClassName>
+    <ClassProps>ObrigTabOp1Base</ClassProps>
+    <Conteudo xsi:type="xs:unsignedByte" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinTabOpcParamsForm>
+  <FinTabOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTabOpcParams</ClassName>
+    <ClassProps>MascaraTabOp1</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">###</Conteudo>
+  </FinTabOpcParamsForm>
+  <FinTabOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTabOpcParams</ClassName>
+    <ClassProps>NomeTabOp1</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">AVL</Conteudo>
+  </FinTabOpcParamsForm>
+  <FinTabOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTabOpcParams</ClassName>
+    <ClassProps>UsarTabOp1</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinTabOpcParamsForm>
+  <FinCalendParamsForm>
+    <ClassName>RM.Fin.Parametros.FinGeraisParams</ClassName>
+    <ClassProps>ConsiderarSabadoDiaUtil</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinCalendParamsForm>
+  <FinCalendParamsForm>
+    <ClassName>RM.Fin.Parametros.FinGeraisParams</ClassName>
+    <ClassProps>CodCalendOficial</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FinCalendParamsForm>
+  <FinGeraisParamsForm>
+    <ClassName>RM.Fin.Parametros.FinGeraisParams</ClassName>
+    <ClassProps>NumCasasDecimais</ClassProps>
+    <Conteudo xsi:type="xs:unsignedByte" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">2</Conteudo>
+  </FinGeraisParamsForm>
+  <FinCFOParamsForm>
+    <ClassName>RM.Fin.Parametros.FinCFOParams</ClassName>
+    <ClassProps>UsarDadosHistoricoAlteracaoLancamentoExtratoCliFor</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinCFOParamsForm>
+  <FinCFOParamsForm>
+    <ClassName>RM.Fin.Parametros.FinCFOParams</ClassName>
+    <ClassProps>CodCliForAutomaticoIntegracaoProtheusAtiva</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinCFOParamsForm>
+  <FinCFOParamsForm>
+    <ClassName>RM.Fin.Parametros.FinCFOParams</ClassName>
+    <ClassProps>UsarDadosBancariosGlobalCliFor</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinCFOParamsForm>
+  <FinCFOParamsForm>
+    <ClassName>RM.Fin.Parametros.FinCFOParams</ClassName>
+    <ClassProps>PermiteCNPJCliForGlobRepColDist</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinCFOParamsForm>
+  <FinCFOParamsForm>
+    <ClassName>RM.Fin.Parametros.FinCFOParams</ClassName>
+    <ClassProps>PermiteNomeContatoIgual</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinCFOParamsForm>
+  <FinCFOParamsForm>
+    <ClassName>RM.Fin.Parametros.FinCFOParams</ClassName>
+    <ClassProps>UsarCodCfoSequencial</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </FinCFOParamsForm>
+  <FinCFOParamsForm>
+    <ClassName>RM.Fin.Parametros.FinCFOParams</ClassName>
+    <ClassProps>PermiteSomenteUmCNPJRepetidoAtivo</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinCFOParamsForm>
+  <FinCFOParamsForm>
+    <ClassName>RM.Fin.Parametros.FinCFOParams</ClassName>
+    <ClassProps>CNPJObrigatorio</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </FinCFOParamsForm>
+  <FinCFOParamsForm>
+    <ClassName>RM.Fin.Parametros.FinCFOParams</ClassName>
+    <ClassProps>CNPJOitoDigitosUnicos</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinCFOParamsForm>
+  <FinCFOParamsForm>
+    <ClassName>RM.Fin.Parametros.FinCFOParams</ClassName>
+    <ClassProps>CNPJUnico</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </FinCFOParamsForm>
+  <FinCFOParamsForm>
+    <ClassName>RM.Fin.Parametros.FinCFOParams</ClassName>
+    <ClassProps>PermiteCEInoCNPJ</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </FinCFOParamsForm>
+  <FinCFOParamsForm>
+    <ClassName>RM.Fin.Parametros.FinCFOParams</ClassName>
+    <ClassProps>CPFRepetidoProdRuralIEDif</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinCFOParamsForm>
+  <FinCFOParamsForm>
+    <ClassName>RM.Fin.Parametros.FinCFOParams</ClassName>
+    <ClassProps>CPFUnico</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </FinCFOParamsForm>
+  <FinCFOParamsForm>
+    <ClassName>RM.Fin.Parametros.FinCFOParams</ClassName>
+    <ClassProps>CPFObrigatorio</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </FinCFOParamsForm>
+  <FinCFOParamsForm>
+    <ClassName>RM.Fin.Parametros.FinCFOParams</ClassName>
+    <ClassProps>DefaultCfoGlobal</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinCFOParamsForm>
+  <FinCFOParamsForm>
+    <ClassName>RM.Fin.Parametros.FinCFOParams</ClassName>
+    <ClassProps>TCFObrigatorio</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinCFOParamsForm>
+  <FinCFOParamsForm>
+    <ClassName>RM.Fin.Parametros.FinCFOParams</ClassName>
+    <ClassProps>EstadoObrigatorio</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinCFOParamsForm>
+  <FinCFOParamsForm>
+    <ClassName>RM.Fin.Parametros.FinCFOParams</ClassName>
+    <ClassProps>MascaraCliFor</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">###########</Conteudo>
+  </FinCFOParamsForm>
+  <FinCFOParamsForm>
+    <ClassName>RM.Fin.Parametros.FinCFOParams</ClassName>
+    <ClassProps>PermiteGlobais</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinCFOParamsForm>
+  <FinCFOOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinCFOParams</ClassName>
+    <ClassProps>NomeDataCliFor3</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FinCFOOpcParamsForm>
+  <FinCFOOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinCFOParams</ClassName>
+    <ClassProps>UsarDataCliFor3</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinCFOOpcParamsForm>
+  <FinCFOOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinCFOParams</ClassName>
+    <ClassProps>NomeDataCliFor2</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FinCFOOpcParamsForm>
+  <FinCFOOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinCFOParams</ClassName>
+    <ClassProps>UsarDataCliFor2</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinCFOOpcParamsForm>
+  <FinCFOOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinCFOParams</ClassName>
+    <ClassProps>NomeDataCliFor1</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FinCFOOpcParamsForm>
+  <FinCFOOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinCFOParams</ClassName>
+    <ClassProps>UsarDataCliFor1</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinCFOOpcParamsForm>
+  <FinCFOOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinCFOParams</ClassName>
+    <ClassProps>NomeValorCliFor3</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FinCFOOpcParamsForm>
+  <FinCFOOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinCFOParams</ClassName>
+    <ClassProps>UsarValorCliFor3</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinCFOOpcParamsForm>
+  <FinCFOOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinCFOParams</ClassName>
+    <ClassProps>NomeValorCliFor2</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FinCFOOpcParamsForm>
+  <FinCFOOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinCFOParams</ClassName>
+    <ClassProps>UsarValorCliFor2</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinCFOOpcParamsForm>
+  <FinCFOOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinCFOParams</ClassName>
+    <ClassProps>NomeValorCliFor1</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FinCFOOpcParamsForm>
+  <FinCFOOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinCFOParams</ClassName>
+    <ClassProps>UsarValorCliFor1</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinCFOOpcParamsForm>
+  <FinCFOOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinCFOParams</ClassName>
+    <ClassProps>NomeAlfaCliFor3</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FinCFOOpcParamsForm>
+  <FinCFOOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinCFOParams</ClassName>
+    <ClassProps>UsarAlfaCliFor3</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinCFOOpcParamsForm>
+  <FinCFOOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinCFOParams</ClassName>
+    <ClassProps>NomeAlfaCliFor2</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FinCFOOpcParamsForm>
+  <FinCFOOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinCFOParams</ClassName>
+    <ClassProps>UsarAlfaCliFor2</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinCFOOpcParamsForm>
+  <FinCFOOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinCFOParams</ClassName>
+    <ClassProps>NomeAlfaCliFor1</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FinCFOOpcParamsForm>
+  <FinCFOOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinCFOParams</ClassName>
+    <ClassProps>UsarAlfaCliFor1</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinCFOOpcParamsForm>
+  <FinLancamentoParamsForm>
+    <ClassName>RM.Fin.Parametros.FinLancamentoParams</ClassName>
+    <ClassProps>BloquearAlterDesbloqBaixa</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinLancamentoParamsForm>
+  <FinLancamentoParamsForm>
+    <ClassName>RM.Fin.Parametros.FinLancamentoParams</ClassName>
+    <ClassProps>UsarBloqueioBase</ClassProps>
+    <Conteudo xsi:type="xs:unsignedByte" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinLancamentoParamsForm>
+  <FinLancamentoParamsForm>
+    <ClassName>RM.Fin.Parametros.FinLancamentoParams</ClassName>
+    <ClassProps>VrMinimoBloqueio</ClassProps>
+    <Conteudo xsi:type="xs:decimal" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinLancamentoParamsForm>
+  <FinLancamentoParamsForm>
+    <ClassName>RM.Fin.Parametros.FinLancamentoParams</ClassName>
+    <ClassProps>DesbloqueioSupervisorDif</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinLancamentoParamsForm>
+  <FinLancamentoParamsForm>
+    <ClassName>RM.Fin.Parametros.FinLancamentoParams</ClassName>
+    <ClassProps>ObrigUsarRatDepBase</ClassProps>
+    <Conteudo xsi:type="xs:unsignedByte" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinLancamentoParamsForm>
+  <FinLancamentoParamsForm>
+    <ClassName>RM.Fin.Parametros.FinLancamentoParams</ClassName>
+    <ClassProps>TipoRateioCCuNatBase</ClassProps>
+    <Conteudo xsi:type="xs:unsignedByte" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">3</Conteudo>
+  </FinLancamentoParamsForm>
+  <FinLancamentoParamsForm>
+    <ClassName>RM.Fin.Parametros.FinLancamentoParams</ClassName>
+    <ClassProps>ObrigUsarRatCCuBase</ClassProps>
+    <Conteudo xsi:type="xs:unsignedByte" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinLancamentoParamsForm>
+  <FinDataOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinDataOpcParams</ClassName>
+    <ClassProps>NaoCopiarDataOpcNoAcordo</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinDataOpcParamsForm>
+  <FinDataOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinDataOpcParams</ClassName>
+    <ClassProps>ConsisteDatasOpcionais</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinDataOpcParamsForm>
+  <FinDataOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinDataOpcParams</ClassName>
+    <ClassProps>DefaultDataOp5Base</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinDataOpcParamsForm>
+  <FinDataOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinDataOpcParams</ClassName>
+    <ClassProps>NomeDataOp5</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FinDataOpcParamsForm>
+  <FinDataOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinDataOpcParams</ClassName>
+    <ClassProps>UsarDataOp5</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinDataOpcParamsForm>
+  <FinDataOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinDataOpcParams</ClassName>
+    <ClassProps>DefaultDataOp4Base</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinDataOpcParamsForm>
+  <FinDataOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinDataOpcParams</ClassName>
+    <ClassProps>NomeDataOp4</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FinDataOpcParamsForm>
+  <FinDataOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinDataOpcParams</ClassName>
+    <ClassProps>UsarDataOp4</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinDataOpcParamsForm>
+  <FinDataOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinDataOpcParams</ClassName>
+    <ClassProps>DefaultDataOp3Base</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinDataOpcParamsForm>
+  <FinDataOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinDataOpcParams</ClassName>
+    <ClassProps>NomeDataOp3</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FinDataOpcParamsForm>
+  <FinDataOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinDataOpcParams</ClassName>
+    <ClassProps>UsarDataOp3</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinDataOpcParamsForm>
+  <FinDataOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinDataOpcParams</ClassName>
+    <ClassProps>DefaultDataOp2Base</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinDataOpcParamsForm>
+  <FinDataOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinDataOpcParams</ClassName>
+    <ClassProps>NomeDataOp2</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FinDataOpcParamsForm>
+  <FinDataOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinDataOpcParams</ClassName>
+    <ClassProps>UsarDataOp2</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinDataOpcParamsForm>
+  <FinDataOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinDataOpcParams</ClassName>
+    <ClassProps>DefaultDataOp1Base</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinDataOpcParamsForm>
+  <FinDataOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinDataOpcParams</ClassName>
+    <ClassProps>NomeDataOp1</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">ARRECADAÇÃO</Conteudo>
+  </FinDataOpcParamsForm>
+  <FinDataOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinDataOpcParams</ClassName>
+    <ClassProps>UsarDataOp1</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </FinDataOpcParamsForm>
+  <FinAlfaOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinAlfaOpcParams</ClassName>
+    <ClassProps>NaoCopiarAlfaOpcNoAcordo</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinAlfaOpcParamsForm>
+  <FinAlfaOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinAlfaOpcParams</ClassName>
+    <ClassProps>ConsisteCamposAlfas</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinAlfaOpcParamsForm>
+  <FinAlfaOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinAlfaOpcParams</ClassName>
+    <ClassProps>NomeCampoAlfaOp3</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FinAlfaOpcParamsForm>
+  <FinAlfaOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinAlfaOpcParams</ClassName>
+    <ClassProps>UsarCampoAlfaOp3</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinAlfaOpcParamsForm>
+  <FinAlfaOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinAlfaOpcParams</ClassName>
+    <ClassProps>NomeCampoAlfaOp2</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FinAlfaOpcParamsForm>
+  <FinAlfaOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinAlfaOpcParams</ClassName>
+    <ClassProps>UsarCampoAlfaOp2</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinAlfaOpcParamsForm>
+  <FinAlfaOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinAlfaOpcParams</ClassName>
+    <ClassProps>NomeCampoAlfaOp1</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FinAlfaOpcParamsForm>
+  <FinAlfaOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinAlfaOpcParams</ClassName>
+    <ClassProps>UsarCampoAlfaOp1</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinAlfaOpcParamsForm>
+  <FinValorOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinValorOpcParams</ClassName>
+    <ClassProps>NaoEnviaVOpAcaoNadaItmBx</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinValorOpcParamsForm>
+  <FinValorOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinValorOpcParams</ClassName>
+    <ClassProps>ValorOp1CompoeAVP</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinValorOpcParamsForm>
+  <FinValorOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinValorOpcParams</ClassName>
+    <ClassProps>ValorOp1CompoeExtratoCliFor</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinValorOpcParamsForm>
+  <FinValorOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinValorOpcParams</ClassName>
+    <ClassProps>ValorOp1ConsisteIPTECodBarras</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinValorOpcParamsForm>
+  <FinValorOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinValorOpcParams</ClassName>
+    <ClassProps>DefaultValorOp1</ClassProps>
+    <Conteudo xsi:type="xs:decimal" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinValorOpcParamsForm>
+  <FinValorOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinValorOpcParams</ClassName>
+    <ClassProps>AcaoValorOp1Base</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinValorOpcParamsForm>
+  <FinValorOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinValorOpcParams</ClassName>
+    <ClassProps>NomeValorOp1</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">REC. ARRECA.REAL.</Conteudo>
+  </FinValorOpcParamsForm>
+  <FinValorOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinValorOpcParams</ClassName>
+    <ClassProps>UsarValorOp1</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </FinValorOpcParamsForm>
+  <FinValorOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinValorOpcParams</ClassName>
+    <ClassProps>ValorOp2CompoeAVP</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinValorOpcParamsForm>
+  <FinValorOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinValorOpcParams</ClassName>
+    <ClassProps>ValorOp2CompoeExtratoCliFor</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinValorOpcParamsForm>
+  <FinValorOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinValorOpcParams</ClassName>
+    <ClassProps>ValorOp2ConsisteIPTECodBarras</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinValorOpcParamsForm>
+  <FinValorOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinValorOpcParams</ClassName>
+    <ClassProps>DefaultValorOp2</ClassProps>
+    <Conteudo xsi:type="xs:decimal" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinValorOpcParamsForm>
+  <FinValorOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinValorOpcParams</ClassName>
+    <ClassProps>AcaoValorOp2Base</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinValorOpcParamsForm>
+  <FinValorOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinValorOpcParams</ClassName>
+    <ClassProps>NomeValorOp2</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">DESP. ARRECA. REAL.</Conteudo>
+  </FinValorOpcParamsForm>
+  <FinValorOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinValorOpcParams</ClassName>
+    <ClassProps>UsarValorOp2</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </FinValorOpcParamsForm>
+  <FinValorOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinValorOpcParams</ClassName>
+    <ClassProps>ValorOp3CompoeAVP</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinValorOpcParamsForm>
+  <FinValorOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinValorOpcParams</ClassName>
+    <ClassProps>ValorOp3CompoeExtratoCliFor</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinValorOpcParamsForm>
+  <FinValorOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinValorOpcParams</ClassName>
+    <ClassProps>ValorOp3ConsisteIPTECodBarras</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinValorOpcParamsForm>
+  <FinValorOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinValorOpcParams</ClassName>
+    <ClassProps>DefaultValorOp3</ClassProps>
+    <Conteudo xsi:type="xs:decimal" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinValorOpcParamsForm>
+  <FinValorOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinValorOpcParams</ClassName>
+    <ClassProps>AcaoValorOp3Base</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">4</Conteudo>
+  </FinValorOpcParamsForm>
+  <FinValorOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinValorOpcParams</ClassName>
+    <ClassProps>NomeValorOp3</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">REC. MAIOR-ARREC.</Conteudo>
+  </FinValorOpcParamsForm>
+  <FinValorOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinValorOpcParams</ClassName>
+    <ClassProps>UsarValorOp3</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </FinValorOpcParamsForm>
+  <FinValorOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinValorOpcParams</ClassName>
+    <ClassProps>ComplAcaoValorOp3</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinValorOpcParamsForm>
+  <FinValorOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinValorOpcParams</ClassName>
+    <ClassProps>ValorOp4CompoeAVP</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinValorOpcParamsForm>
+  <FinValorOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinValorOpcParams</ClassName>
+    <ClassProps>DefaultValorOp4</ClassProps>
+    <Conteudo xsi:type="xs:decimal" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinValorOpcParamsForm>
+  <FinValorOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinValorOpcParams</ClassName>
+    <ClassProps>ValorOp4CompoeExtratoCliFor</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinValorOpcParamsForm>
+  <FinValorOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinValorOpcParams</ClassName>
+    <ClassProps>ValorOp4ConsisteIPTECodBarras</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinValorOpcParamsForm>
+  <FinValorOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinValorOpcParams</ClassName>
+    <ClassProps>AcaoValorOp4Base</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">6</Conteudo>
+  </FinValorOpcParamsForm>
+  <FinValorOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinValorOpcParams</ClassName>
+    <ClassProps>NomeValorOp4</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">REC. MENOR- ARREC.</Conteudo>
+  </FinValorOpcParamsForm>
+  <FinValorOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinValorOpcParams</ClassName>
+    <ClassProps>UsarValorOp4</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </FinValorOpcParamsForm>
+  <FinValorOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinValorOpcParams</ClassName>
+    <ClassProps>ComplAcaoValorOp4</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinValorOpcParamsForm>
+  <FinValorOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinValorOpcParams</ClassName>
+    <ClassProps>ValorOp5CompoeAVP</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinValorOpcParamsForm>
+  <FinValorOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinValorOpcParams</ClassName>
+    <ClassProps>ValorOp5CompoeExtratoCliFor</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinValorOpcParamsForm>
+  <FinValorOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinValorOpcParams</ClassName>
+    <ClassProps>ValorOp5ConsisteIPTECodBarras</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinValorOpcParamsForm>
+  <FinValorOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinValorOpcParams</ClassName>
+    <ClassProps>DefaultValorOp5</ClassProps>
+    <Conteudo xsi:type="xs:decimal" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinValorOpcParamsForm>
+  <FinValorOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinValorOpcParams</ClassName>
+    <ClassProps>AcaoValorOp5Base</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinValorOpcParamsForm>
+  <FinValorOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinValorOpcParams</ClassName>
+    <ClassProps>NomeValorOp5</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FinValorOpcParamsForm>
+  <FinValorOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinValorOpcParams</ClassName>
+    <ClassProps>UsarValorOp5</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinValorOpcParamsForm>
+  <FinValorOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinValorOpcParams</ClassName>
+    <ClassProps>ValorOp6CompoeAVP</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinValorOpcParamsForm>
+  <FinValorOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinValorOpcParams</ClassName>
+    <ClassProps>ValorOp6CompoeExtratoCliFor</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinValorOpcParamsForm>
+  <FinValorOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinValorOpcParams</ClassName>
+    <ClassProps>ValorOp6ConsisteIPTECodBarras</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinValorOpcParamsForm>
+  <FinValorOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinValorOpcParams</ClassName>
+    <ClassProps>DefaultValorOp6</ClassProps>
+    <Conteudo xsi:type="xs:decimal" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinValorOpcParamsForm>
+  <FinValorOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinValorOpcParams</ClassName>
+    <ClassProps>AcaoValorOp6Base</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinValorOpcParamsForm>
+  <FinValorOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinValorOpcParams</ClassName>
+    <ClassProps>NomeValorOp6</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FinValorOpcParamsForm>
+  <FinValorOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinValorOpcParams</ClassName>
+    <ClassProps>UsarValorOp6</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinValorOpcParamsForm>
+  <FinValorOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinValorOpcParams</ClassName>
+    <ClassProps>ValorOp7CompoeAVP</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinValorOpcParamsForm>
+  <FinValorOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinValorOpcParams</ClassName>
+    <ClassProps>ValorOp7CompoeExtratoCliFor</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinValorOpcParamsForm>
+  <FinValorOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinValorOpcParams</ClassName>
+    <ClassProps>ValorOp7ConsisteIPTECodBarras</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinValorOpcParamsForm>
+  <FinValorOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinValorOpcParams</ClassName>
+    <ClassProps>DefaultValorOp7</ClassProps>
+    <Conteudo xsi:type="xs:decimal" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinValorOpcParamsForm>
+  <FinValorOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinValorOpcParams</ClassName>
+    <ClassProps>AcaoValorOp7Base</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinValorOpcParamsForm>
+  <FinValorOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinValorOpcParams</ClassName>
+    <ClassProps>NomeValorOp7</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FinValorOpcParamsForm>
+  <FinValorOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinValorOpcParams</ClassName>
+    <ClassProps>UsarValorOp7</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinValorOpcParamsForm>
+  <FinValorOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinValorOpcParams</ClassName>
+    <ClassProps>ValorOp8CompoeAVP</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinValorOpcParamsForm>
+  <FinValorOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinValorOpcParams</ClassName>
+    <ClassProps>ValorOp8CompoeExtratoCliFor</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinValorOpcParamsForm>
+  <FinValorOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinValorOpcParams</ClassName>
+    <ClassProps>ValorOp8ConsisteIPTECodBarras</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinValorOpcParamsForm>
+  <FinValorOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinValorOpcParams</ClassName>
+    <ClassProps>DefaultValorOp8</ClassProps>
+    <Conteudo xsi:type="xs:decimal" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinValorOpcParamsForm>
+  <FinValorOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinValorOpcParams</ClassName>
+    <ClassProps>AcaoValorOp8Base</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinValorOpcParamsForm>
+  <FinValorOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinValorOpcParams</ClassName>
+    <ClassProps>NomeValorOp8</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FinValorOpcParamsForm>
+  <FinValorOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinValorOpcParams</ClassName>
+    <ClassProps>UsarValorOp8</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinValorOpcParamsForm>
+  <FinValorOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinValorOpcParams</ClassName>
+    <ClassProps>DefFormulaValorOp1</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FinValorOpcParamsForm>
+  <FinValorOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinValorOpcParams</ClassName>
+    <ClassProps>DefFormulaValorOp2</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FinValorOpcParamsForm>
+  <FinValorOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinValorOpcParams</ClassName>
+    <ClassProps>DefFormulaValorOp3</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FinValorOpcParamsForm>
+  <FinValorOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinValorOpcParams</ClassName>
+    <ClassProps>DefFormulaValorOp4</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FinValorOpcParamsForm>
+  <FinValorOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinValorOpcParams</ClassName>
+    <ClassProps>DefFormulaValorOp5</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FinValorOpcParamsForm>
+  <FinValorOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinValorOpcParams</ClassName>
+    <ClassProps>DefFormulaValorOp6</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FinValorOpcParamsForm>
+  <FinValorOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinValorOpcParams</ClassName>
+    <ClassProps>DefFormulaValorOp7</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FinValorOpcParamsForm>
+  <FinValorOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinValorOpcParams</ClassName>
+    <ClassProps>DefFormulaValorOp8</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FinValorOpcParamsForm>
+  <FinLanInclusaoParamsForm>
+    <ClassName>RM.Fin.Parametros.FinLancamentoParams</ClassName>
+    <ClassProps>NumCasasDecimaisPerc</ClassProps>
+    <Conteudo xsi:type="xs:unsignedByte" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">2</Conteudo>
+  </FinLanInclusaoParamsForm>
+  <FinLanInclusaoParamsForm>
+    <ClassName>RM.Fin.Parametros.FinLancamentoParams</ClassName>
+    <ClassProps>TamSegundoNumero</ClassProps>
+    <Conteudo xsi:type="xs:unsignedByte" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">8</Conteudo>
+  </FinLanInclusaoParamsForm>
+  <FinLanInclusaoParamsForm>
+    <ClassName>RM.Fin.Parametros.FinLancamentoParams</ClassName>
+    <ClassProps>TamNumeroDocumento</ClassProps>
+    <Conteudo xsi:type="xs:unsignedByte" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">16</Conteudo>
+  </FinLanInclusaoParamsForm>
+  <FinLanInclusaoParamsForm>
+    <ClassName>RM.Fin.Parametros.FinLancamentoParams</ClassName>
+    <ClassProps>PermiteLancamentosComMesmoNumero</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinLanInclusaoParamsForm>
+  <FinLanInclusaoParamsForm>
+    <ClassName>RM.Fin.Parametros.FinLancamentoParams</ClassName>
+    <ClassProps>NaoAtualizarDataUltimaMovimentacaoCliFor</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinLanInclusaoParamsForm>
+  <FinLanInclusaoParamsForm>
+    <ClassName>RM.Fin.Parametros.FinLancamentoParams</ClassName>
+    <ClassProps>PermiteAlterarForaPeriodoEmissao</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinLanInclusaoParamsForm>
+  <FinLanInclusaoParamsForm>
+    <ClassName>RM.Fin.Parametros.FinLancamentoParams</ClassName>
+    <ClassProps>OrigemDefaultTabOpBase</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinLanInclusaoParamsForm>
+  <FinLanInclusaoParamsForm>
+    <ClassName>RM.Fin.Parametros.FinLancamentoParams</ClassName>
+    <ClassProps>DefaultValorMulta</ClassProps>
+    <Conteudo xsi:type="xs:decimal" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinLanInclusaoParamsForm>
+  <FinLanInclusaoParamsForm>
+    <ClassName>RM.Fin.Parametros.FinLancamentoParams</ClassName>
+    <ClassProps>CalcularVrLiquidoAutomatico</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">2</Conteudo>
+  </FinLanInclusaoParamsForm>
+  <FinLanInclusaoParamsForm>
+    <ClassName>RM.Fin.Parametros.FinLancamentoParams</ClassName>
+    <ClassProps>FiltraCliForNaturezaLan</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinLanInclusaoParamsForm>
+  <FinLanInclusaoParamsForm>
+    <ClassName>RM.Fin.Parametros.FinLancamentoParams</ClassName>
+    <ClassProps>PermiteVenctoMenorDtSistema</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </FinLanInclusaoParamsForm>
+  <FinLanInclusaoParamsForm>
+    <ClassName>RM.Fin.Parametros.FinLancamentoParams</ClassName>
+    <ClassProps>PermiteVenctoMenorEmissao</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </FinLanInclusaoParamsForm>
+  <FinLanInclusaoParamsForm>
+    <ClassName>RM.Fin.Parametros.FinLancamentoParams</ClassName>
+    <ClassProps>ContaCaixaObrigatorio</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinLanInclusaoParamsForm>
+  <FinLanInclusaoParamsForm>
+    <ClassName>RM.Fin.Parametros.FinLancamentoParams</ClassName>
+    <ClassProps>MascaraTipoDoc</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">###</Conteudo>
+  </FinLanInclusaoParamsForm>
+  <FinLanInclusaoParamsForm>
+    <ClassName>RM.Fin.Parametros.FinLancamentoParams</ClassName>
+    <ClassProps>PermiteLanZeradoContabil</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinLanInclusaoParamsForm>
+  <FinLanInclusaoParamsForm>
+    <ClassName>RM.Fin.Parametros.FinLancamentoParams</ClassName>
+    <ClassProps>PermiteLanZeradoAContabilizar</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinLanInclusaoParamsForm>
+  <FinLanInclusaoParamsForm>
+    <ClassName>RM.Fin.Parametros.FinLancamentoParams</ClassName>
+    <ClassProps>PermiteLanZeradoBaixaContabil</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinLanInclusaoParamsForm>
+  <FinLanInclusaoParamsForm>
+    <ClassName>RM.Fin.Parametros.FinLancamentoParams</ClassName>
+    <ClassProps>PermiteLanZeradoNaoContabil</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinLanInclusaoParamsForm>
+  <FinLanInclusaoParamsForm>
+    <ClassName>RM.Fin.Parametros.FinLancamentoParams</ClassName>
+    <ClassProps>DefFormulaCapitalizacao</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FinLanInclusaoParamsForm>
+  <FinLanInclusaoParamsForm>
+    <ClassName>RM.Fin.Parametros.FinLancamentoParams</ClassName>
+    <ClassProps>DefFormulaMulta</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">FRMMULTA</Conteudo>
+  </FinLanInclusaoParamsForm>
+  <FinLanInclusaoParamsForm>
+    <ClassName>RM.Fin.Parametros.FinLancamentoParams</ClassName>
+    <ClassProps>DefFormulaJuros</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">FRMJUROS</Conteudo>
+  </FinLanInclusaoParamsForm>
+  <FinLanInclusaoParamsForm>
+    <ClassName>RM.Fin.Parametros.FinLancamentoParams</ClassName>
+    <ClassProps>DefFormulaDesconto</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FinLanInclusaoParamsForm>
+  <FinLanInclusaoPagarParamsForm>
+    <ClassName>RM.Fin.Parametros.FinLancamentoParams</ClassName>
+    <ClassProps>ConsisteIPTECodBarras</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinLanInclusaoPagarParamsForm>
+  <FinLanInclusaoPagarParamsForm>
+    <ClassName>RM.Fin.Parametros.FinLancamentoParams</ClassName>
+    <ClassProps>PreencheZerosEsqLanPag</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinLanInclusaoPagarParamsForm>
+  <FinLanInclusaoPagarParamsForm>
+    <ClassName>RM.Fin.Parametros.FinLancamentoParams</ClassName>
+    <ClassProps>DataFinalEmissaoPag</ClassProps>
+    <Conteudo xsi:type="xs:dateTime" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">2100-12-31T00:00:00</Conteudo>
+  </FinLanInclusaoPagarParamsForm>
+  <FinLanInclusaoPagarParamsForm>
+    <ClassName>RM.Fin.Parametros.FinLancamentoParams</ClassName>
+    <ClassProps>DataInicialEmissaoPag</ClassProps>
+    <Conteudo xsi:type="xs:dateTime" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">2026-12-01T00:00:00</Conteudo>
+  </FinLanInclusaoPagarParamsForm>
+  <FinLanInclusaoPagarParamsForm>
+    <ClassName>RM.Fin.Parametros.FinLancamentoParams</ClassName>
+    <ClassProps>NumDiasDtVenctoPagar</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinLanInclusaoPagarParamsForm>
+  <FinLanInclusaoPagarParamsForm>
+    <ClassName>RM.Fin.Parametros.FinLancamentoParams</ClassName>
+    <ClassProps>ConsisteDtVenctoPagar</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinLanInclusaoPagarParamsForm>
+  <FinLanInclusaoPagarParamsForm>
+    <ClassName>RM.Fin.Parametros.FinLancamentoParams</ClassName>
+    <ClassProps>AlterarLanRemetidosPagar</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinLanInclusaoPagarParamsForm>
+  <FinLanInclusaoPagarParamsForm>
+    <ClassName>RM.Fin.Parametros.FinLancamentoParams</ClassName>
+    <ClassProps>AceitaPrevFimSemPagarBase</ClassProps>
+    <Conteudo xsi:type="xs:short" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">2</Conteudo>
+  </FinLanInclusaoPagarParamsForm>
+  <FinLanInclusaoPagarParamsForm>
+    <ClassName>RM.Fin.Parametros.FinLancamentoParams</ClassName>
+    <ClassProps>AceitaVencFimSemPagarBase</ClassProps>
+    <Conteudo xsi:type="xs:unsignedByte" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">2</Conteudo>
+  </FinLanInclusaoPagarParamsForm>
+  <FinLanInclusaoPagarParamsForm>
+    <ClassName>RM.Fin.Parametros.FinLancamentoParams</ClassName>
+    <ClassProps>IncluiBloqueadoBaixaPagar</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinLanInclusaoPagarParamsForm>
+  <FinLanAlteracaoParamsForm>
+    <ClassName>RM.Fin.Parametros.FinLancamentoParams</ClassName>
+    <ClassProps>HabilitaBloqueiosLanGeradoLabore</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinLanAlteracaoParamsForm>
+  <FinLanCliForParamsForm>
+    <ClassName>RM.Fin.Parametros.FinLanCliForParams</ClassName>
+    <ClassProps>DiasVencidos</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinLanCliForParamsForm>
+  <FinLanCliForParamsForm>
+    <ClassName>RM.Fin.Parametros.FinLanCliForParams</ClassName>
+    <ClassProps>LiberaBloqueioCliForPorSenha</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinLanCliForParamsForm>
+  <FinLanCliForParamsForm>
+    <ClassName>RM.Fin.Parametros.FinLanCliForParams</ClassName>
+    <ClassProps>BloquearCliForVencidos</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinLanCliForParamsForm>
+  <FinLanCliForParamsForm>
+    <ClassName>RM.Fin.Parametros.FinLanCliForParams</ClassName>
+    <ClassProps>ControlarCliForVencidosBase</ClassProps>
+    <Conteudo xsi:type="xs:unsignedByte" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinLanCliForParamsForm>
+  <FinCancelInclusaoParamsForm>
+    <ClassName>RM.Fin.Parametros.FinLancamentoParams</ClassName>
+    <ClassProps>DefaultHistCancelLan</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">[HIS]
+</Conteudo>
+  </FinCancelInclusaoParamsForm>
+  <FinContabilParamsForm>
+    <ClassName>RM.Fin.Parametros.FinContabilParams</ClassName>
+    <ClassProps>CopiarNumContSemAlfa</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinContabilParamsForm>
+  <FinContabilParamsForm>
+    <ClassName>RM.Fin.Parametros.FinContabilParams</ClassName>
+    <ClassProps>TabelaDefaultEventoBase</ClassProps>
+    <Conteudo xsi:type="xs:unsignedByte" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">6</Conteudo>
+  </FinContabilParamsForm>
+  <FinContabilParamsForm>
+    <ClassName>RM.Fin.Parametros.FinContabilParams</ClassName>
+    <ClassProps>TabOpVendorBase</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinContabilParamsForm>
+  <FinContabilLanParamsForm>
+    <ClassName>RM.Fin.Parametros.FinContabilParams</ClassName>
+    <ClassProps>RegerarContabilizacao</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </FinContabilLanParamsForm>
+  <FinContabilLanParamsForm>
+    <ClassName>RM.Fin.Parametros.FinContabilParams</ClassName>
+    <ClassProps>PermiteContabVrMenorFatoGerador</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinContabilLanParamsForm>
+  <FinContabilLanParamsForm>
+    <ClassName>RM.Fin.Parametros.FinContabilParams</ClassName>
+    <ClassProps>CCuDefaultRat</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinContabilLanParamsForm>
+  <FinContabilLanParamsForm>
+    <ClassName>RM.Fin.Parametros.FinContabilParams</ClassName>
+    <ClassProps>UsarDadosLanCont</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </FinContabilLanParamsForm>
+  <FinContabilLanParamsForm>
+    <ClassName>RM.Fin.Parametros.FinContabilParams</ClassName>
+    <ClassProps>RatCCuPriorEvCont</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </FinContabilLanParamsForm>
+  <FinContabilLanIncParamsForm>
+    <ClassName>RM.Fin.Parametros.FinContabilParams</ClassName>
+    <ClassProps>DefNumContabInclusaoBase</ClassProps>
+    <Conteudo xsi:type="xs:unsignedByte" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinContabilLanIncParamsForm>
+  <FinContabilLanIncParamsForm>
+    <ClassName>RM.Fin.Parametros.FinContabilParams</ClassName>
+    <ClassProps>DefaultContabilLanBase</ClassProps>
+    <Conteudo xsi:type="xs:unsignedByte" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">2</Conteudo>
+  </FinContabilLanIncParamsForm>
+  <FinContabilLanIncParamsForm>
+    <ClassName>RM.Fin.Parametros.FinContabilParams</ClassName>
+    <ClassProps>PermiteDtIncContAntDtEmissLan</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </FinContabilLanIncParamsForm>
+  <FinContabilLanIncPagarParamsForm>
+    <ClassName>RM.Fin.Parametros.FinContabilParams</ClassName>
+    <ClassProps>DataContabInclusaoPagarBase</ClassProps>
+    <Conteudo xsi:type="xs:unsignedByte" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">1</Conteudo>
+  </FinContabilLanIncPagarParamsForm>
+  <FinContabilLanIncCancelParamsForm>
+    <ClassName>RM.Fin.Parametros.FinContabilParams</ClassName>
+    <ClassProps>DataEstornoInclusaoBase</ClassProps>
+    <Conteudo xsi:type="xs:unsignedByte" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">1</Conteudo>
+  </FinContabilLanIncCancelParamsForm>
+  <FinLanIntegracaoFiscalParamsForm>
+    <ClassName>RM.Fin.Parametros.FinLanIntegracaoFiscalParams</ClassName>
+    <ClassProps>BuscaFaturaLancamentoTributoPeloLiber</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </FinLanIntegracaoFiscalParamsForm>
+  <MovGeralNatOrcamentoParamsForm>
+    <ClassName>RM.Mov.Parametros.MovGeralNatOrcamentoParams</ClassName>
+    <ClassProps>UtilizaTbNatOrcamentoFin</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </MovGeralNatOrcamentoParamsForm>
+  <MovGeralNatOrcamentoParamsForm>
+    <ClassName>RM.Mov.Parametros.MovGeralNatOrcamentoParams</ClassName>
+    <ClassProps>PermiteGlobaisNatOrcamentaria</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </MovGeralNatOrcamentoParamsForm>
+  <MovGeralNatOrcamentoParamsForm>
+    <ClassName>RM.Mov.Parametros.MovGeralNatOrcamentoParams</ClassName>
+    <ClassProps>MascaraNatOrcamentaria</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">#.#.##.##.##.###</Conteudo>
+  </MovGeralNatOrcamentoParamsForm>
+  <FinIntLaboreParamsForm>
+    <ClassName>RM.Fin.Parametros.FinIntLaboreParams</ClassName>
+    <ClassProps>ValorOpISSPagtoAutonomo</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FinIntLaboreParamsForm>
+  <FinAprovacaoLancamentoPagarParamsForm>
+    <ClassName>RM.Fin.Parametros.FinAprovacaoLancamentoPagarParams</ClassName>
+    <ClassProps>ValorMaximoAlteracaoSemReaprovacao</ClassProps>
+    <Conteudo xsi:type="xs:decimal" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinAprovacaoLancamentoPagarParamsForm>
+  <FinAprovacaoLancamentoPagarParamsForm>
+    <ClassName>RM.Fin.Parametros.FinAprovacaoLancamentoPagarParams</ClassName>
+    <ClassProps>UtilizaControleAprovacaoLancamentoPagar</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinAprovacaoLancamentoPagarParamsForm>
+  <FinAprovacaoLancamentoPagarParamsForm>
+    <ClassName>RM.Fin.Parametros.FinAprovacaoLancamentoPagarParams</ClassName>
+    <ClassProps>ProcessoFluigControleAprovacaoLancamentoPagar</ClassProps>
+  </FinAprovacaoLancamentoPagarParamsForm>
+  <FinIRRFParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>ControlaIRRFResidenteOuDomiciliadoNoExterior</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinIRRFParamsForm>
+  <FinIRRFParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>ValMinimoIRRF</ClassProps>
+    <Conteudo xsi:type="xs:decimal" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">10.00</Conteudo>
+  </FinIRRFParamsForm>
+  <FinIRRFParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>DefaultHistIRRF</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">IRRF a pagar referente a Lançamento [NUM] do Fornecedor [RAZ]
+</Conteudo>
+  </FinIRRFParamsForm>
+  <FinIRRFParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>GerarNumDocIRRFSequencial</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinIRRFParamsForm>
+  <FinIRRFParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>OrigemDefOpcIRRFBase</ClassProps>
+    <Conteudo xsi:type="xs:unsignedByte" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">2</Conteudo>
+  </FinIRRFParamsForm>
+  <FinIRRFParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>BuscarOpcIRRFLanSeCfoVazio</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinIRRFParamsForm>
+  <FinIRRFParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>GerarIRRFAutomaticamente</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </FinIRRFParamsForm>
+  <FinIRRFPFParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>LimiteIsencaoIRRFPFLei15270</ClassProps>
+    <Conteudo xsi:type="xs:decimal" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">50000</Conteudo>
+  </FinIRRFPFParamsForm>
+  <FinIRRFPFParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>CalculaValorIrpfLancamentoFaturado</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinIRRFPFParamsForm>
+  <FinIRRFPFParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>DataGeracaoIRRFPFBaseContab</ClassProps>
+    <Conteudo xsi:type="xs:unsignedByte" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinIRRFPFParamsForm>
+  <FinIRRFPFParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>DataGeracaoIRRFPFBase</ClassProps>
+    <Conteudo xsi:type="xs:unsignedByte" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">1</Conteudo>
+  </FinIRRFPFParamsForm>
+  <FinIRRFPFParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>FormulaAcrescValorBaseIRRFPF</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FinIRRFPFParamsForm>
+  <FinIRRFPFParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>CodTdoIRRFPF</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">042</Conteudo>
+  </FinIRRFPFParamsForm>
+  <FinIRRFPFParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>CodCfoIRRFPF</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">00000033287</Conteudo>
+  </FinIRRFPFParamsForm>
+  <FinIRRFPJParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>GerarIRRFPJPorDocumento</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinIRRFPJParamsForm>
+  <FinIRRFPJParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>DataGeracaoIRRFPJBaseContab</ClassProps>
+    <Conteudo xsi:type="xs:unsignedByte" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinIRRFPJParamsForm>
+  <FinIRRFPJParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>ArredondaValorIRRFPJ</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </FinIRRFPJParamsForm>
+  <FinIRRFPJParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>DataGeracaoIRRFPJBase</ClassProps>
+    <Conteudo xsi:type="xs:unsignedByte" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">1</Conteudo>
+  </FinIRRFPJParamsForm>
+  <FinIRRFPJParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>CodTdoIRRFPJ</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">079</Conteudo>
+  </FinIRRFPJParamsForm>
+  <FinIRRFPJParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>CodCfoIRRFPJ</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">00000033287</Conteudo>
+  </FinIRRFPJParamsForm>
+  <FinINSSParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>CalcularINSSSemLcto</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinINSSParamsForm>
+  <FinINSSParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>ConsisteCIAutonomoLancINSS</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinINSSParamsForm>
+  <FinINSSParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>BuscarOpcINSSLanSeCfoVazio</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </FinINSSParamsForm>
+  <FinINSSParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>EntidadeBeneficente</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinINSSParamsForm>
+  <FinINSSParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>ArredondaValorINSS</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </FinINSSParamsForm>
+  <FinINSSParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>GerarNumDocINSSSequencial</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </FinINSSParamsForm>
+  <FinINSSParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>ValorMinimoINSS</ClassProps>
+    <Conteudo xsi:type="xs:decimal" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">10.00</Conteudo>
+  </FinINSSParamsForm>
+  <FinINSSParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>DefaultHistINSS</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">GPS</Conteudo>
+  </FinINSSParamsForm>
+  <FinINSSParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>DataGeracaoINSSBase</ClassProps>
+    <Conteudo xsi:type="xs:unsignedByte" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">1</Conteudo>
+  </FinINSSParamsForm>
+  <FinINSSParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>OrigemDefOpcINSSEmpregadoBase</ClassProps>
+    <Conteudo xsi:type="xs:unsignedByte" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">1</Conteudo>
+  </FinINSSParamsForm>
+  <FinINSSParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>GerarINSSAutomaticamente</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </FinINSSParamsForm>
+  <FinINSSParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>PercentINSSEmpregador</ClassProps>
+    <Conteudo xsi:type="xs:decimal" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">20</Conteudo>
+  </FinINSSParamsForm>
+  <FinINSSParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>OrigemDefOpcINSSEmpregadorBase</ClassProps>
+    <Conteudo xsi:type="xs:unsignedByte" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">1</Conteudo>
+  </FinINSSParamsForm>
+  <FinINSSParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>CodCfoINSS</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">00000033290</Conteudo>
+  </FinINSSParamsForm>
+  <FinINSSParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>CodTdoINSSEmpregado</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">041</Conteudo>
+  </FinINSSParamsForm>
+  <FinINSSParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>CodTdoINSSEmpregador</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">040</Conteudo>
+  </FinINSSParamsForm>
+  <FinLanInclusaoReceberParamsForm>
+    <ClassName>RM.Fin.Parametros.FinLancamentoParams</ClassName>
+    <ClassProps>NumDiasDtVenctoReceber</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinLanInclusaoReceberParamsForm>
+  <FinLanInclusaoReceberParamsForm>
+    <ClassName>RM.Fin.Parametros.FinLancamentoParams</ClassName>
+    <ClassProps>NumeroDocumentoBoletoBase</ClassProps>
+    <Conteudo xsi:type="xs:short" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinLanInclusaoReceberParamsForm>
+  <FinLanInclusaoReceberParamsForm>
+    <ClassName>RM.Fin.Parametros.FinLancamentoParams</ClassName>
+    <ClassProps>PermitirBoletoParcial</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinLanInclusaoReceberParamsForm>
+  <FinLanInclusaoReceberParamsForm>
+    <ClassName>RM.Fin.Parametros.FinLancamentoParams</ClassName>
+    <ClassProps>PreencheZerosEsqLanRec</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinLanInclusaoReceberParamsForm>
+  <FinLanInclusaoReceberParamsForm>
+    <ClassName>RM.Fin.Parametros.FinLancamentoParams</ClassName>
+    <ClassProps>PermitirInclusaoBoletoComNossoNumeroDoLancto</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinLanInclusaoReceberParamsForm>
+  <FinLanInclusaoReceberParamsForm>
+    <ClassName>RM.Fin.Parametros.FinLancamentoParams</ClassName>
+    <ClassProps>DataFinalEmissaoRec</ClassProps>
+    <Conteudo xsi:type="xs:dateTime" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">1899-12-30T00:00:00</Conteudo>
+  </FinLanInclusaoReceberParamsForm>
+  <FinLanInclusaoReceberParamsForm>
+    <ClassName>RM.Fin.Parametros.FinLancamentoParams</ClassName>
+    <ClassProps>DataInicialEmissaoRec</ClassProps>
+    <Conteudo xsi:type="xs:dateTime" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">1899-12-30T00:00:00</Conteudo>
+  </FinLanInclusaoReceberParamsForm>
+  <FinLanInclusaoReceberParamsForm>
+    <ClassName>RM.Fin.Parametros.FinLancamentoParams</ClassName>
+    <ClassProps>ConsisteDtVenctoReceber</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinLanInclusaoReceberParamsForm>
+  <FinLanInclusaoReceberParamsForm>
+    <ClassName>RM.Fin.Parametros.FinLancamentoParams</ClassName>
+    <ClassProps>AlterarLanRemetidosReceber</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinLanInclusaoReceberParamsForm>
+  <FinLanInclusaoReceberParamsForm>
+    <ClassName>RM.Fin.Parametros.FinLancamentoParams</ClassName>
+    <ClassProps>AceitaPrevFimSemReceberBase</ClassProps>
+    <Conteudo xsi:type="xs:short" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinLanInclusaoReceberParamsForm>
+  <FinLanInclusaoReceberParamsForm>
+    <ClassName>RM.Fin.Parametros.FinLancamentoParams</ClassName>
+    <ClassProps>AceitaVencFimSemReceberBase</ClassProps>
+    <Conteudo xsi:type="xs:unsignedByte" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinLanInclusaoReceberParamsForm>
+  <FinLanInclusaoReceberParamsForm>
+    <ClassName>RM.Fin.Parametros.FinLancamentoParams</ClassName>
+    <ClassProps>IncluiBloqueadoBaixaReceber</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinLanInclusaoReceberParamsForm>
+  <FinLanClienteParamsForm>
+    <ClassName>RM.Fin.Parametros.FinLanCliForParams</ClassName>
+    <ClassProps>DiasAtraso</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinLanClienteParamsForm>
+  <FinLanClienteParamsForm>
+    <ClassName>RM.Fin.Parametros.FinLanCliForParams</ClassName>
+    <ClassProps>BloquearCliForAtraso</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinLanClienteParamsForm>
+  <FinLanClienteParamsForm>
+    <ClassName>RM.Fin.Parametros.FinLanCliForParams</ClassName>
+    <ClassProps>ControlarAtraso</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinLanClienteParamsForm>
+  <FinLanClienteParamsForm>
+    <ClassName>RM.Fin.Parametros.FinLanCliForParams</ClassName>
+    <ClassProps>DesconsideraLanPagLimCred</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinLanClienteParamsForm>
+  <FinLanClienteParamsForm>
+    <ClassName>RM.Fin.Parametros.FinLanCliForParams</ClassName>
+    <ClassProps>BloquearLimiteCliente</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </FinLanClienteParamsForm>
+  <FinContabilLanIncReceberParamsForm>
+    <ClassName>RM.Fin.Parametros.FinContabilParams</ClassName>
+    <ClassProps>DataContabInclusaoReceberBase</ClassProps>
+    <Conteudo xsi:type="xs:unsignedByte" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">1</Conteudo>
+  </FinContabilLanIncReceberParamsForm>
+  <FinIRRFPJRecParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>ValMinimoIRRFPJReceber</ClassProps>
+    <Conteudo xsi:type="xs:decimal" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinIRRFPJRecParamsForm>
+  <FinIRRFPJRecParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>ReterIRRFPJReceber</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinIRRFPJRecParamsForm>
+  <FinIRRFPJRecParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>DataGeracaoIRRFPJBaseContabReceber</ClassProps>
+    <Conteudo xsi:type="xs:unsignedByte" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinIRRFPJRecParamsForm>
+  <FinIRRFPJRecParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>ArredondaValorIRRFPJReceber</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinIRRFPJRecParamsForm>
+  <FinIRRFPJRecParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTributoParams</ClassName>
+    <ClassProps>DataGeracaoIRRFPJBaseReceber</ClassProps>
+    <Conteudo xsi:type="xs:unsignedByte" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">1</Conteudo>
+  </FinIRRFPJRecParamsForm>
+  <EstGeralPrdParamsForm>
+    <ClassName>RM.Est.Parametros.EstProdutoParams</ClassName>
+    <ClassProps>MascaraHierarquiaProd</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </EstGeralPrdParamsForm>
+  <EstGeralPrdParamsForm>
+    <ClassName>RM.Est.Parametros.EstProdutoParams</ClassName>
+    <ClassProps>MascCodProd</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">##########</Conteudo>
+  </EstGeralPrdParamsForm>
+  <EstGeralPrdParamsForm>
+    <ClassName>RM.Est.Parametros.EstProdutoParams</ClassName>
+    <ClassProps>UsarCampoComplementarVisao</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </EstGeralPrdParamsForm>
+  <EstGeralPrdParamsForm>
+    <ClassName>RM.Est.Parametros.EstProdutoParams</ClassName>
+    <ClassProps>UsarResponsavelProduto</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </EstGeralPrdParamsForm>
+  <EstGeralPrdParamsForm>
+    <ClassName>RM.Est.Parametros.EstProdutoParams</ClassName>
+    <ClassProps>NaoAlterarCodigoPrd</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </EstGeralPrdParamsForm>
+  <EstGeralPrdParamsForm>
+    <ClassName>RM.Est.Parametros.EstProdutoParams</ClassName>
+    <ClassProps>CompletaUltimoNivelCodPrd</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </EstGeralPrdParamsForm>
+  <EstGeralPrdParamsForm>
+    <ClassName>RM.Est.Parametros.EstProdutoParams</ClassName>
+    <ClassProps>CodAuxiliarUnicoPrd</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </EstGeralPrdParamsForm>
+  <EstGeralPrdParamsForm>
+    <ClassName>RM.Est.Parametros.EstProdutoParams</ClassName>
+    <ClassProps>NomeTabelaProd</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">Produto/Serviços</Conteudo>
+  </EstGeralPrdParamsForm>
+  <EstGeralPrdParamsForm>
+    <ClassName>RM.Est.Parametros.EstProdutoParams</ClassName>
+    <ClassProps>LimiteDescProduto</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </EstGeralPrdParamsForm>
+  <EstGeralPrdParamsForm>
+    <ClassName>RM.Est.Parametros.EstProdutoParams</ClassName>
+    <ClassProps>DescricaoPrdComLimite</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </EstGeralPrdParamsForm>
+  <EstGeralPrdParamsForm>
+    <ClassName>RM.Est.Parametros.EstProdutoParams</ClassName>
+    <ClassProps>CampoDescreveProduto</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">D</Conteudo>
+  </EstGeralPrdParamsForm>
+  <EstGeralPrdParamsForm>
+    <ClassName>RM.Est.Parametros.EstProdutoParams</ClassName>
+    <ClassProps>CodUnidadeProd</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">UN</Conteudo>
+  </EstGeralPrdParamsForm>
+  <EstGeralPrdParamsForm>
+    <ClassName>RM.Est.Parametros.EstProdutoParams</ClassName>
+    <ClassProps>NumSeqCodigoReduzido</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </EstGeralPrdParamsForm>
+  <EstGeralPrdParamsForm>
+    <ClassName>RM.Est.Parametros.EstProdutoParams</ClassName>
+    <ClassProps>TipoHistorico</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </EstGeralPrdParamsForm>
+  <EstGeralPrdParamsForm>
+    <ClassName>RM.Est.Parametros.EstProdutoParams</ClassName>
+    <ClassProps>MascCodReduzProd</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">#####</Conteudo>
+  </EstGeralPrdParamsForm>
+  <EstGeralPrdParamsForm>
+    <ClassName>RM.Est.Parametros.EstProdutoParams</ClassName>
+    <ClassProps>UsaCodReduzProd</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">1</Conteudo>
+  </EstGeralPrdParamsForm>
+  <EstGeralPrdParamsForm>
+    <ClassName>RM.Est.Parametros.EstProdutoParams</ClassName>
+    <ClassProps>CopiaCodReduzCodPrincipal</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </EstGeralPrdParamsForm>
+  <EstGeralPrdParamsForm>
+    <ClassName>RM.Est.Parametros.EstProdutoParams</ClassName>
+    <ClassProps>TabClassifAgrupaProdutos</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </EstGeralPrdParamsForm>
+  <EstGeralPrdParamsForm>
+    <ClassName>RM.Est.Parametros.EstProdutoParams</ClassName>
+    <ClassProps>UsaContaTrabalhoProduto</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </EstGeralPrdParamsForm>
+  <EstGeralPrdParamsForm>
+    <ClassName>RM.Est.Parametros.EstProdutoParams</ClassName>
+    <ClassProps>CadastrarCaracteristicasFisicas</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </EstGeralPrdParamsForm>
+  <EstGeralPrdParamsForm>
+    <ClassName>RM.Est.Parametros.EstProdutoParams</ClassName>
+    <ClassProps>CadastraCliForProduto</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </EstGeralPrdParamsForm>
+  <EstGeralPrdParamsForm>
+    <ClassName>RM.Est.Parametros.EstProdutoParams</ClassName>
+    <ClassProps>UsaProdutoSimilar</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </EstGeralPrdParamsForm>
+  <EstGeralPrdParamsForm>
+    <ClassName>RM.Est.Parametros.EstProdutoParams</ClassName>
+    <ClassProps>UsaPrdComposto</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </EstGeralPrdParamsForm>
+  <EstGeralPrdParamsForm>
+    <ClassName>RM.Est.Parametros.EstProdutoParams</ClassName>
+    <ClassProps>UsaDecimalNoProduto</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </EstGeralPrdParamsForm>
+  <EstGeralPrdParamsForm>
+    <ClassName>RM.Est.Parametros.EstProdutoParams</ClassName>
+    <ClassProps>UsaDadosFiscaisProduto</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </EstGeralPrdParamsForm>
+  <EstGeralClassificacaoParamsForm>
+    <ClassName>RM.Est.Parametros.EstGeralClassificacaoParams</ClassName>
+    <ClassProps>TabClassPrdCfo</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </EstGeralClassificacaoParamsForm>
+  <EstGeralClassificacaoParamsForm>
+    <ClassName>RM.Est.Parametros.EstGeralClassificacaoParams</ClassName>
+    <ClassProps>UsarMascaraTabOpcional</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </EstGeralClassificacaoParamsForm>
+  <EstGeralClassificacaoParamsForm>
+    <ClassName>RM.Est.Parametros.EstGeralClassificacaoParams</ClassName>
+    <ClassProps>UsaTabEstoque5</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </EstGeralClassificacaoParamsForm>
+  <EstGeralClassificacaoParamsForm>
+    <ClassName>RM.Est.Parametros.EstGeralClassificacaoParams</ClassName>
+    <ClassProps>MascTabEstoque5</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </EstGeralClassificacaoParamsForm>
+  <EstGeralClassificacaoParamsForm>
+    <ClassName>RM.Est.Parametros.EstGeralClassificacaoParams</ClassName>
+    <ClassProps>NomeTabEstoque5</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </EstGeralClassificacaoParamsForm>
+  <EstGeralClassificacaoParamsForm>
+    <ClassName>RM.Est.Parametros.EstGeralClassificacaoParams</ClassName>
+    <ClassProps>UsaTabEstoque3</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </EstGeralClassificacaoParamsForm>
+  <EstGeralClassificacaoParamsForm>
+    <ClassName>RM.Est.Parametros.EstGeralClassificacaoParams</ClassName>
+    <ClassProps>MascTabEstoque3</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">####</Conteudo>
+  </EstGeralClassificacaoParamsForm>
+  <EstGeralClassificacaoParamsForm>
+    <ClassName>RM.Est.Parametros.EstGeralClassificacaoParams</ClassName>
+    <ClassProps>NomeTabEstoque3</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">Status</Conteudo>
+  </EstGeralClassificacaoParamsForm>
+  <EstGeralClassificacaoParamsForm>
+    <ClassName>RM.Est.Parametros.EstGeralClassificacaoParams</ClassName>
+    <ClassProps>UsaTabEstoque4</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </EstGeralClassificacaoParamsForm>
+  <EstGeralClassificacaoParamsForm>
+    <ClassName>RM.Est.Parametros.EstGeralClassificacaoParams</ClassName>
+    <ClassProps>MascTabEstoque4</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </EstGeralClassificacaoParamsForm>
+  <EstGeralClassificacaoParamsForm>
+    <ClassName>RM.Est.Parametros.EstGeralClassificacaoParams</ClassName>
+    <ClassProps>NomeTabEstoque4</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </EstGeralClassificacaoParamsForm>
+  <EstGeralClassificacaoParamsForm>
+    <ClassName>RM.Est.Parametros.EstGeralClassificacaoParams</ClassName>
+    <ClassProps>UsaTabEstoque2</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </EstGeralClassificacaoParamsForm>
+  <EstGeralClassificacaoParamsForm>
+    <ClassName>RM.Est.Parametros.EstGeralClassificacaoParams</ClassName>
+    <ClassProps>MascTabEstoque2</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">####</Conteudo>
+  </EstGeralClassificacaoParamsForm>
+  <EstGeralClassificacaoParamsForm>
+    <ClassName>RM.Est.Parametros.EstGeralClassificacaoParams</ClassName>
+    <ClassProps>NomeTabEstoque2</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">Classe</Conteudo>
+  </EstGeralClassificacaoParamsForm>
+  <EstGeralClassificacaoParamsForm>
+    <ClassName>RM.Est.Parametros.EstGeralClassificacaoParams</ClassName>
+    <ClassProps>UsaTabEstoque1</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">7</Conteudo>
+  </EstGeralClassificacaoParamsForm>
+  <EstGeralClassificacaoParamsForm>
+    <ClassName>RM.Est.Parametros.EstGeralClassificacaoParams</ClassName>
+    <ClassProps>MascTabEstoque1</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">####</Conteudo>
+  </EstGeralClassificacaoParamsForm>
+  <EstGeralClassificacaoParamsForm>
+    <ClassName>RM.Est.Parametros.EstGeralClassificacaoParams</ClassName>
+    <ClassProps>NomeTabEstoque1</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">Tipo</Conteudo>
+  </EstGeralClassificacaoParamsForm>
+  <MovGeralParamsForm>
+    <ClassName>RM.Mov.Parametros.MovGeralParams</ClassName>
+    <ClassProps>NumDeCcusto</ClassProps>
+    <Conteudo xsi:type="xs:short" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">2</Conteudo>
+  </MovGeralParamsForm>
+  <MovGeralParamsForm>
+    <ClassName>RM.Mov.Parametros.MovGeralParams</ClassName>
+    <ClassProps>NumDecPeso</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">2</Conteudo>
+  </MovGeralParamsForm>
+  <MovGeralParamsForm>
+    <ClassName>RM.Mov.Parametros.MovGeralParams</ClassName>
+    <ClassProps>NumDecTributos</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">2</Conteudo>
+  </MovGeralParamsForm>
+  <MovGeralParamsForm>
+    <ClassName>RM.Mov.Parametros.MovGeralParams</ClassName>
+    <ClassProps>NumDecValores</ClassProps>
+    <Conteudo xsi:type="xs:short" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">2</Conteudo>
+  </MovGeralParamsForm>
+  <MovGeralParamsForm>
+    <ClassName>RM.Mov.Parametros.MovGeralParams</ClassName>
+    <ClassProps>NumDecSaldo</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">2</Conteudo>
+  </MovGeralParamsForm>
+  <MovGeralParamsForm>
+    <ClassName>RM.Mov.Parametros.MovGeralParams</ClassName>
+    <ClassProps>MaxlinhasFiltroMov</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">1000</Conteudo>
+  </MovGeralParamsForm>
+  <MovGeralParamsForm>
+    <ClassName>RM.Mov.Parametros.MovGeralParams</ClassName>
+    <ClassProps>DefaultCasasDecUnd</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </MovGeralParamsForm>
+  <MovGeralParamsForm>
+    <ClassName>RM.Mov.Parametros.MovGeralParams</ClassName>
+    <ClassProps>DataFimMov</ClassProps>
+    <Conteudo xsi:type="xs:dateTime" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">2100-12-31T00:00:00</Conteudo>
+  </MovGeralParamsForm>
+  <MovGeralParamsForm>
+    <ClassName>RM.Mov.Parametros.MovGeralParams</ClassName>
+    <ClassProps>DataInicioMov</ClassProps>
+    <Conteudo xsi:type="xs:dateTime" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">2019-12-31T00:00:00</Conteudo>
+  </MovGeralParamsForm>
+  <MovGeralParamsForm>
+    <ClassName>RM.Mov.Parametros.MovGeralParams</ClassName>
+    <ClassProps>ArredOuTrunca</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">A</Conteudo>
+  </MovGeralParamsForm>
+  <MovGeralParamsForm>
+    <ClassName>RM.Mov.Parametros.MovGeralParams</ClassName>
+    <ClassProps>AgrupaCfoDifFaturar</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </MovGeralParamsForm>
+  <MovGeralParamsForm>
+    <ClassName>RM.Mov.Parametros.MovGeralParams</ClassName>
+    <ClassProps>FluigIdEmpresa</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </MovGeralParamsForm>
+  <MovGeralParamsForm>
+    <ClassName>RM.Mov.Parametros.MovGeralParams</ClassName>
+    <ClassProps>UsarIAParaAuxiliarCadastros</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </MovGeralParamsForm>
+  <MovGeralParamsForm>
+    <ClassName>RM.Mov.Parametros.MovGeralParams</ClassName>
+    <ClassProps>UsaUsuarioCancelamentoWfFluig</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </MovGeralParamsForm>
+  <MovGeralParamsForm>
+    <ClassName>RM.Mov.Parametros.MovGeralParams</ClassName>
+    <ClassProps>UsuarioCancelamentoWfFluig</ClassProps>
+  </MovGeralParamsForm>
+  <MovGeralParamsForm>
+    <ClassName>RM.Mov.Parametros.MovGeralParams</ClassName>
+    <ClassProps>TaxaMensalJuros</ClassProps>
+    <Conteudo xsi:type="xs:decimal" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0.0000</Conteudo>
+  </MovGeralParamsForm>
+  <MovGeralParamsForm>
+    <ClassName>RM.Mov.Parametros.MovGeralParams</ClassName>
+    <ClassProps>SobreporValComDefault</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </MovGeralParamsForm>
+  <MovGeralParamsForm>
+    <ClassName>RM.Mov.Parametros.MovGeralParams</ClassName>
+    <ClassProps>RemetenteEmail</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">U</Conteudo>
+  </MovGeralParamsForm>
+  <MovGeralParamsForm>
+    <ClassName>RM.Mov.Parametros.MovGeralParams</ClassName>
+    <ClassProps>PermiteVizualTab</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">1</Conteudo>
+  </MovGeralParamsForm>
+  <PatParGeraisBens>
+    <ClassName>RM.Pat.Parametros.PatParamClass</ClassName>
+    <ClassProps>quantZeroEsquerda</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </PatParGeraisBens>
+  <PatParGeraisBens>
+    <ClassName>RM.Pat.Parametros.PatParamClass</ClassName>
+    <ClassProps>restringirVlrMinimo</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </PatParGeraisBens>
+  <PatParGeraisBens>
+    <ClassName>RM.Pat.Parametros.PatParamClass</ClassName>
+    <ClassProps>vlrMinimo</ClassProps>
+    <Conteudo xsi:type="xs:decimal" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">1200.00</Conteudo>
+  </PatParGeraisBens>
+  <PatParGeraisBens>
+    <ClassName>RM.Pat.Parametros.PatParamClass</ClassName>
+    <ClassProps>valorMinimo</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </PatParGeraisBens>
+  <PatParGeraisBens>
+    <ClassName>RM.Pat.Parametros.PatParamClass</ClassName>
+    <ClassProps>DepreciaInativo</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </PatParGeraisBens>
+  <PatParGeraisBens>
+    <ClassName>RM.Pat.Parametros.PatParamClass</ClassName>
+    <ClassProps>patrimIgualCod</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </PatParGeraisBens>
+  <PatParGeraisBens>
+    <ClassName>RM.Pat.Parametros.PatParamClass</ClassName>
+    <ClassProps>codBarraIgualPatrim</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </PatParGeraisBens>
+  <PatParGeraisBens>
+    <ClassName>RM.Pat.Parametros.PatParamClass</ClassName>
+    <ClassProps>naoIncluirBemTituloInativo</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </PatParGeraisBens>
+  <PatParGeraisBens>
+    <ClassName>RM.Pat.Parametros.PatParamClass</ClassName>
+    <ClassProps>patrimonioUnico</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </PatParGeraisBens>
+  <PatParGeraisBens>
+    <ClassName>RM.Pat.Parametros.PatParamClass</ClassName>
+    <ClassProps>mascaraBem</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">##.##.######</Conteudo>
+  </PatParGeraisBens>
+  <PatParGeraisBens>
+    <ClassName>RM.Pat.Parametros.PatParamClass</ClassName>
+    <ClassProps>colocarZeroEsqPat</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </PatParGeraisBens>
+  <FisIntegTAFParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>SenhaTAF</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FisIntegTAFParamsForm>
+  <FisIntegTAFParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>UsuarioTAF</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FisIntegTAFParamsForm>
+  <FisIntegTAFParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>PortaServidorTAF</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FisIntegTAFParamsForm>
+  <FisIntegTAFParamsForm>
+    <ClassName>RM.Fis.Parametros.FisParams</ClassName>
+    <ClassProps>ServidorTAF</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FisIntegTAFParamsForm>
+</_x0030_3.05>

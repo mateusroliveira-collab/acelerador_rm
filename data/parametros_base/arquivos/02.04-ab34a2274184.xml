@@ -1,0 +1,247 @@
+<?xml version="1.0" standalone="yes"?>
+<_x0030_2.04>
+  <MovGeralOrcamentoParamsForm>
+    <ClassName>RM.Mov.Parametros.MovGeralOrcamentoParams</ClassName>
+    <ClassProps>UsaTbGrupoOrc</ClassProps>
+    <Conteudo xsi:type="xs:int" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </MovGeralOrcamentoParamsForm>
+  <MovGeralOrcamentoParamsForm>
+    <ClassName>RM.Mov.Parametros.MovGeralOrcamentoParams</ClassName>
+    <ClassProps>DescricaoOrcamentoOp2</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">Orçamento 2</Conteudo>
+  </MovGeralOrcamentoParamsForm>
+  <MovGeralOrcamentoParamsForm>
+    <ClassName>RM.Mov.Parametros.MovGeralOrcamentoParams</ClassName>
+    <ClassProps>DescricaoOrcamentoOp1</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">Orçamento 1</Conteudo>
+  </MovGeralOrcamentoParamsForm>
+  <MovGeralOrcamentoParamsForm>
+    <ClassName>RM.Mov.Parametros.MovGeralOrcamentoParams</ClassName>
+    <ClassProps>DescricaoOrcamentoReal</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">Real</Conteudo>
+  </MovGeralOrcamentoParamsForm>
+  <MovGeralOrcamentoParamsForm>
+    <ClassName>RM.Mov.Parametros.MovGeralOrcamentoParams</ClassName>
+    <ClassProps>DescricaoOrcado</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">Orçado</Conteudo>
+  </MovGeralOrcamentoParamsForm>
+  <MovGeralOrcamentoParamsForm>
+    <ClassName>RM.Mov.Parametros.MovGeralOrcamentoParams</ClassName>
+    <ClassProps>ControleOrcamento</ClassProps>
+  </MovGeralOrcamentoParamsForm>
+  <FinControleOrcamentarioParamsForm>
+    <ClassName>RM.Fin.Parametros.FinControleOrcamentarioParams</ClassName>
+    <ClassProps>AcaoContOrcamentarioReceitaExcedido</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">N</Conteudo>
+  </FinControleOrcamentarioParamsForm>
+  <FinControleOrcamentarioParamsForm>
+    <ClassName>RM.Fin.Parametros.FinControleOrcamentarioParams</ClassName>
+    <ClassProps>IntegradoContOrcamentario</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinControleOrcamentarioParamsForm>
+  <FinControleOrcamentarioParamsForm>
+    <ClassName>RM.Fin.Parametros.FinControleOrcamentarioParams</ClassName>
+    <ClassProps>AcaoContOrcamentarioDespesaExcedido</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">B</Conteudo>
+  </FinControleOrcamentarioParamsForm>
+  <FinControleOrcamentarioParamsForm>
+    <ClassName>RM.Fin.Parametros.FinControleOrcamentarioParams</ClassName>
+    <ClassProps>DtDefaultContOrcamentario</ClassProps>
+    <Conteudo xsi:type="xs:short" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinControleOrcamentarioParamsForm>
+  <CtbParCentroCusto>
+    <ClassName>RM.Ctb.Parametros.CtbCCustoParamClass</ClassName>
+    <ClassProps>UsaCodEstruturadoCCustoPorModulo</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParCentroCusto>
+  <CtbParCentroCusto>
+    <ClassName>RM.Ctb.Parametros.CtbCCustoParamClass</ClassName>
+    <ClassProps>MascaraCC</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">##.##.##.##############</Conteudo>
+  </CtbParCentroCusto>
+  <CtbParCentroCusto>
+    <ClassName>RM.Ctb.Parametros.CtbCCustoParamClass</ClassName>
+    <ClassProps>ExibeCCNaoPermiteLcto</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </CtbParCentroCusto>
+  <CtbParCentroCusto>
+    <ClassName>RM.Ctb.Parametros.CtbCCustoParamClass</ClassName>
+    <ClassProps>UsaReduzidoCC</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </CtbParCentroCusto>
+  <FinTabOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTabOpcParams</ClassName>
+    <ClassProps>MostrarTbOpQNPermiteLan</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </FinTabOpcParamsForm>
+  <FinTabOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTabOpcParams</ClassName>
+    <ClassProps>ObrigTabOp5ExtratoBase</ClassProps>
+    <Conteudo xsi:type="xs:unsignedByte" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinTabOpcParamsForm>
+  <FinTabOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTabOpcParams</ClassName>
+    <ClassProps>ObrigTabOp5Base</ClassProps>
+    <Conteudo xsi:type="xs:unsignedByte" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinTabOpcParamsForm>
+  <FinTabOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTabOpcParams</ClassName>
+    <ClassProps>MascaraTabOp5</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FinTabOpcParamsForm>
+  <FinTabOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTabOpcParams</ClassName>
+    <ClassProps>NomeTabOp5</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FinTabOpcParamsForm>
+  <FinTabOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTabOpcParams</ClassName>
+    <ClassProps>UsarTabOp5</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinTabOpcParamsForm>
+  <FinTabOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTabOpcParams</ClassName>
+    <ClassProps>ObrigTabOp4ExtratoBase</ClassProps>
+    <Conteudo xsi:type="xs:unsignedByte" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinTabOpcParamsForm>
+  <FinTabOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTabOpcParams</ClassName>
+    <ClassProps>ObrigTabOp4Base</ClassProps>
+    <Conteudo xsi:type="xs:unsignedByte" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinTabOpcParamsForm>
+  <FinTabOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTabOpcParams</ClassName>
+    <ClassProps>MascaraTabOp4</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FinTabOpcParamsForm>
+  <FinTabOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTabOpcParams</ClassName>
+    <ClassProps>NomeTabOp4</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FinTabOpcParamsForm>
+  <FinTabOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTabOpcParams</ClassName>
+    <ClassProps>UsarTabOp4</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinTabOpcParamsForm>
+  <FinTabOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTabOpcParams</ClassName>
+    <ClassProps>ObrigTabOp3ExtratoBase</ClassProps>
+    <Conteudo xsi:type="xs:unsignedByte" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinTabOpcParamsForm>
+  <FinTabOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTabOpcParams</ClassName>
+    <ClassProps>ObrigTabOp3Base</ClassProps>
+    <Conteudo xsi:type="xs:unsignedByte" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinTabOpcParamsForm>
+  <FinTabOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTabOpcParams</ClassName>
+    <ClassProps>MascaraTabOp3</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FinTabOpcParamsForm>
+  <FinTabOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTabOpcParams</ClassName>
+    <ClassProps>NomeTabOp3</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </FinTabOpcParamsForm>
+  <FinTabOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTabOpcParams</ClassName>
+    <ClassProps>UsarTabOp3</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinTabOpcParamsForm>
+  <FinTabOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTabOpcParams</ClassName>
+    <ClassProps>ObrigTabOp2ExtratoBase</ClassProps>
+    <Conteudo xsi:type="xs:unsignedByte" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinTabOpcParamsForm>
+  <FinTabOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTabOpcParams</ClassName>
+    <ClassProps>ObrigTabOp2Base</ClassProps>
+    <Conteudo xsi:type="xs:unsignedByte" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinTabOpcParamsForm>
+  <FinTabOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTabOpcParams</ClassName>
+    <ClassProps>MascaraTabOp2</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">#</Conteudo>
+  </FinTabOpcParamsForm>
+  <FinTabOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTabOpcParams</ClassName>
+    <ClassProps>NomeTabOp2</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">REALIZADO POSITIVO OU NEGATIVO</Conteudo>
+  </FinTabOpcParamsForm>
+  <FinTabOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTabOpcParams</ClassName>
+    <ClassProps>UsarTabOp2</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">true</Conteudo>
+  </FinTabOpcParamsForm>
+  <FinTabOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTabOpcParams</ClassName>
+    <ClassProps>ObrigTabOp1ExtratoBase</ClassProps>
+    <Conteudo xsi:type="xs:unsignedByte" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinTabOpcParamsForm>
+  <FinTabOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTabOpcParams</ClassName>
+    <ClassProps>ObrigTabOp1Base</ClassProps>
+    <Conteudo xsi:type="xs:unsignedByte" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinTabOpcParamsForm>
+  <FinTabOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTabOpcParams</ClassName>
+    <ClassProps>MascaraTabOp1</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">###</Conteudo>
+  </FinTabOpcParamsForm>
+  <FinTabOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTabOpcParams</ClassName>
+    <ClassProps>NomeTabOp1</ClassProps>
+    <Conteudo xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">AVL</Conteudo>
+  </FinTabOpcParamsForm>
+  <FinTabOpcParamsForm>
+    <ClassName>RM.Fin.Parametros.FinTabOpcParams</ClassName>
+    <ClassProps>UsarTabOp1</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinTabOpcParamsForm>
+  <FinOrcamentoParamsForm>
+    <ClassName>RM.Fin.Parametros.FinOrcamentoParams</ClassName>
+    <ClassProps>TabNivel2Base</ClassProps>
+    <Conteudo xsi:type="xs:unsignedByte" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinOrcamentoParamsForm>
+  <FinOrcamentoParamsForm>
+    <ClassName>RM.Fin.Parametros.FinOrcamentoParams</ClassName>
+    <ClassProps>TabNivel1Base</ClassProps>
+    <Conteudo xsi:type="xs:unsignedByte" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">107</Conteudo>
+  </FinOrcamentoParamsForm>
+  <FinOrcamentoParamsForm>
+    <ClassName>RM.Fin.Parametros.FinOrcamentoParams</ClassName>
+    <ClassProps>NumeroNiveisBase</ClassProps>
+    <Conteudo xsi:type="xs:unsignedByte" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">1</Conteudo>
+  </FinOrcamentoParamsForm>
+  <FinOrcamentoParamsForm>
+    <ClassName>RM.Fin.Parametros.FinOrcamentoParams</ClassName>
+    <ClassProps>AtualizaLanEmOrcMesmaNat</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinOrcamentoParamsForm>
+  <FinOrcamentoParamsForm>
+    <ClassName>RM.Fin.Parametros.FinOrcamentoParams</ClassName>
+    <ClassProps>ConsideraRateio</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinOrcamentoParamsForm>
+  <FinOrcamentoParamsForm>
+    <ClassName>RM.Fin.Parametros.FinOrcamentoParams</ClassName>
+    <ClassProps>OrcamentoHierarquico</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinOrcamentoParamsForm>
+  <FinOrcamentoParamsForm>
+    <ClassName>RM.Fin.Parametros.FinOrcamentoParams</ClassName>
+    <ClassProps>AtualizaAutomaticamente</ClassProps>
+    <Conteudo xsi:type="xs:boolean" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">false</Conteudo>
+  </FinOrcamentoParamsForm>
+  <FinOrcamentoParamsForm>
+    <ClassName>RM.Fin.Parametros.FinOrcamentoParams</ClassName>
+    <ClassProps>AcaoOrcExcedidoBase</ClassProps>
+    <Conteudo xsi:type="xs:unsignedByte" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinOrcamentoParamsForm>
+  <FinOrcamentoParamsForm>
+    <ClassName>RM.Fin.Parametros.FinOrcamentoParams</ClassName>
+    <ClassProps>ModoAtualizacaoBase</ClassProps>
+    <Conteudo xsi:type="xs:short" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">0</Conteudo>
+  </FinOrcamentoParamsForm>
+</_x0030_2.04>

@@ -1,7 +1,7 @@
 # Histórico, decisões e pendências
 
 O que foi construído no Acelerador RM, em que ordem, que decisões foram tomadas (e por quê) e o
-que ainda falta validar. Atualizado em 19/11/2026. Os hashes entre parênteses são commits do Git
+que ainda falta validar. Atualizado em 09/12/2026. Os hashes entre parênteses são commits do Git
 (`git show <hash>` mostra o detalhe).
 
 ## 1. Linha do tempo
@@ -81,9 +81,18 @@ que ainda falta validar. Atualizado em 19/11/2026. Os hashes entre parênteses s
 ### Fase 7 — Parâmetros Gerais e Cadastro de Fórmulas (09/12/2026)
 | Entrega | Commit |
 |---|---|
-| **Parâmetros Gerais**: biblioteca de XMLs de parâmetros (base fixa com 30 arquivos do 04.01 + enviados), resumo por página com tipo e valor, envio de vários arquivos, download de um ou vários (.zip) | (este commit) |
-| **Cadastro de Fórmulas**: leitura do formato `.TotvsFormula` do RM, classificação por código, título e sistema, pesquisa (também no texto), ver fórmula com dependências, download de uma ou várias num arquivo só | (este commit) |
-| Componente comum de arrastar e soltar vários arquivos (`AreaArquivos`) | (este commit) |
+| **Parâmetros Gerais**: biblioteca de XMLs de parâmetros (base fixa com 30 arquivos do 04.01 + enviados), resumo por página com tipo e valor, envio de vários arquivos, download de um ou vários (.zip) | `fb85646` |
+| **Cadastro de Fórmulas**: leitura do formato `.TotvsFormula` do RM, classificação por código, título e sistema, pesquisa (também no texto), ver fórmula com dependências, download de uma ou várias num arquivo só | `fb85646` |
+| Componente comum de arrastar e soltar vários arquivos (`AreaArquivos`) | `fb85646` |
+
+### Fase 8 — Expansão BackOffice: módulos, bibliotecas e interpretadores MIT 041 (09/12/2026)
+| Entrega | Commit |
+|---|---|
+| **Navegação por módulo** (Patrimônio, Fiscal, Financeiro, Contábil, Compras, Estoque, Faturamento): página inicial em grade, página de cada módulo com ferramentas e bibliotecas filtradas, `/api/modulos` com contagens | (este commit) |
+| **Parâmetros Gerais por módulo e categoria**: base fixa com 279 páginas (Financeiro, Fiscal, Patrimônio, Contábil e 04.01) num catálogo, conteúdo repetido guardado uma vez, nome amigável, descrição/categoria/módulos editáveis pelo time, páginas relacionadas destacadas, envio com módulo e categoria | (este commit) |
+| **Fórmulas por módulo**: filtro e contagem por módulo, módulo no envio, descrição editável, aplicação `I` (Patrimonial) | (este commit) |
+| **Dicionário de XMLs** (antigo Buscador): nome amigável, descrição editável, filtro por módulo, contribuição de vários arquivos | (este commit) |
+| **Interpretadores MIT 041 independentes** para Patrimônio, Fiscal, Financeiro e Contábil, montados sobre as MITs de referência de cada módulo: seções esperadas, dados extraídos, escopo, pontos de atenção com trecho e links para os parâmetros relacionados | (este commit) |
 
 ## 2. Decisões
 
@@ -114,7 +123,26 @@ que ainda falta validar. Atualizado em 19/11/2026. Os hashes entre parênteses s
 | 09/12 | Envio de arquivos um por chamada | A Vercel recusa corpo acima de ~4,5 MB | Vários arquivos numa chamada |
 | 09/12 | Base fixa de parâmetros no Git (`data/parametros_base/`), como a de XMLs | Escolha do time: a biblioteca já nasce útil | Começar vazia |
 
+| 09/12 | **Um interpretador por módulo**, sem interpretador genérico; só a leitura do PDF e as conferências de forma (sumário, numeração, escopo) são comuns | Pedido do projeto: cada MIT tem estrutura e regras próprias; um genérico vira uma lista de exceções | Interpretador único configurável |
+| 09/12 | Base fixa de parâmetros num `catalogo.json` + arquivos por conteúdo | Os analistas exportam o sistema inteiro com o nome da tela que queriam mostrar: 279 páginas são só 32 conteúdos diferentes | Um arquivo por página (279 cópias) |
+| 09/12 | Nome/descrição do time numa tabela à parte (`anotacao_biblioteca`), por cima da base fixa | A base fixa vive no Git e não muda pelo site; o time precisa descrever sem deploy | Editar o catálogo pelo site |
+| 09/12 | Fórmulas de referência **não** vão para o Git | Os `.TotvsFormula` exportados trazem o usuário da exportação e o CNPJ do cliente; entram pela tela (banco) | Base fixa de fórmulas no repositório |
+| 09/12 | MITs de referência **não** vão para o Git; testes dos interpretadores com MIT sintética | As MITs trazem dados reais de clientes | Usar trechos reais nos testes |
+| 09/12 | DIRF tratada como extinta (aviso no Fiscal) | Substituída pela EFD-Reinf/eSocial a partir de 2025; MIT que ainda a cita precisa de revisão | Aceitar DIRF sem aviso |
+
 ## 3. Pendências
+
+### Expansão BackOffice (pedidas ao time)
+- **Fórmulas por módulo**: carregar na biblioteca as fórmulas das pastas de cada módulo **pela tela**
+  (Cadastro de Fórmulas, escolhendo o módulo). Não foram para o Git porque trazem usuário e CNPJ.
+- **Cadastro/importação da GUSUARIO (item 7)**: o código atual passa nos testes e no lote fictício;
+  falta a mensagem de erro (ou o arquivo) do caso que falha para reproduzir.
+- **Revisão da MIT 006 (item 8)**: falta receber a MIT 006 e os pontos do Nikson.
+- **Nomes e categorias** dos parâmetros foram revisados automaticamente (acentos, abreviações) e as
+  descrições estão vazias: o time completa pelo botão *Descrever*.
+- **Interpretadores**: calibrados com uma MIT de referência por módulo; testar com outras MITs reais
+  (de outros clientes e analistas) e ajustar falsos positivos. Na Vercel, um PDF grande leva de 2 a
+  9 s (medido localmente); conferir o tempo e o limite da função em produção.
 
 ### Precisa de validação em ambiente real (homologação)
 - **Fórmulas**: importar no RM um `.TotvsFormula` baixado da ferramenta com várias fórmulas de

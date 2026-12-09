@@ -4,15 +4,21 @@ Como usar cada tela do Acelerador RM no dia a dia de uma implantação. Nenhuma 
 cada resultado mostra de onde veio (trecho da MIT, parâmetro do XML, linha e posição do arquivo).
 Quando a ferramenta não tem certeza, ela diz — e a palavra final é sempre sua.
 
+**Navegação por módulo.** A página inicial mostra os módulos do BackOffice (Patrimônio, Fiscal,
+Financeiro, Contábil, Compras, Estoque, Faturamento). Ao abrir um módulo você vê as ferramentas
+dele e as bibliotecas já filtradas (ex.: *Parâmetros do Fiscal*, *Fórmulas do Fiscal*). As
+bibliotecas guardam o filtro no endereço (`?modulo=fiscal`): dá para mandar o link para um colega.
+
 Sumário:
 1. [Hub MIT 41](#1-hub-mit-41)
-2. [Buscador de XML](#2-buscador-de-xml)
+2. [Dicionário de XMLs](#2-dicionário-de-xmls)
 3. [Validador de CNAB e registro online](#3-validador-de-cnab-e-registro-online)
 4. [Cadastro da GUSUARIO](#4-cadastro-da-gusuario)
 5. [Evento Contábil Automático e o conector](#5-evento-contábil-automático-e-o-conector)
 6. [Parâmetros Gerais](#6-parâmetros-gerais)
 7. [Cadastro de Fórmulas](#7-cadastro-de-fórmulas)
-8. [Dúvidas frequentes](#8-dúvidas-frequentes)
+8. [Interpretadores MIT 041 por módulo](#8-interpretadores-mit-041-por-módulo)
+9. [Dúvidas frequentes](#9-dúvidas-frequentes)
 
 ---
 
@@ -31,7 +37,7 @@ Junta o antigo Interpretador e a antiga Análise: o PDF é lido **uma vez** e a 
   aparece como "outra leitura de grupo".
 - **Todos os subprocessos**: a tabela do interpretador, inclusive o que não é movimento, com o
   status da análise ao lado. *Ver ficha e XML-base* pula para o movimento.
-- **Copiar para o Buscador de XML**: o texto `[INICIO_MOVIMENTO]...` que a caixa do Buscador lê.
+- **Copiar para o Dicionário de XMLs**: o texto `[INICIO_MOVIMENTO]...` que a caixa do Dicionário lê.
 - **Exportar** CSV ou relatório Markdown (já com processo relacionado, AS IS, TO BE e GAP).
 
 O índice de subprocessos é lido pela geometria das tabelas do PDF (mais confiável que o texto
@@ -75,9 +81,11 @@ Cuidados:
 
 ---
 
-## 2. Buscador de XML
+## 2. Dicionário de XMLs
 
 **Tela:** `/buscador-xml` · **Base:** ~130 XMLs de tipos de movimento em 6 grupos (1.1 a 4.1).
+Os grupos pertencem aos módulos Compras (1.x), Faturamento (2.x) e Estoque (3.1 e 4.1); o filtro
+de módulo da tela usa essa divisão.
 
 | Grupo | O que é |
 |---|---|
@@ -101,8 +109,11 @@ O que dá para fazer:
   com os sinais que levaram à sugestão. Se escolher outro grupo, a correção é registrada (melhora
   o matcher).
 - **Limpar um XML seu** (avulso): higieniza e devolve na hora, sem salvar nada.
-- **Contribuir com a base**: envia um XML bom para a biblioteca compartilhada (fica no banco).
-  Contribuições podem ser excluídas (exclusão reversível, fica registrada).
+- **Nome amigável e descrição**: cada XML mostra um nome em português legível (o nome técnico
+  continua visível). **Descrever** permite corrigir o nome e escrever para que serve o movimento;
+  vale para todo o time. Apagar o campo volta ao nome automático.
+- **Contribuir com a base**: envia um ou vários XMLs bons para a biblioteca compartilhada (fica
+  no banco). Contribuições podem ser excluídas (exclusão reversível, fica registrada).
 
 Limites da regra de negócio: alguns significados foram **deduzidos** comparando os 132 XMLs da
 biblioteca, não lidos de documentação TOTVS — o nome das classificações (ex.: `04.06.01` =
@@ -376,26 +387,33 @@ aceita a origem do site, só chama as bases abertas com `--rm` e só em `/rmsres
 
 ## 6. Parâmetros Gerais
 
-**Tela:** `/parametros-gerais` · Biblioteca de arquivos de parâmetros gerais exportados pelo RM, com
-a mesma lógica do Buscador de XML: uma base que já vem no site (30 arquivos do sistema **04.01 —
-Gestão de Estoque, Compras e Faturamento**: Definições gerais, Numeração, Preços, Lote, Filial...)
-mais os arquivos que os analistas enviam.
+**Tela:** `/parametros-gerais` · Biblioteca de páginas de parâmetros exportadas pelo RM, organizada
+por **módulo** e **categoria** (como no menu do RM). A base que vem no site tem 279 páginas:
+Financeiro 135, Fiscal 77, Compras/Estoque/Faturamento 30, Patrimônio 21, Contábil 16. Os arquivos
+que os analistas enviam entram junto.
 
-1. **Enviar:** arraste um ou vários XMLs de parâmetros (até 5 MB cada). A tela envia um por vez,
-   mostra o progresso e o resultado de cada um. O arquivo é validado (precisa ter os itens
-   `ClassName`/`ClassProps`/`Conteudo` do RM) e guardado **exatamente como veio**; o mesmo arquivo
-   enviado de novo não duplica.
-2. **Encontrar:** pesquise pelo nome do arquivo (sem acento, palavras em qualquer ordem).
+1. **Encontrar:** escolha o módulo e a categoria nos botões (ex.: Financeiro › Contas a pagar) e/ou
+   pesquise pelo nome (sem acento, palavras em qualquer ordem; acha também na descrição e no código).
+2. **Nome amigável:** cada página aparece com um nome legível (ex.: *Definições gerais*); o nome do
+   arquivo original fica ao lado. Quando o mesmo arquivo serve a várias páginas, a tela avisa.
 3. **Ver parâmetros:** mostra o arquivo página por página do assistente do RM, com nome, tipo
-   (sim/não, número, data, texto) e valor de cada parâmetro. O filtro acha uma página, um parâmetro
-   ou um valor.
-4. **Baixar:** *Baixar* em cada linha, ou marque vários e use **Baixar marcados** (vão num `.zip`).
-   Os marcados continuam valendo quando você muda a pesquisa.
-5. **Excluir:** só para arquivos enviados (a base do site não se exclui). A exclusão é reversível e
-   fica registrada.
+   (sim/não, número, data, texto) e valor de cada parâmetro. A página que corresponde ao nome
+   escolhido vem primeiro e destacada. O filtro acha uma página, um parâmetro ou um valor.
+4. **Descrever:** corrija o nome, a categoria e os módulos, e escreva para que serve a página.
+   Vale para todo o time; apagar um campo volta ao valor original.
+5. **Enviar:** arraste um ou vários XMLs (até 5 MB cada) e informe o módulo e a categoria (se não
+   informar, o módulo sai do código do arquivo: 01 Contábil, 02 Financeiro, 03 Fiscal, 04
+   Compras/Estoque/Faturamento, 05 Patrimônio). O arquivo é validado e guardado **exatamente como
+   veio**; o mesmo arquivo enviado de novo não duplica.
+6. **Baixar:** *Baixar* em cada linha (o arquivo sai com o nome amigável), ou marque vários e use
+   **Baixar marcados** (`.zip`). Os marcados continuam valendo quando você muda a pesquisa.
+7. **Excluir:** só para arquivos enviados (a base do site não se exclui). Reversível e registrada.
 
-> Para a base do site mudar (entrar ou sair arquivo fixo), o arquivo vai para `data/parametros_base/`
-> no Git. Arquivos de cliente: prefira enviar pela tela.
+Os interpretadores MIT 041 (seção 8) apontam, para cada seção da MIT, as páginas de parâmetros
+relacionadas: o link abre esta tela já filtrada.
+
+> A base do site fica em `data/parametros_base/` (`catalogo.json` + `arquivos/`). Para mudá-la, veja
+> [Desenvolvimento](DESENVOLVIMENTO.md). Arquivos de cliente: prefira enviar pela tela.
 
 ---
 
@@ -411,31 +429,72 @@ conferência (`Crc`). A ferramenta guarda cada item **sem alterar nada** e o dev
 arquivo baixado é importado pelo RM.
 
 1. **Enviar:** no RM, exporte as fórmulas pelo cadastro de Fórmulas (uma ou várias num arquivo).
-   Arraste um ou vários `.TotvsFormula` (até 4 MB cada). Cada fórmula do arquivo entra na biblioteca
-   classificada por **código, título e sistema**. A mesma fórmula (mesmo código, título, texto e
+   Escolha o **módulo** (opcional; sem ele, vale o sistema da fórmula) e arraste um ou vários
+   `.TotvsFormula` (até 4 MB cada). Cada fórmula do arquivo entra na biblioteca classificada por
+   **código, título, sistema e módulo**. A mesma fórmula (mesmo código, título, texto e
    dependências) enviada de novo — mesmo de outra exportação — **não duplica**; se o texto mudou, entra
    como outra versão e a lista mostra "N versões".
 2. **Encontrar:** pesquise por código (ex.: `BC.009`) ou título (ex.: `base ipi`), sem acento.
    Marque *procurar também no texto da fórmula* para achar pelo conteúdo (ex.: `TABITEM`). Os botões
-   de sistema filtram por aplicação.
+   de sistema filtram por aplicação e os de módulo, pelo módulo (Patrimônio, Fiscal...).
+   **Descrever** permite escrever para que serve a fórmula e ajustar os módulos (vale para o time).
 3. **Entender:** **Ver fórmula** mostra o sistema, o texto completo, as fórmulas que ela usa e de
    qual arquivo/data veio.
 4. **Baixar:** *Baixar* em cada fórmula (arquivo `CODIGO.TotvsFormula`) ou marque várias e use
    **Baixar marcadas** (um `.TotvsFormula` só, com todas). As dependências vão junto. No RM, importe
    pelo processo de importação do cadastro de Fórmulas.
-5. **Excluir:** reversível e registrada, como no Buscador de XML.
+5. **Excluir:** reversível e registrada, como no Dicionário de XMLs.
 
 | Aplicação | Sistema |
 |---|---|
-| T | Gestão de Estoque, Compras e Faturamento |
+| T | Gestão de Estoque, Compras e Faturamento (módulos Compras, Estoque, Faturamento) |
 | D | Gestão Fiscal |
-| F, C, G, P, V, A | Financeiro, Contábil, Globais, Folha, RH, Ponto (letras ainda não vistas em arquivo real) |
+| F | Gestão Financeira |
+| C | Gestão Contábil |
+| I | Gestão Patrimonial |
+| G, P, V, A | Globais, Folha, RH, Ponto (letras ainda não vistas em arquivo real) |
 
 Outras letras aparecem como "Aplicação X".
 
 ---
 
-## 8. Dúvidas frequentes
+## 8. Interpretadores MIT 041 por módulo
+
+**Telas:** `/interpretador-mit041/patrimonio`, `/fiscal`, `/financeiro`, `/contabil` (também pelo
+card do módulo na página inicial). São **quatro interpretadores independentes**: cada um foi
+montado a partir da MIT 041 de referência do módulo e só procura o que faz sentido nele. Não há
+interpretador genérico. Compras, Estoque e Faturamento continuam no Hub MIT 41 (seção 1).
+
+**Como usar:** antes de enviar, a tela mostra o que o interpretador procura (seções esperadas e o
+que ele confere). Envie o **PDF** da MIT (até 15 MB) ou cole o **texto**. O documento é lido e
+descartado: só a contagem de pontos vai para o log de uso.
+
+**O que sai:**
+- **Resumo:** seções encontradas, obrigatórias ausentes, erros, atenções, informações, itens de escopo.
+- **Pontos de atenção**, do mais grave ao mais leve, cada um com o trecho da MIT (e a página) que o
+  justifica. **Copiar pontos** leva a lista para um e-mail ou para a revisão com o cliente.
+- **Seções:** a lista do que a MIT deveria ter, com o que foi achado e links para as páginas de
+  Parâmetros Gerais relacionadas (a tela abre já filtrada pelo módulo e pelo assunto).
+- **Dados extraídos** do módulo e a **tabela de escopo** (itens, P/E, S/N).
+
+**Conferências comuns a todos:** MIT de outro produto (ex.: MIT de Compras enviada no Fiscal),
+Dados Gerais vazios, sumário que não bate com o corpo, numeração que pula ou volta, sobras de
+modelo (`xxx`, "Erro! Indicador não definido"), seções copiadas de outra, e a tabela de escopo
+(item sem marcação P/E ou S/N, item repetido, numeração com buracos).
+
+| Módulo | O que ele lê e confere |
+|---|---|
+| **Patrimônio** | Máscara do bem (a máscara desenhada x "N dígitos" escrito), lote contábil, cota, cenários de depreciação, moeda, código de barras, aquisição, grupos de bens e operações. Aponta máscara divergente, falta de lote/cota/taxas, integração contábil e evento de depreciação; informa a integração com Compras |
+| **Fiscal** | Filiais, regime de PIS/COFINS, tabela de tributos (alíquotas), CFOPs, movimentos de entrada/saída, apurações e obrigações acessórias. Aponta regime x alíquota incoerente (ex.: não cumulativo com 0,65%), tributo apurado sem cadastro, ICMS/IPI sem apuração, retenções sem EFD-Reinf, **DIRF** (extinta), DCTF sem DCTFWeb, ICMS sem EFD ICMS/IPI e o limite de R$ 10,00 de retenção |
+| **Financeiro** | Bancos (código conferido com a lista FEBRABAN), meios de pagamento, tipos de documento, classificação financeira (analítica/sintética), parâmetros de clientes/fornecedores, natureza orçamentária (máscara e hierarquia) e CNAB. Aponta conta sintética que aceita lançamento, folha que não aceita, natureza fora da máscara, layout CNAB com mais de um banco e nomes repetidos no escopo |
+| **Contábil** | Período contábil (mais de um ativo = erro), máscara e grupos do plano de contas, máscara de centro de custo x níveis citados, históricos, lote, **tipos de movimento x eventos** (contabiliza SIM sem evento, NÃO com evento, estorno sem par), detalhe dos eventos (débito/crédito) e eventos usados mas não detalhados |
+
+Os interpretadores são regras, não IA: um ponto pode ser falso positivo (a MIT explica a exceção em
+outro lugar) e algo errado pode passar. Use-os como uma revisão a mais, não como aprovação.
+
+---
+
+## 9. Dúvidas frequentes
 
 **A ferramenta usa IA?** Não. São regras; cada conclusão mostra a evidência.
 
