@@ -120,6 +120,7 @@ def listar(tarefas: BackgroundTasks, q: str = "", modulo: str = "", categoria: s
     em nome, categoria, descrição, código e nome original). Devolve também as contagens por
     módulo e por categoria (do módulo escolhido) para os filtros da tela.
     """
+    modulo = mod.normalizar(modulo)
     tokens = normalizar(q.strip()[:200]).split()
     todos = _itens_enviados() + _itens_base()
     por_modulo = Counter(m for i in todos for m in i["modulos"])

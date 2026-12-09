@@ -88,7 +88,7 @@ que ainda falta validar. Atualizado em 09/12/2026. Os hashes entre parênteses s
 ### Fase 8 — Expansão BackOffice: módulos, bibliotecas e interpretadores MIT 041 (09/12/2026)
 | Entrega | Commit |
 |---|---|
-| **Navegação por módulo** (Patrimônio, Fiscal, Financeiro, Contábil, Compras, Estoque, Faturamento): página inicial em grade, página de cada módulo com ferramentas e bibliotecas filtradas, `/api/modulos` com contagens | (este commit) |
+| **Navegação por módulo** (Patrimônio, Fiscal, Financeiro, Contábil e Compras, Estoque e Faturamento): página inicial em grade, página de cada módulo com ferramentas e bibliotecas filtradas, `/api/modulos` com contagens | (este commit) |
 | **Parâmetros Gerais por módulo e categoria**: base fixa com 279 páginas (Financeiro, Fiscal, Patrimônio, Contábil e 04.01) num catálogo, conteúdo repetido guardado uma vez, nome amigável, descrição/categoria/módulos editáveis pelo time, páginas relacionadas destacadas, envio com módulo e categoria | (este commit) |
 | **Fórmulas por módulo**: filtro e contagem por módulo, módulo no envio, descrição editável, aplicação `I` (Patrimonial) | (este commit) |
 | **Dicionário de XMLs** (antigo Buscador): nome amigável, descrição editável, filtro por módulo, contribuição de vários arquivos | (este commit) |
@@ -129,6 +129,8 @@ que ainda falta validar. Atualizado em 09/12/2026. Os hashes entre parênteses s
 | 09/12 | Fórmulas de referência **não** vão para o Git | Os `.TotvsFormula` exportados trazem o usuário da exportação e o CNPJ do cliente; entram pela tela (banco) | Base fixa de fórmulas no repositório |
 | 09/12 | MITs de referência **não** vão para o Git; testes dos interpretadores com MIT sintética | As MITs trazem dados reais de clientes | Usar trechos reais nos testes |
 | 09/12 | DIRF tratada como extinta (aviso no Fiscal) | Substituída pela EFD-Reinf/eSocial a partir de 2025; MIT que ainda a cita precisa de revisão | Aceitar DIRF sem aviso |
+| 09/12 | **Compras, Estoque e Faturamento é um módulo só** (`materiais`); chaves e links antigos (`compras`, `estoque`, `faturamento`) redirecionam | É um produto só no RM (mesmos parâmetros 04.xx, fórmulas T e tipos de movimento); três módulos repetiam o mesmo conteúdo | Três módulos separados |
+| 09/12 | Biblioteca de parâmetros se chama **Parâmetros Gerais** só em Compras, Estoque e Faturamento; nos demais módulos, **XML de parâmetros** | "Parâmetros Gerais" é o nome da tela no RM de materiais; nos outros módulos o termo confunde com a seção da MIT | Mesmo nome em todos |
 
 ## 3. Pendências
 

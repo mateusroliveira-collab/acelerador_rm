@@ -76,7 +76,7 @@ def test_arquivo_invalido(conteudo, trecho):
         pg.ler(conteudo)
 
 
-FILIAL = "estoque/parametros-gerais/filial"
+FILIAL = "materiais/parametros-gerais/filial"
 
 
 def test_base_fixa_vem_do_catalogo_por_modulo():
@@ -85,9 +85,9 @@ def test_base_fixa_vem_do_catalogo_por_modulo():
     assert all(a.total > 0 and a.modulos and a.categoria and a.nome for a in base)
     assert len({a.chave for a in base}) == len(base)
     modulos = {m for a in base for m in a.modulos}
-    assert modulos == {"contabil", "financeiro", "fiscal", "patrimonio", "compras", "estoque", "faturamento"}
+    assert modulos == {"contabil", "financeiro", "fiscal", "patrimonio", "materiais"}
     filial = pg.item_base(FILIAL)
-    assert filial.nome == "Filial" and filial.codigo == "04.01" and filial.modulos == ("compras", "estoque", "faturamento")
+    assert filial.nome == "Filial" and filial.codigo == "04.01" and filial.modulos == ("materiais",)
     assert filial.nome_arquivo == "Filial.xml"
     # o código manda no módulo: 05.xx é patrimônio, 02.xx financeiro
     assert all(a.modulos == ("patrimonio",) for a in base if a.codigo.startswith("05."))
@@ -120,7 +120,7 @@ def test_fluxo_enviar_listar_resumo_baixar_excluir():
     assert r.status_code == 200, r.text
     novo = r.json()
     assert novo["codigo"] == "04.01" and novo["total"] == 5 and novo["repetido"] is False
-    assert novo["modulos"] == ["compras", "estoque", "faturamento"] and novo["categoria"] == "Clientes"
+    assert novo["modulos"] == ["materiais"] and novo["categoria"] == "Clientes"
     assert novo["nome"] == "Cliente X - lote"
 
     assert client.post("/api/parametros/enviar", files={"arquivo": ("outro nome.xml", XML, "application/xml")}).json()["repetido"] is True
@@ -129,7 +129,7 @@ def test_fluxo_enviar_listar_resumo_baixar_excluir():
     lista = dados["arquivos"]
     assert any(a["personalizado"] and a["id"] == novo["id"] for a in lista)
     assert sum(1 for a in lista if not a["personalizado"]) >= 250
-    assert dados["modulos"]["patrimonio"] > 0 and dados["modulos"]["estoque"] > 0
+    assert dados["modulos"]["patrimonio"] > 0 and dados["modulos"]["materiais"] > 0 and set(dados["modulos"]) == {"patrimonio", "fiscal", "financeiro", "contabil", "materiais"}
     achados = client.get("/api/parametros/listar", params={"q": "cliente lote"}).json()["arquivos"]
     assert [a["nome"] for a in achados] == ["Cliente X - lote"]
     # a busca acha pela descrição e ignora acento
@@ -165,21 +165,24 @@ def test_fluxo_enviar_listar_resumo_baixar_excluir():
 
 def test_cadastro_de_nome_descricao_e_modulo():
     r = client.put("/api/parametros/cadastro", json={
-        "chave": FILIAL, "nome": "Filial (padrão)", "descricao": "Numeração e dados da filial", "categoria": "", "modulos": ["estoque"],
+        "chave": FILIAL, "nome": "Filial (padrão)", "descricao": "Numeração e dados da filial", "categoria": "", "modulos": ["fiscal"],
     })
     assert r.status_code == 200, r.text
     item = r.json()
-    assert item["nome"] == "Filial (padrão)" and item["modulos"] == ["estoque"] and item["categoria"] == "Parâmetros gerais"
+    assert item["nome"] == "Filial (padrão)" and item["modulos"] == ["fiscal"] and item["categoria"] == "Parâmetros gerais"
     assert client.get("/api/parametros/listar", params={"q": "numeracao da filial"}).json()["arquivos"][0]["chave"] == FILIAL
-    assert all(a.get("chave") != FILIAL for a in client.get("/api/parametros/listar", params={"modulo": "compras"}).json()["arquivos"])
+    assert all(a.get("chave") != FILIAL for a in client.get("/api/parametros/listar", params={"modulo": "materiais"}).json()["arquivos"])
+    # chave antiga (compras/estoque/faturamento) filtra o módulo único
+    assert client.get("/api/parametros/listar", params={"modulo": "estoque"}).json()["total"] == client.get(
+        "/api/parametros/listar", params={"modulo": "materiais"}).json()["total"]
     assert "Filial%20%28padr%C3%A3o%29.xml" in client.get("/api/parametros/baixar", params={"chave": FILIAL}).headers["content-disposition"]
     # vazio volta ao padrão do arquivo
     volta = client.put("/api/parametros/cadastro", json={"chave": FILIAL}).json()
-    assert volta["nome"] == "Filial" and volta["modulos"] == ["compras", "estoque", "faturamento"] and volta["descricao"] == ""
+    assert volta["nome"] == "Filial" and volta["modulos"] == ["materiais"] and volta["descricao"] == ""
 
     enviado = client.post("/api/parametros/enviar", files={"arquivo": ("y.xml", XML.replace(b"abc", b"def"), "application/xml")}).json()
     r = client.put("/api/parametros/cadastro", json={"id": enviado["id"], "nome": "Meu lote", "categoria": "Testes", "modulos": ["faturamento"]})
-    assert r.json()["nome"] == "Meu lote" and r.json()["categoria"] == "Testes" and r.json()["modulos"] == ["faturamento"]
+    assert r.json()["nome"] == "Meu lote" and r.json()["categoria"] == "Testes" and r.json()["modulos"] == ["materiais"]
     assert client.put("/api/parametros/cadastro", json={"chave": FILIAL, "modulos": ["inexistente"]}).status_code == 422
     assert client.put("/api/parametros/cadastro", json={"chave": "nao/existe"}).status_code == 404
     assert client.put("/api/parametros/cadastro", json={"id": 999999}).status_code == 404
@@ -202,7 +205,7 @@ def test_modulos_com_contagem_das_bibliotecas():
     r = client.get("/api/modulos")
     assert r.status_code == 200
     lista = r.json()
-    assert [m["chave"] for m in lista] == ["patrimonio", "fiscal", "financeiro", "contabil", "compras", "estoque", "faturamento"]
+    assert [m["chave"] for m in lista] == ["patrimonio", "fiscal", "financeiro", "contabil", "materiais"]
     por = {m["chave"]: m["bibliotecas"] for m in lista}
     assert por["patrimonio"]["parametros"] > 0 and por["patrimonio"]["xmls"] == 0
-    assert por["compras"]["xmls"] > 0 and por["estoque"]["parametros"] > 0
+    assert por["materiais"]["xmls"] > 0 and por["materiais"]["parametros"] > 0

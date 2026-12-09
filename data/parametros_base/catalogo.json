@@ -2,11 +2,9 @@
  "versao": 1,
  "itens": [
   {
-   "chave": "estoque/parametros-gerais/calendario-oficial",
+   "chave": "materiais/parametros-gerais/calendario-oficial",
    "modulos": [
-    "compras",
-    "estoque",
-    "faturamento"
+    "materiais"
    ],
    "categoria": "Parâmetros gerais",
    "nome": "Calendário oficial",
@@ -16,11 +14,9 @@
    "descricao": ""
   },
   {
-   "chave": "estoque/parametros-gerais/campos-opcionais",
+   "chave": "materiais/parametros-gerais/campos-opcionais",
    "modulos": [
-    "compras",
-    "estoque",
-    "faturamento"
+    "materiais"
    ],
    "categoria": "Parâmetros gerais",
    "nome": "Campos opcionais",
@@ -30,11 +26,9 @@
    "descricao": ""
   },
   {
-   "chave": "estoque/parametros-gerais/datas-opcionais-tela-1",
+   "chave": "materiais/parametros-gerais/datas-opcionais-tela-1",
    "modulos": [
-    "compras",
-    "estoque",
-    "faturamento"
+    "materiais"
    ],
    "categoria": "Parâmetros gerais",
    "nome": "Datas opcionais (tela 1)",
@@ -44,11 +38,9 @@
    "descricao": ""
   },
   {
-   "chave": "estoque/parametros-gerais/datas-opcionais-tela-2",
+   "chave": "materiais/parametros-gerais/datas-opcionais-tela-2",
    "modulos": [
-    "compras",
-    "estoque",
-    "faturamento"
+    "materiais"
    ],
    "categoria": "Parâmetros gerais",
    "nome": "Datas opcionais (tela 2)",
@@ -58,11 +50,9 @@
    "descricao": ""
   },
   {
-   "chave": "estoque/parametros-gerais/definicao-de-natureza-orcamentaria-financeira",
+   "chave": "materiais/parametros-gerais/definicao-de-natureza-orcamentaria-financeira",
    "modulos": [
-    "compras",
-    "estoque",
-    "faturamento"
+    "materiais"
    ],
    "categoria": "Parâmetros gerais",
    "nome": "Definição de natureza orçamentária/financeira",
@@ -72,11 +62,9 @@
    "descricao": ""
   },
   {
-   "chave": "estoque/parametros-gerais/definicoes-de-produto-tela-1",
+   "chave": "materiais/parametros-gerais/definicoes-de-produto-tela-1",
    "modulos": [
-    "compras",
-    "estoque",
-    "faturamento"
+    "materiais"
    ],
    "categoria": "Parâmetros gerais",
    "nome": "Definições de produto (tela 1)",
@@ -86,11 +74,9 @@
    "descricao": ""
   },
   {
-   "chave": "estoque/parametros-gerais/definicoes-de-produto-tela-2",
+   "chave": "materiais/parametros-gerais/definicoes-de-produto-tela-2",
    "modulos": [
-    "compras",
-    "estoque",
-    "faturamento"
+    "materiais"
    ],
    "categoria": "Parâmetros gerais",
    "nome": "Definições de produto (tela 2)",
@@ -100,11 +86,9 @@
    "descricao": ""
   },
   {
-   "chave": "estoque/parametros-gerais/definicoes-de-produto-tela-3",
+   "chave": "materiais/parametros-gerais/definicoes-de-produto-tela-3",
    "modulos": [
-    "compras",
-    "estoque",
-    "faturamento"
+    "materiais"
    ],
    "categoria": "Parâmetros gerais",
    "nome": "Definições de produto (tela 3)",
@@ -114,11 +98,9 @@
    "descricao": ""
   },
   {
-   "chave": "estoque/parametros-gerais/definicoes-gerais-tela-1-de-3",
+   "chave": "materiais/parametros-gerais/definicoes-gerais-tela-1-de-3",
    "modulos": [
-    "compras",
-    "estoque",
-    "faturamento"
+    "materiais"
    ],
    "categoria": "Parâmetros gerais",
    "nome": "Definições gerais (tela 1 de 3)",
@@ -128,11 +110,9 @@
    "descricao": ""
   },
   {
-   "chave": "estoque/parametros-gerais/definicoes-gerais-tela-2-de-3",
+   "chave": "materiais/parametros-gerais/definicoes-gerais-tela-2-de-3",
    "modulos": [
-    "compras",
-    "estoque",
-    "faturamento"
+    "materiais"
    ],
    "categoria": "Parâmetros gerais",
    "nome": "Definições gerais (tela 2 de 3)",
@@ -142,11 +122,9 @@
    "descricao": ""
   },
   {
-   "chave": "estoque/parametros-gerais/definicoes-gerais-tela-3-de-3",
+   "chave": "materiais/parametros-gerais/definicoes-gerais-tela-3-de-3",
    "modulos": [
-    "compras",
-    "estoque",
-    "faturamento"
+    "materiais"
    ],
    "categoria": "Parâmetros gerais",
    "nome": "Definições gerais (tela 3 de 3)",
@@ -156,11 +134,9 @@
    "descricao": ""
   },
   {
-   "chave": "estoque/parametros-gerais/fabricantes",
+   "chave": "materiais/parametros-gerais/fabricantes",
    "modulos": [
-    "compras",
-    "estoque",
-    "faturamento"
+    "materiais"
    ],
    "categoria": "Parâmetros gerais",
    "nome": "Fabricantes",
@@ -170,11 +146,9 @@
    "descricao": ""
   },
   {
-   "chave": "estoque/parametros-gerais/filial",
+   "chave": "materiais/parametros-gerais/filial",
    "modulos": [
-    "compras",
-    "estoque",
-    "faturamento"
+    "materiais"
    ],
    "categoria": "Parâmetros gerais",
    "nome": "Filial",
@@ -184,11 +158,9 @@
    "descricao": ""
   },
   {
-   "chave": "estoque/parametros-gerais/funcionario",
+   "chave": "materiais/parametros-gerais/funcionario",
    "modulos": [
-    "compras",
-    "estoque",
-    "faturamento"
+    "materiais"
    ],
    "categoria": "Parâmetros gerais",
    "nome": "Funcionário",
@@ -198,11 +170,9 @@
    "descricao": ""
   },
   {
-   "chave": "estoque/parametros-gerais/grade-numerada",
+   "chave": "materiais/parametros-gerais/grade-numerada",
    "modulos": [
-    "compras",
-    "estoque",
-    "faturamento"
+    "materiais"
    ],
    "categoria": "Parâmetros gerais",
    "nome": "Grade numerada",
@@ -212,11 +182,9 @@
    "descricao": ""
   },
   {
-   "chave": "estoque/parametros-gerais/grupo-de-produtos",
+   "chave": "materiais/parametros-gerais/grupo-de-produtos",
    "modulos": [
-    "compras",
-    "estoque",
-    "faturamento"
+    "materiais"
    ],
    "categoria": "Parâmetros gerais",
    "nome": "Grupo de produtos",
@@ -226,11 +194,9 @@
    "descricao": ""
   },
   {
-   "chave": "estoque/parametros-gerais/local-de-estoque",
+   "chave": "materiais/parametros-gerais/local-de-estoque",
    "modulos": [
-    "compras",
-    "estoque",
-    "faturamento"
+    "materiais"
    ],
    "categoria": "Parâmetros gerais",
    "nome": "Local de estoque",
@@ -240,11 +206,9 @@
    "descricao": ""
   },
   {
-   "chave": "estoque/parametros-gerais/lote",
+   "chave": "materiais/parametros-gerais/lote",
    "modulos": [
-    "compras",
-    "estoque",
-    "faturamento"
+    "materiais"
    ],
    "categoria": "Parâmetros gerais",
    "nome": "Lote",
@@ -254,11 +218,9 @@
    "descricao": ""
   },
   {
-   "chave": "estoque/parametros-gerais/marcas",
+   "chave": "materiais/parametros-gerais/marcas",
    "modulos": [
-    "compras",
-    "estoque",
-    "faturamento"
+    "materiais"
    ],
    "categoria": "Parâmetros gerais",
    "nome": "Marcas",
@@ -268,11 +230,9 @@
    "descricao": ""
   },
   {
-   "chave": "estoque/parametros-gerais/numeracao-geral",
+   "chave": "materiais/parametros-gerais/numeracao-geral",
    "modulos": [
-    "compras",
-    "estoque",
-    "faturamento"
+    "materiais"
    ],
    "categoria": "Parâmetros gerais",
    "nome": "Numeração geral",
@@ -282,11 +242,9 @@
    "descricao": ""
   },
   {
-   "chave": "estoque/parametros-gerais/numeracao-por-filial",
+   "chave": "materiais/parametros-gerais/numeracao-por-filial",
    "modulos": [
-    "compras",
-    "estoque",
-    "faturamento"
+    "materiais"
    ],
    "categoria": "Parâmetros gerais",
    "nome": "Numeração por filial",
@@ -296,11 +254,9 @@
    "descricao": ""
   },
   {
-   "chave": "estoque/parametros-gerais/precos-tela-1",
+   "chave": "materiais/parametros-gerais/precos-tela-1",
    "modulos": [
-    "compras",
-    "estoque",
-    "faturamento"
+    "materiais"
    ],
    "categoria": "Parâmetros gerais",
    "nome": "Preços (tela 1)",
@@ -310,11 +266,9 @@
    "descricao": ""
   },
   {
-   "chave": "estoque/parametros-gerais/precos-tela-2",
+   "chave": "materiais/parametros-gerais/precos-tela-2",
    "modulos": [
-    "compras",
-    "estoque",
-    "faturamento"
+    "materiais"
    ],
    "categoria": "Parâmetros gerais",
    "nome": "Preços (tela 2)",
@@ -324,11 +278,9 @@
    "descricao": ""
   },
   {
-   "chave": "estoque/parametros-gerais/precos-tela-3",
+   "chave": "materiais/parametros-gerais/precos-tela-3",
    "modulos": [
-    "compras",
-    "estoque",
-    "faturamento"
+    "materiais"
    ],
    "categoria": "Parâmetros gerais",
    "nome": "Preços (tela 3)",
@@ -338,11 +290,9 @@
    "descricao": ""
   },
   {
-   "chave": "estoque/parametros-gerais/produto-global",
+   "chave": "materiais/parametros-gerais/produto-global",
    "modulos": [
-    "compras",
-    "estoque",
-    "faturamento"
+    "materiais"
    ],
    "categoria": "Parâmetros gerais",
    "nome": "Produto global",
@@ -352,11 +302,9 @@
    "descricao": ""
   },
   {
-   "chave": "estoque/parametros-gerais/segundo-numero",
+   "chave": "materiais/parametros-gerais/segundo-numero",
    "modulos": [
-    "compras",
-    "estoque",
-    "faturamento"
+    "materiais"
    ],
    "categoria": "Parâmetros gerais",
    "nome": "Segundo número",
@@ -366,11 +314,9 @@
    "descricao": ""
   },
   {
-   "chave": "estoque/parametros-gerais/tabela-de-classificacao",
+   "chave": "materiais/parametros-gerais/tabela-de-classificacao",
    "modulos": [
-    "compras",
-    "estoque",
-    "faturamento"
+    "materiais"
    ],
    "categoria": "Parâmetros gerais",
    "nome": "Tabela de classificação",
@@ -380,11 +326,9 @@
    "descricao": ""
   },
   {
-   "chave": "estoque/parametros-gerais/tabela-de-representante",
+   "chave": "materiais/parametros-gerais/tabela-de-representante",
    "modulos": [
-    "compras",
-    "estoque",
-    "faturamento"
+    "materiais"
    ],
    "categoria": "Parâmetros gerais",
    "nome": "Tabela de representante",
@@ -394,11 +338,9 @@
    "descricao": ""
   },
   {
-   "chave": "estoque/parametros-gerais/tabelas-mensagem",
+   "chave": "materiais/parametros-gerais/tabelas-mensagem",
    "modulos": [
-    "compras",
-    "estoque",
-    "faturamento"
+    "materiais"
    ],
    "categoria": "Parâmetros gerais",
    "nome": "Tabelas-mensagem",
@@ -408,11 +350,9 @@
    "descricao": ""
   },
   {
-   "chave": "estoque/parametros-gerais/transportadora",
+   "chave": "materiais/parametros-gerais/transportadora",
    "modulos": [
-    "compras",
-    "estoque",
-    "faturamento"
+    "materiais"
    ],
    "categoria": "Parâmetros gerais",
    "nome": "Transportadora",

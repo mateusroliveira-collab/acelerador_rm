@@ -58,7 +58,7 @@ Consequências:
 | `xml_cleaner.py` | Higienização de XML (zera campos que amarram ao ambiente de origem) |
 | `pesquisa_xml.py` | Pesquisa global por código/descrição (sem acento, com cache) |
 | `parametros_gerais.py` | Lê XMLs de parâmetros gerais do RM (código, páginas, tipos e valores) e indexa a base fixa `data/parametros_base/` (`catalogo.json` + `arquivos/`, um arquivo por conteúdo) |
-| `modulos.py` | Os 7 módulos do BackOffice e as traduções: prefixo do código de parâmetro, letra de aplicação da fórmula e grupo de XML → módulo |
+| `modulos.py` | Os 5 módulos do BackOffice (Compras, Estoque e Faturamento = `materiais`, um só; as chaves antigas `compras`/`estoque`/`faturamento` continuam aceitas) e as traduções: prefixo do código de parâmetro, letra de aplicação da fórmula e grupo de XML → módulo |
 | `nomenclatura.py` | Nome amigável em português a partir de nome de arquivo/código técnico (siglas mantidas) |
 | `anotacoes.py` | Nome, descrição, categoria e módulos cadastrados pelo analista por cima da base fixa (tabela `anotacao_biblioteca`) |
 | `backoffice/documento.py` | Leitura da MIT 041 (pdfplumber): limpa cabeçalho/marcadores, acha títulos numerados (sumário + regras de numeração), junta tabelas que continuam na página seguinte |
@@ -89,7 +89,7 @@ Todas sob `/api`. A documentação interativa fica em `/docs` (local).
 |---|---|---|
 | GET | `/grupos` | Grupos de movimento (cache de borda) |
 | GET | `/buscar?grupo=&busca=` | XMLs de um grupo (biblioteca + contribuições) |
-| GET | `/pesquisar?q=&modulo=` | Pesquisa global por código/descrição/nome amigável (módulo: compras, estoque, faturamento) |
+| GET | `/pesquisar?q=&modulo=` | Pesquisa global por código/descrição/nome amigável (módulo: `materiais`, o único com tipos de movimento) |
 | PUT | `/cadastro` | `{grupo, arquivo` ou `id, nome, descricao}`: nome amigável e descrição do XML |
 | GET | `/regra?grupo=&arquivo=` ou `?id=` | Regra de negócio de um XML |
 | POST | `/limpar?grupo=&arquivo=` | Baixa XML da biblioteca higienizado |
@@ -124,7 +124,7 @@ Todas sob `/api`. A documentação interativa fica em `/docs` (local).
 | POST | `/{chave}/lote-xlsx` | Valida planilha .xlsx (devolve planilha marcada se houver erro) |
 | POST | `/{chave}/validar`, `/{chave}/gerar` | Um registro (formulário) |
 
-### Parâmetros Gerais (`/api/parametros`)
+### XML de parâmetros / Parâmetros Gerais (`/api/parametros`)
 | Método | Rota | O que faz |
 |---|---|---|
 | GET | `/listar?q=&modulo=&categoria=` | Base fixa + enviados, com contagem por módulo e por categoria |

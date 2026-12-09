@@ -137,6 +137,7 @@ def listar(tarefas: BackgroundTasks, q: str = "", aplicacao: str = "", modulo: s
     título e descrição (e no texto da fórmula, se no_texto). Todas as palavras precisam casar;
     sem acento. As contagens por sistema respeitam o módulo escolhido.
     """
+    modulo = mod.normalizar(modulo)
     tokens = normalizar(q.strip()[:200]).split()
     db = SessionLocal()
     try:

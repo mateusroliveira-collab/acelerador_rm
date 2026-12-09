@@ -1,9 +1,13 @@
 /**
  * Módulos do BackOffice: a navegação do site e o filtro das bibliotecas.
  * Espelha api/_lib/modulos.py (mesmas chaves). Para um módulo novo: acrescente aqui e lá.
+ * Compras, Estoque e Faturamento são um módulo só ("materiais"), como no RM.
  */
 
-export type ChaveModulo = "patrimonio" | "fiscal" | "financeiro" | "contabil" | "compras" | "estoque" | "faturamento";
+export type ChaveModulo = "patrimonio" | "fiscal" | "financeiro" | "contabil" | "materiais";
+
+/** Chaves de quando Compras, Estoque e Faturamento eram três módulos (links antigos). */
+const ANTIGAS: Record<string, ChaveModulo> = { compras: "materiais", estoque: "materiais", faturamento: "materiais" };
 
 export type Ferramenta = {
   href: string;
@@ -90,29 +94,11 @@ export const MODULOS: Modulo[] = [
     ],
   },
   {
-    chave: "compras",
-    nome: "Compras",
+    chave: "materiais",
+    nome: "Compras, Estoque e Faturamento",
     produto: "TOTVS Gestão de Estoque, Compras e Faturamento",
-    descricao: "Solicitações, cotações, pedidos de compra e notas fiscais de entrada.",
-    icone: "M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0",
-    ferramentas: [HUB_MIT41],
-    xmls: true,
-  },
-  {
-    chave: "estoque",
-    nome: "Estoque",
-    produto: "TOTVS Gestão de Estoque, Compras e Faturamento",
-    descricao: "Produtos, locais de estoque, requisições, transferências e lotes.",
+    descricao: "Solicitações, cotações, pedidos, notas de entrada e saída, produtos, locais de estoque, requisições, transferências e NFS-e.",
     icone: "M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16zM3.3 7L12 12l8.7-5M12 22V12",
-    ferramentas: [HUB_MIT41],
-    xmls: true,
-  },
-  {
-    chave: "faturamento",
-    nome: "Faturamento",
-    produto: "TOTVS Gestão de Estoque, Compras e Faturamento",
-    descricao: "Pedidos de venda, notas fiscais de saída, NFS-e e devoluções.",
-    icone: "M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h5",
     ferramentas: [HUB_MIT41],
     xmls: true,
   },
@@ -125,7 +111,23 @@ export function ehModulo(chave: string | null | undefined): chave is ChaveModulo
 }
 
 export function nomeDoModulo(chave: string): string {
-  return ehModulo(chave) ? POR_CHAVE[chave].nome : chave;
+  const c = paraChaveAtual(chave);
+  return c ? POR_CHAVE[c].nome : chave;
+}
+
+/** Chave atual de um módulo (aceita as antigas compras/estoque/faturamento); "" se não existir. */
+export function paraChaveAtual(chave: string | null | undefined): ChaveModulo | "" {
+  const c = (chave ?? "").trim().toLowerCase();
+  if (ehModulo(c)) return c;
+  return ANTIGAS[c] ?? "";
+}
+
+/**
+ * Nome da biblioteca de XMLs de parâmetros: "Parâmetros Gerais" só em Compras, Estoque e
+ * Faturamento (é o nome da tela no RM); nos demais módulos e na visão geral, "XML de parâmetros".
+ */
+export function nomeBibliotecaParametros(chave?: string | null): string {
+  return paraChaveAtual(chave) === "materiais" ? "Parâmetros Gerais" : "XML de parâmetros";
 }
 
 /** Bibliotecas comuns a todos os módulos (filtradas pelo módulo na própria página). */
@@ -133,7 +135,7 @@ export function bibliotecasDoModulo(m: Modulo): (Ferramenta & { contagem: "param
   const lista: (Ferramenta & { contagem: "parametros" | "formulas" | "xmls" })[] = [
     {
       href: `/parametros-gerais?modulo=${m.chave}`,
-      titulo: "Parâmetros Gerais",
+      titulo: nomeBibliotecaParametros(m.chave),
       descricao: `XMLs de parâmetros do ${m.produto.replace("TOTVS ", "")}, por categoria: veja os valores de cada tela, suba os seus e baixe.`,
       etiquetas: ["XML do RM", "biblioteca"],
       contagem: "parametros",
@@ -168,7 +170,7 @@ export const FERRAMENTAS_GERAIS: Ferramenta[] = [
   },
   {
     href: "/parametros-gerais",
-    titulo: "Parâmetros Gerais (todos os módulos)",
+    titulo: "XML de parâmetros (todos os módulos)",
     descricao: "A biblioteca completa de XMLs de parâmetros, com filtro por módulo e categoria.",
     etiquetas: ["biblioteca"],
   },
@@ -189,8 +191,7 @@ export const FERRAMENTAS_GERAIS: Ferramenta[] = [
 /** Lê ?modulo= da URL (no navegador) e mantém a URL em dia quando o filtro muda. */
 export function moduloDaUrl(): ChaveModulo | "" {
   if (typeof window === "undefined") return "";
-  const m = new URLSearchParams(window.location.search).get("modulo");
-  return ehModulo(m) ? m : "";
+  return paraChaveAtual(new URLSearchParams(window.location.search).get("modulo"));
 }
 
 export function gravarModuloNaUrl(modulo: string) {

@@ -4,9 +4,10 @@ Como usar cada tela do Acelerador RM no dia a dia de uma implantação. Nenhuma 
 cada resultado mostra de onde veio (trecho da MIT, parâmetro do XML, linha e posição do arquivo).
 Quando a ferramenta não tem certeza, ela diz — e a palavra final é sempre sua.
 
-**Navegação por módulo.** A página inicial mostra os módulos do BackOffice (Patrimônio, Fiscal,
-Financeiro, Contábil, Compras, Estoque, Faturamento). Ao abrir um módulo você vê as ferramentas
-dele e as bibliotecas já filtradas (ex.: *Parâmetros do Fiscal*, *Fórmulas do Fiscal*). As
+**Navegação por módulo.** A página inicial mostra os módulos do BackOffice: Patrimônio, Fiscal,
+Financeiro, Contábil e Compras, Estoque e Faturamento (este é **um módulo só**, como no RM). Ao
+abrir um módulo você vê as ferramentas dele e as bibliotecas já filtradas (ex.: *XML de parâmetros
+— Fiscal*, *Fórmulas do Fiscal*). As
 bibliotecas guardam o filtro no endereço (`?modulo=fiscal`): dá para mandar o link para um colega.
 
 Sumário:
@@ -15,7 +16,7 @@ Sumário:
 3. [Validador de CNAB e registro online](#3-validador-de-cnab-e-registro-online)
 4. [Cadastro da GUSUARIO](#4-cadastro-da-gusuario)
 5. [Evento Contábil Automático e o conector](#5-evento-contábil-automático-e-o-conector)
-6. [Parâmetros Gerais](#6-parâmetros-gerais)
+6. [XML de parâmetros e Parâmetros Gerais](#6-xml-de-parâmetros-e-parâmetros-gerais)
 7. [Cadastro de Fórmulas](#7-cadastro-de-fórmulas)
 8. [Interpretadores MIT 041 por módulo](#8-interpretadores-mit-041-por-módulo)
 9. [Dúvidas frequentes](#9-dúvidas-frequentes)
@@ -84,8 +85,7 @@ Cuidados:
 ## 2. Dicionário de XMLs
 
 **Tela:** `/buscador-xml` · **Base:** ~130 XMLs de tipos de movimento em 6 grupos (1.1 a 4.1).
-Os grupos pertencem aos módulos Compras (1.x), Faturamento (2.x) e Estoque (3.1 e 4.1); o filtro
-de módulo da tela usa essa divisão.
+Todos os grupos pertencem ao módulo Compras, Estoque e Faturamento.
 
 | Grupo | O que é |
 |---|---|
@@ -385,11 +385,13 @@ aceita a origem do site, só chama as bases abertas com `--rm` e só em `/rmsres
 
 ---
 
-## 6. Parâmetros Gerais
+## 6. XML de parâmetros e Parâmetros Gerais
 
 **Tela:** `/parametros-gerais` · Biblioteca de páginas de parâmetros exportadas pelo RM, organizada
-por **módulo** e **categoria** (como no menu do RM). A base que vem no site tem 279 páginas:
-Financeiro 135, Fiscal 77, Compras/Estoque/Faturamento 30, Patrimônio 21, Contábil 16. Os arquivos
+por **módulo** e **categoria** (como no menu do RM). Em Compras, Estoque e Faturamento ela se chama
+**Parâmetros Gerais** (o nome da tela no RM); nos demais módulos e na visão geral, **XML de
+parâmetros**. A base que vem no site tem 279 páginas: Financeiro 135, Fiscal 77, Compras, Estoque
+e Faturamento 30, Patrimônio 21, Contábil 16. Os arquivos
 que os analistas enviam entram junto.
 
 1. **Encontrar:** escolha o módulo e a categoria nos botões (ex.: Financeiro › Contas a pagar) e/ou
@@ -403,7 +405,7 @@ que os analistas enviam entram junto.
    Vale para todo o time; apagar um campo volta ao valor original.
 5. **Enviar:** arraste um ou vários XMLs (até 5 MB cada) e informe o módulo e a categoria (se não
    informar, o módulo sai do código do arquivo: 01 Contábil, 02 Financeiro, 03 Fiscal, 04
-   Compras/Estoque/Faturamento, 05 Patrimônio). O arquivo é validado e guardado **exatamente como
+   Compras, Estoque e Faturamento, 05 Patrimônio). O arquivo é validado e guardado **exatamente como
    veio**; o mesmo arquivo enviado de novo não duplica.
 6. **Baixar:** *Baixar* em cada linha (o arquivo sai com o nome amigável), ou marque vários e use
    **Baixar marcados** (`.zip`). Os marcados continuam valendo quando você muda a pesquisa.
@@ -447,7 +449,7 @@ arquivo baixado é importado pelo RM.
 
 | Aplicação | Sistema |
 |---|---|
-| T | Gestão de Estoque, Compras e Faturamento (módulos Compras, Estoque, Faturamento) |
+| T | Gestão de Estoque, Compras e Faturamento (módulo Compras, Estoque e Faturamento) |
 | D | Gestão Fiscal |
 | F | Gestão Financeira |
 | C | Gestão Contábil |
@@ -473,8 +475,8 @@ descartado: só a contagem de pontos vai para o log de uso.
 - **Resumo:** seções encontradas, obrigatórias ausentes, erros, atenções, informações, itens de escopo.
 - **Pontos de atenção**, do mais grave ao mais leve, cada um com o trecho da MIT (e a página) que o
   justifica. **Copiar pontos** leva a lista para um e-mail ou para a revisão com o cliente.
-- **Seções:** a lista do que a MIT deveria ter, com o que foi achado e links para as páginas de
-  Parâmetros Gerais relacionadas (a tela abre já filtrada pelo módulo e pelo assunto).
+- **Seções:** a lista do que a MIT deveria ter, com o que foi achado e links para os XMLs de
+  parâmetros relacionados (a tela abre já filtrada pelo módulo e pelo assunto).
 - **Dados extraídos** do módulo e a **tabela de escopo** (itens, P/E, S/N).
 
 **Conferências comuns a todos:** MIT de outro produto (ex.: MIT de Compras enviada no Fiscal),

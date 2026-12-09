@@ -288,7 +288,7 @@ export function Interpretador({ chave }: { chave: ChaveModulo }) {
             <Secao
               numero={3}
               titulo="Seções da MIT"
-              descricao="O que a MIT de referência do módulo tem, se foi encontrado, e os arquivos da biblioteca de Parâmetros Gerais ligados a cada assunto."
+              descricao="O que a MIT de referência do módulo tem, se foi encontrado, e os XMLs de parâmetros da biblioteca ligados a cada assunto."
             >
               <ul className="divide-y divide-line rounded-lg border border-line text-xs">
                 {r.secoes.map((s) => (
@@ -316,7 +316,7 @@ export function Interpretador({ chave }: { chave: ChaveModulo }) {
                           <Link
                             key={p.chave}
                             href={`/parametros-gerais?modulo=${chave}&q=${encodeURIComponent(p.nome)}`}
-                            title={`Parâmetros Gerais › ${p.categoria}`}
+                            title={`XML de parâmetros › ${p.categoria}`}
                             className="rounded-full border border-line px-2 py-0.5 text-[11px] text-brand-light transition hover:border-brand"
                           >
                             {p.nome}

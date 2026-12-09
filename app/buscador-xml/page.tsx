@@ -388,9 +388,11 @@ Ele some das buscas de todo mundo. (A exclusão é registrada e pode ser desfeit
       voltarPara={ehModulo(modulo) ? { href: `/modulos/${modulo}`, rotulo: POR_CHAVE[modulo].nome } : null}
       descricao="Selecione o tipo de movimento, encontre o template certo pelo código, nome ou finalidade, e gere a versão limpa pronta para parametrização. Descreva para que serve cada XML: fica para todo mundo."
     >
-        <div className="mt-2">
-          <FiltroModulos valor={modulo} onChange={escolherModulo} somente={MODULOS_XML} />
-        </div>
+        {MODULOS_XML.length > 1 && (
+          <div className="mt-2">
+            <FiltroModulos valor={modulo} onChange={escolherModulo} somente={MODULOS_XML} />
+          </div>
+        )}
 
         {/* Limpeza avulsa -- pra qualquer XML de qualquer projeto, sem
             salvar em lugar nenhum. Não depende de escolher um grupo. */}

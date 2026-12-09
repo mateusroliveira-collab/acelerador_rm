@@ -493,7 +493,8 @@ def listar_grupos(response: Response):
 def pesquisar_global(tarefas: BackgroundTasks, q: str = "", modulo: str = ""):
     """
     Pesquisa por código, nome e descrição cadastrada em TODOS os grupos de uma vez
-    (ou só nos grupos do módulo escolhido: compras = 1.x, faturamento = 2.x, estoque = 3.x/4.x).
+    (ou só nos grupos do módulo escolhido; hoje todos os grupos são de Compras, Estoque e
+    Faturamento).
     """
     consulta = q.strip()[:200]
     if not consulta:

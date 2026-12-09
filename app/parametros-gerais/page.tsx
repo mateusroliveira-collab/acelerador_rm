@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { FiltroModulos } from "../components/modulos";
 import { AreaArquivos, Aviso, BarraProgresso, PaginaFerramenta, Secao, Selo, erroDaApi, estilo } from "../components/ui";
 import { baixarBlob } from "../lib/download";
-import { MODULOS, POR_CHAVE, ehModulo, gravarModuloNaUrl, moduloDaUrl, nomeDoModulo } from "../lib/modulos";
+import { MODULOS, POR_CHAVE, ehModulo, gravarModuloNaUrl, moduloDaUrl, nomeBibliotecaParametros, nomeDoModulo } from "../lib/modulos";
 
 type Arquivo = {
   chave?: string; // base fixa
@@ -295,7 +295,7 @@ export default function ParametrosGeraisPage() {
 
   return (
     <PaginaFerramenta
-      titulo={doModulo ? `Parâmetros Gerais — ${doModulo.nome}` : "Parâmetros Gerais"}
+      titulo={doModulo ? `${nomeBibliotecaParametros(doModulo.chave)} — ${doModulo.nome}` : nomeBibliotecaParametros()}
       selo="biblioteca de parametrização"
       voltarPara={doModulo ? { href: `/modulos/${doModulo.chave}`, rotulo: doModulo.nome } : null}
       descricao={
@@ -598,7 +598,7 @@ export default function ParametrosGeraisPage() {
         <Secao
           numero={2}
           titulo="Enviar arquivos de parâmetros"
-          descricao="XMLs exportados pelos parâmetros do RM. O módulo sai do código do arquivo (01 Contábil, 02 Financeiro, 03 Fiscal, 04 Estoque/Compras/Faturamento, 05 Patrimônio) se você não escolher; o nome vira um nome legível. O mesmo arquivo não duplica."
+          descricao="XMLs exportados pelos parâmetros do RM. O módulo sai do código do arquivo (01 Contábil, 02 Financeiro, 03 Fiscal, 04 Compras, Estoque e Faturamento, 05 Patrimônio) se você não escolher; o nome vira um nome legível. O mesmo arquivo não duplica."
         >
           <div className="mb-3 grid gap-3 sm:grid-cols-2">
             <label className="space-y-1">

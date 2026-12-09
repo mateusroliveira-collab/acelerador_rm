@@ -84,14 +84,18 @@ def test_migracao_adiciona_colunas_em_tabela_antiga():
 
 def test_grupos_trazem_o_modulo():
     grupos = {g["codigo"]: g["modulos"] for g in client.get("/api/xml/grupos").json()}
-    assert grupos["1.2"] == ["compras"] and grupos["2.2"] == ["faturamento"] and grupos["4.1"] == ["estoque"]
+    # Compras, Estoque e Faturamento são um módulo só: todos os grupos são dele.
+    assert all(m == ["materiais"] for m in grupos.values()) and "4.1" in grupos
 
 
 def test_pesquisa_filtra_por_modulo():
     todos = client.get("/api/xml/pesquisar", params={"q": "nf"}).json()["resultados"]
     assert {r["grupo"][0] for r in todos} >= {"1", "2"}
-    so_compras = client.get("/api/xml/pesquisar", params={"q": "nf", "modulo": "compras"}).json()["resultados"]
-    assert so_compras and all(r["grupo"].startswith("1.") and r["modulos"] == ["compras"] for r in so_compras)
+    materiais = client.get("/api/xml/pesquisar", params={"q": "nf", "modulo": "materiais"}).json()["resultados"]
+    assert len(materiais) == len(todos) and all(r["modulos"] == ["materiais"] for r in materiais)
+    # chave antiga (link de antes da junção) continua valendo
+    assert client.get("/api/xml/pesquisar", params={"q": "nf", "modulo": "compras"}).json()["total"] == len(todos)
+    assert client.get("/api/xml/pesquisar", params={"q": "nf", "modulo": "fiscal"}).json()["total"] == 0
     assert client.get("/api/xml/pesquisar", params={"q": "nf", "modulo": "rh"}).status_code == 422
 
 
@@ -110,8 +114,8 @@ def test_cadastro_de_descricao_entra_na_busca():
 
     novo = _enviar("cadastro_teste.xml", "4.1")
     assert client.put("/api/xml/cadastro", json={"id": novo, "descricao": "ajuste de inventário qwpzk"}).status_code == 200
-    assert [a.get("id") for a in client.get("/api/xml/pesquisar", params={"q": "qwpzk", "modulo": "estoque"}).json()["resultados"]] == [novo]
-    assert client.get("/api/xml/pesquisar", params={"q": "qwpzk", "modulo": "compras"}).json()["total"] == 0
+    assert [a.get("id") for a in client.get("/api/xml/pesquisar", params={"q": "qwpzk", "modulo": "materiais"}).json()["resultados"]] == [novo]
+    assert client.get("/api/xml/pesquisar", params={"q": "qwpzk", "modulo": "contabil"}).json()["total"] == 0
 
     assert client.put("/api/xml/cadastro", json={"grupo": "2.2", "arquivo": "../../x.xml"}).status_code == 404
     assert client.put("/api/xml/cadastro", json={"id": 999999}).status_code == 404

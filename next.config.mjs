@@ -6,6 +6,8 @@ const nextConfig = {
       { source: "/conector-rm", destination: "/evento-contabil-automatico", permanent: false },
       { source: "/analise-mit41", destination: "/hub-mit41", permanent: false },
       { source: "/pre-processador-mit41", destination: "/hub-mit41", permanent: false },
+      // Compras, Estoque e Faturamento viraram um módulo só ("materiais").
+      { source: "/modulos/:antigo(compras|estoque|faturamento)", destination: "/modulos/materiais", permanent: false },
     ];
   },
   async rewrites() {
