@@ -32,13 +32,13 @@ V1 = "/api/v1/dataserver"
 # Modelo enxuto para o cliente: nomes técnicos do RM, só o que ele costuma saber.
 CABECALHOS = [
     "CODUSUARIO", "NOME", "CODACESSO", "DATAINICIO", "EMAIL", "STATUS",
-    "OBRIGAALTERARSENHA", "DATAEXPIRACAO", "ULTIMACOLIGADA",
+    "OBRIGAALTERARSENHA", "DATAEXPIRACAO", "ULTIMACOLIGADA", "SENHA",
 ]
 # Todos os campos do schema, na ordem do GET (a leitura aceita qualquer um como coluna a mais).
 TODOS = [
     "CODUSUARIO", "NOME", "CODACESSO", "STATUS", "DATAINICIO", "IGNORARAUTENTICACAOLDAP",
     "DATAEXPIRACAO", "CODUSUARIOREDE", "DOMINIOREDE", "EMAIL", "NOMESOCIAL", "CODEXTERNO",
-    "INTEGRADOFLUIG", "OIDC_ENABLED", "CONFIRMABTNOK", "ULTIMACOLIGADA", "DIASEXPSENHA",
+    "INTEGRADOFLUIG", "OIDC_ENABLED", "CONFIRMABTNOK", "SENHA", "ULTIMACOLIGADA", "DIASEXPSENHA",
     "OBRIGAALTERARSENHA", "ACESSONET", "LIVEID", "USUARIOTWITTER", "USUARIOFACEBOOK",
     "USUARIOLINKEDIN", "FULLDETERMINED", "USERID", "USERIDFLUIGIDENTITY",
 ]
@@ -87,11 +87,12 @@ def test_modelo_tem_cabecalhos_abas_validacoes_e_protecao():
     assert ws.freeze_panes == "A2" and ws.protection.sheet is True
     assert ws["A1"].fill.fgColor.rgb.endswith("FFF2CC") and ws["B1"].fill.fgColor.rgb.endswith("FFFFFF")
     assert ws["C1"].fill.fgColor.rgb.endswith("FFF2CC") and ws["D1"].fill.fgColor.rgb.endswith("FFF2CC")
-    assert ws.auto_filter.ref == "A1:I501" and ws.protection.autoFilter is False
+    assert ws.auto_filter.ref == "A1:J501" and ws.protection.autoFilter is False
+    assert ws["J1"].fill.fgColor.rgb.endswith("FFFFFF") and "Senha" in ws["J1"].comment.text
     assert "Usuário" in ws["A1"].comment.text  # a dica traz o rótulo da tela do RM
     assert ws["A1"].comment is not None
     assert ws["A2"].protection.locked is False and ws["A1"].protection.locked is True
-    assert len(ws.data_validations.dataValidation) == 7  # acesso, 2 datas, e-mail, 2 sim/não, inteiro
+    assert len(ws.data_validations.dataValidation) == 8  # acesso, 2 datas, e-mail, 2 sim/não, inteiro, senha
     formulas = {dv.formula1 for dv in ws.data_validations.dataValidation}
     assert "Listas!$A$2:$A$200" in formulas
     assert '"1,0"' in formulas and '"T,F"' in formulas  # booleanos como o RM grava
@@ -304,3 +305,51 @@ def test_xml_escapa_caracteres_especiais():
 
 def test_xml_vazio_quando_nao_ha_registros():
     assert gerar_xml(MODULO, []) is None
+
+
+# --- senha inicial --------------------------------------------------------------
+
+SENHAS_RUINS = {
+    "Ab1@": "8 caracteres", "abcdefg1@": "maiúscula", "ABCDEFG1@": "minúscula",
+    "Abcdefgh@": "número", "Abcdefg12": "especial", "Abc defg1@": "espaços",
+}
+
+
+def test_regra_da_senha():
+    from api._lib.dataserver.base import problemas_senha
+    assert problemas_senha("Duke092#") == [] and problemas_senha('Aspa"123') == []
+    for senha, falta in SENHAS_RUINS.items():
+        assert any(falta in p for p in problemas_senha(senha)), senha
+
+
+def test_formula_da_senha_cabe_na_validacao_do_excel():
+    formula = px.formula_senha("J2")
+    assert len(formula) <= 255 and "{" not in formula and "LET(" not in formula
+
+
+def test_senha_valida_vai_no_envio_e_aspas_chegam_iguais():
+    senha = '"Duke092#'  # começa com aspas: a leitura não pode tratar como campo entre aspas
+    corpo = _validar(_preencher({2: {**ANA, "SENHA": senha}})).json()
+    assert corpo["validos"] == 1, corpo
+    assert json.loads(corpo["jsonl"].strip())["SENHA"] == senha
+
+
+def test_senha_fora_da_regra_da_erro_sem_mostrar_a_senha():
+    corpo = _validar(_preencher({2: {**ANA, "SENHA": "abcdefg1@"}})).json()
+    assert corpo["invalidos"] == 1
+    erro = next(e for e in corpo["linhas"][0]["erros"] if e["campo"] == "SENHA")
+    assert "maiúscula" in erro["mensagem"] and "abcdefg1@" not in erro["mensagem"]
+    marcada = load_workbook(io.BytesIO(base64.b64decode(corpo["anotado_b64"])))["Dados"]
+    assert "abcdefg1@" not in marcada["J2"].comment.text
+
+
+def test_sem_senha_avisa_que_vai_a_senha_inicial_da_tela():
+    corpo = _validar(_preencher({2: ANA})).json()
+    assert corpo["validos"] == 1 and "SENHA" not in json.loads(corpo["jsonl"].strip())
+    assert any("Senha inicial" in a for a in corpo["linhas"][0]["avisos"])
+
+
+def test_alterar_ignora_a_senha_mesmo_fora_da_regra():
+    corpo = _validar(_preencher({2: {**ANA, "SENHA": "fraca"}}), operacao="alterar").json()
+    assert corpo["validos"] == 1, corpo
+    assert "SENHA" not in json.loads(corpo["jsonl"].strip())

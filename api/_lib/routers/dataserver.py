@@ -38,6 +38,7 @@ _EXEMPLOS_LOTE = {
         "EMAIL": "usuario.exemplo@exemplo.com", "CODACESSO": "Acesso01",
         "STATUS": "1", "OIDC_ENABLED": "0", "OBRIGAALTERARSENHA": "T",
         "DATAINICIO": "01/01/2026", "IGNORARAUTENTICACAOLDAP": "F", "ULTIMACOLIGADA": "1",
+        "SENHA": "Exemplo@2026",  # fictícia: mostra o formato aceito
     },
 }
 

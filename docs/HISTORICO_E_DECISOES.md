@@ -99,6 +99,7 @@ que ainda falta validar. Atualizado em 09/12/2026. Os hashes entre parênteses s
 |---|---|
 | **Bibliotecas de cadastros em JSON**: Séries (Compras, Estoque e Faturamento) e Tipos de documento (Financeiro), com classificação por etiquetas, pesquisa, download e **envio em massa** pelo Postman facilitado (um POST por registro) | (este commit) |
 | **Planilha-modelo da GUSUARIO enxuta** (v3): 9 colunas (`CODUSUARIO`, `NOME`, `CODACESSO`, `DATAINICIO`, `EMAIL`, `STATUS`, `OBRIGAALTERARSENHA`, `DATAEXPIRACAO`, `ULTIMACOLIGADA`), filtro no cabeçalho, mesmo padrão da planilha do Google; o resto vai com o padrão e continua aceito como coluna a mais | (este commit) |
+| **Coluna SENHA na planilha da GUSUARIO** (v4): senha inicial só na inclusão, com regra (mínimo 8, maiúscula, minúscula, número, especial, sem espaços) validada na planilha e no site; ignorada numa alteração; mascarada no formulário | (este commit) |
 | Corpo do envio aceita vários objetos soltos (`{...},{...}` ou um por linha), não só lista | `2c05373` |
 
 ## 2. Decisões
@@ -140,6 +141,7 @@ que ainda falta validar. Atualizado em 09/12/2026. Os hashes entre parênteses s
 | 17/12 | Inclusão de usuário com `OBRIGAALTERARSENHA`/`ACESSONET` em T/F e `NUMLOGININVALIDO = 0`, `ULTIMACOLIGADA = 1` quando faltam; senha tirada das respostas do RM | A carga dava 0007 (non-null) e o POST só passou com esses campos; o RM devolve a senha criptografada, que reenviada viraria a senha literal | Formato 1/0 deduzido e envio só com os campos da planilha |
 | 17/12 | Séries e tipos de documento numa tabela só (`cadastro_json`, com `tipo`), JSON guardado sem auditoria e sem e-mail | Os dois são JSON do REST com o mesmo fluxo (subir, classificar, enviar); um tipo novo é uma linha em `cadastros_json.py`. A biblioteca é do time inteiro: usuário e e-mail do cliente não ficam nela | Uma tabela e uma tela por cadastro |
 | 17/12 | Modelo da GUSUARIO com 9 colunas, não com os 26 campos do GET | O cliente não sabe preencher os campos de rede, Fluig, redes sociais e OIDC; os padrões (ACESSONET = T, IGNORAR... = F, OIDC = 0) já servem. A leitura continua aceitando todos | Modelo com todos os campos, na ordem do GET |
+| 17/12 | **Senha inicial na planilha** (revê a decisão de nunca pedir senha) | O time precisa de senha por usuário na carga; o RM exige SENHA para incluir. Fica só na inclusão, com regra, nunca em log nem no banco, e a planilha é lida em memória | Uma senha inicial só, digitada na tela, para todos |
 | 09/12 | Biblioteca de parâmetros se chama **Parâmetros Gerais** só em Compras, Estoque e Faturamento; nos demais módulos, **XML de parâmetros** | "Parâmetros Gerais" é o nome da tela no RM de materiais; nos outros módulos o termo confunde com a seção da MIT | Mesmo nome em todos |
 
 ## 3. Pendências

@@ -14,15 +14,15 @@ diferente do que o validador espera. Não depende de Google nem de link.
   `docs/exemplos/cadastro_usuarios_ficticio.xlsx`): 30 usuários, 27 válidos e 3 com erro (linhas 6, 12 e 20).
 
 Abaixo, a especificação do conteúdo do modelo (a mesma vale para uma planilha do Google, se preferir
-montar uma à mão). Desde a versão 3 o modelo é **enxuto**: 9 colunas, só o que o cliente costuma
-saber, com os nomes técnicos do `GlbUsuarioData` e valores como o RM grava (1/0, T/F). A lista de
+montar uma à mão). Desde a versão 3 o modelo é **enxuto**: só o que o cliente costuma saber (na
+versão 4 entrou a coluna `SENHA`, a senha inicial), com os nomes técnicos do `GlbUsuarioData` e valores como o RM grava (1/0, T/F). A lista de
 colunas fica em `campos_planilha` (`api/_lib/dataserver/glb_usuario/modulo.py`).
 
 Os demais campos vão com o padrão: `ACESSONET` = T, `IGNORARAUTENTICACAOLDAP` = F,
 `OIDC_ENABLED` = 0 e, na inclusão, `NUMLOGININVALIDO` = 0. Se um cliente precisar de algum deles
 (ex.: `CODUSUARIOREDE`/`DOMINIOREDE` para login de rede), basta **acrescentar a coluna** com o nome
-técnico (tabela "Outros campos aceitos"): a leitura reconhece qualquer campo do schema. Credenciais
-(`SENHA`...) e campos controlados pelo RM nunca entram na planilha.
+técnico (tabela "Outros campos aceitos"): a leitura reconhece qualquer campo do schema. Os outros
+segredos (`TOTPSECRETKEY`, senhas de redes sociais...) e os campos controlados pelo RM nunca entram.
 
 ## Aba "Dados"
 Linha 1 = cabeçalho (congelada e protegida). Linhas 2 a 501 = dados (até 500 usuários).
@@ -38,6 +38,7 @@ Linha 1 = cabeçalho (congelada e protegida). Linhas 2 a 501 = dados (até 500 u
 | G | `OBRIGAALTERARSENHA` | | lista `T`, `F` (vazio = T; `1`/`0` também aceitos) |
 | H | `DATAEXPIRACAO` | | data, formato `dd/MM/yyyy` (vazio = sempre válido; não antes de `DATAINICIO`) |
 | I | `ULTIMACOLIGADA` | | inteiro (vazio = 1 na inclusão) |
+| J | `SENHA` | | senha inicial, **só na inclusão**: mínimo 8 caracteres, maiúscula, minúscula, número e caractere especial, sem espaços (validação na própria planilha e no site). Vazia = a *Senha inicial* da tela de envio. Numa alteração é ignorada |
 
 Outros campos aceitos como coluna a mais (fora do modelo):
 
@@ -81,7 +82,7 @@ Texto para o cliente (protegida):
 3. Passe o mouse no título da coluna para ver o que é e como preencher.
 4. Sim/não como o RM grava: `STATUS` `1`/`0`; `OBRIGAALTERARSENHA` `T`/`F` (o texto sai das colunas do modelo).
 5. Colunas com seta têm uma lista: escolha o valor. Datas: DD/MM/AAAA.
-6. **Não informe senha.** Ela não faz parte deste cadastro.
+6. `SENHA`: senha inicial do usuário novo (regra acima); ele troca no primeiro acesso se `OBRIGAALTERARSENHA` = T. Envie a planilha só ao analista, por canal seguro.
 7. Não altere o cabeçalho nem a ordem das colunas.
 8. Ao terminar, avise o analista.
 
@@ -118,4 +119,6 @@ Exemplo de linha (colunas A a I):
 - A proteção e a validação do Google **não são segurança** (o cliente pode colar valores por cima, e o
   dono de uma cópia pode alterar tudo). A ferramenta valida tudo de novo ao receber.
 - Até 500 linhas por lote.
-- A planilha não leva senha nem dado de ninguém; só o cliente digita dados na **cópia dele**.
+- O modelo não leva senha nem dado de ninguém; só o cliente digita dados na **cópia dele**. A cópia
+  preenchida tem as **senhas iniciais**: trate como confidencial (canal seguro, apague depois da
+  carga). O site lê a planilha em memória e não guarda nada dela; o log leva só contagens.

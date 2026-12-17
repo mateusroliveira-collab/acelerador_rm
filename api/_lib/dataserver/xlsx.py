@@ -14,11 +14,12 @@ As travas e validações do Excel NÃO são segurança (dá pra colar valores po
 ou desproteger a planilha): a validação de verdade é a do servidor.
 """
 
+import csv
 import io
 import zipfile
 from datetime import date, datetime
 
-from .base import BOOLEANO, DATA, EMAIL, INTEIRO, TEXTO, Modulo
+from .base import BOOLEANO, DATA, EMAIL, INTEIRO, REGRA_SENHA, SENHA_MINIMO, TEXTO, Modulo
 from .lote import MAX_LINHAS, mapear_colunas
 
 ABA_DADOS = "Dados"
@@ -44,7 +45,25 @@ def _cabecalho(campo) -> str:
     return campo.nome
 
 
+def formula_senha(celula: str) -> str:
+    """
+    Validação do Excel/Google para a senha (a mesma regra de base.problemas_senha):
+    tamanho, maiúscula, minúscula, número, caractere especial e sem espaço. Sem matriz
+    constante nem LET, que a validação de dados não aceita; cabe no limite de 255 caracteres.
+    """
+    c = celula
+    alfanum = 'MID("ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789",ROW($1:$36),1)'
+    return (
+        f"AND(LEN({c})>={SENHA_MINIMO},NOT(EXACT({c},LOWER({c}))),NOT(EXACT({c},UPPER({c}))),"
+        f"SUMPRODUCT(--ISNUMBER(FIND(ROW($1:$10)-1,{c})))>0,"
+        f'LEN({c})>SUMPRODUCT(LEN({c})-LEN(SUBSTITUTE(UPPER({c}),{alfanum},""))),'
+        f'ISERROR(FIND(" ",{c})))'
+    )
+
+
 def _formato_aceito(campo) -> str:
+    if campo.sensivel:
+        return "senha: " + REGRA_SENHA
     if campo.tipo == BOOLEANO:
         sim, nao = campo.valores_booleanos()
         return f"{sim} = sim, {nao} = não"
@@ -91,7 +110,10 @@ def gerar_modelo_xlsx(modulo: Modulo, config: dict | None = None) -> bytes:
 
         faixa = f"{letra}2:{letra}{ultima}"
         dv = None
-        if c.nome in por_campo_lista:  # lista vem da aba Listas
+        if c.sensivel:
+            dv = DataValidation(type="custom", formula1=formula_senha(f"{letra}2"), allow_blank=True)
+            dv.error = "A senha precisa de " + REGRA_SENHA + "."
+        elif c.nome in por_campo_lista:  # lista vem da aba Listas
             dv = DataValidation(type="list", formula1=f"{ABA_LISTAS}!$A$2:$A${LINHA_FINAL_LISTA}", allow_blank=True)
             dv.error = "Escolha um código da lista (aba Listas)."
         elif c.tipo == BOOLEANO:  # valores como o RM grava: 1/0 ou T/F
@@ -164,7 +186,9 @@ def gerar_modelo_xlsx(modulo: Modulo, config: dict | None = None) -> bytes:
         "4. Sim/não vai como o RM grava" + (f" ({sim_nao}); o primeiro valor é sim." if sim_nao else "."),
         "5. Colunas com seta têm uma lista: escolha o valor. Datas: DD/MM/AAAA.",
         "6. Deixe vazio o que não souber -- exceto as colunas obrigatórias.",
-        "7. NÃO informe senha: ela não faz parte deste cadastro.",
+        "7. SENHA (se a coluna existir): senha inicial de cada usuário novo, " + REGRA_SENHA + ". "
+        "Ela só vale para incluir; o usuário troca no primeiro acesso se OBRIGAALTERARSENHA = T. "
+        "Envie esta planilha só ao seu analista, por canal seguro.",
         "8. Não altere o cabeçalho (linha 1) nem a ordem das colunas.",
         "9. Ao terminar, salve e envie a planilha ao seu analista.",
         "",
@@ -276,8 +300,12 @@ def ler_planilha(conteudo: bytes) -> tuple[str, list[int], dict]:
         raise XlsxInvalido("A primeira linha da aba Dados (cabeçalho) está vazia.")
     if not linhas:
         raise XlsxInvalido("Nenhuma linha preenchida na aba Dados.")
-    texto = "\n".join(["\t".join(cabecalho)] + ["\t".join(l) for l in linhas])
-    return texto, numeros, meta
+    # csv.writer (e não "\t".join): um valor com aspas -- ex.: uma senha -- volta igual na leitura.
+    buf = io.StringIO()
+    escritor = csv.writer(buf, delimiter="\t", lineterminator="\n")
+    escritor.writerow(cabecalho)
+    escritor.writerows(linhas)
+    return buf.getvalue(), numeros, meta
 
 
 # ----------------------------------------------------------------------------

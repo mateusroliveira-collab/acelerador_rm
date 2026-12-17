@@ -74,9 +74,10 @@ def test_alterar_gera_script_com_put_e_chave_na_url():
     assert '"SENHA"' not in r["jsonl"]  # credencial (a chave exata), não OBRIGAALTERARSENHA
 
 
-def test_lote_nao_leva_senha_mesmo_que_venha_coluna():
-    r = lote(f"{CAB};SENHA\nana.teste;Ana;;Acesso01;sim;18/11/2026;segredo123")
-    assert "segredo123" not in r["jsonl"] and any("SENHA" in a for a in r["avisos_gerais"])
+def test_lote_leva_a_senha_da_coluna_so_na_inclusao():
+    texto = f"{CAB};SENHA\nana.teste;Ana;;Acesso01;sim;18/11/2026;Segredo@123"
+    assert '"SENHA": "Segredo@123"' in lote(texto)["jsonl"]
+    assert "Segredo@123" not in lote(texto, "alterar")["jsonl"]
 
 
 @pytest.mark.parametrize("texto", ["", "   ", CAB, "\n\n"])
@@ -115,7 +116,7 @@ def test_rotas_lote_e_modelo():
     modelo = c.get("/api/dataserver/glb-usuario/modelo-csv")
     assert modelo.status_code == 200 and "attachment" in modelo.headers["content-disposition"]
     texto = modelo.content.decode("utf-8-sig")
-    assert texto.startswith("CODUSUARIO;") and "SENHA" not in texto.splitlines()[0].split(";")
+    assert texto.startswith("CODUSUARIO;") and texto.splitlines()[0].split(";")[-1] == "SENHA"
 
     # o modelo, sem editar, tem que passar na própria validação
     r = c.post("/api/dataserver/glb-usuario/lote", json={"operacao": "incluir", "texto": texto})

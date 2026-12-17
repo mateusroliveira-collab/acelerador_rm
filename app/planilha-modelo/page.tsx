@@ -92,7 +92,9 @@ export default function PlanilhaModeloPage() {
             </li>
             <li>Datas no formato DD/MM/AAAA.</li>
             <li>
-              <strong>Não informe senha.</strong> Ela não faz parte deste cadastro.
+              <strong>SENHA</strong>: senha inicial de cada usuário novo, com no mínimo 8 caracteres, letra
+              maiúscula, letra minúscula, número e caractere especial (ex.: @ # $ %), sem espaços. No
+              primeiro acesso o usuário troca a senha. Envie a planilha só ao seu analista.
             </li>
             <li>Não altere o cabeçalho (primeira linha) nem a ordem das colunas.</li>
             <li>Salve o arquivo e envie ao seu analista.</li>

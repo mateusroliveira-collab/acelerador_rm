@@ -15,15 +15,17 @@ OBRIGAALTERARSENHA e ACESSONET em T/F, NUMLOGININVALIDO e ULTIMACOLIGADA preench
 sem esses campos dava 0007 ("non-null"). O RM devolve a SENHA criptografada: esse valor nunca é
 reenviado (viraria a senha literal).
 
+SENHA (senha inicial): coluna da planilha, só para INCLUSÃO, com a regra de base.REGRA_SENHA
+(mínimo 8, maiúscula, minúscula, número e especial). Numa alteração é ignorada (nunca vai num
+PUT). Vazia = a "Senha inicial" da tela de envio. A ferramenta não gera nem guarda senha: a
+planilha é lida em memória e o log leva só contagens.
+
 DE PROPÓSITO fora da planilha e do envio (saem null no JSON):
- - SENHA (e qualquer credencial): a ferramenta nunca pede nem gera senha;
-   no RM a senha de usuário novo fica desabilitada, e a primeira senha segue
-   o fluxo de "Alterar senha no próximo login";
  - segredos (TOTPSECRETKEY, senhas de redes sociais, histórico de senhas);
  - campos controlados pelo RM (último acesso, logins inválidos, CONTROLE...).
 """
 
-from ..base import BOOLEANO, DATA, EMAIL, INTEIRO, TEXTO, Campo, Modulo, valor_no_payload
+from ..base import BOOLEANO, DATA, EMAIL, INTEIRO, REGRA_SENHA, TEXTO, Campo, Modulo, valor_no_payload
 
 # Fuso usado nas datas (o RM devolve "-03:00"/"-02:00" conforme o horário de verão).
 FUSO_PADRAO = "-03:00"
@@ -72,6 +74,9 @@ CAMPOS = (
     Campo("OIDC_ENABLED", "Login OIDC", tipo=BOOLEANO, padrao=False, obrigatorio=True,
           ajuda="1 = sim; 0 = não. Vazio = 0."),
     Campo("CONFIRMABTNOK", "Confirma botão OK", tipo=INTEIRO, aba="Outros", ajuda=_INFERIDO),
+    Campo("SENHA", "Senha inicial", sensivel=True, so_inclusao=True, aba="Senha",
+          ajuda="Só para usuário novo; " + REGRA_SENHA + ". Vazia = a Senha inicial da tela de envio. "
+                "Nunca vai numa alteração."),
     Campo("ULTIMACOLIGADA", "Última coligada", tipo=INTEIRO, aba="Outros",
           ajuda="Código da coligada que abre por padrão."),
     Campo("DIASEXPSENHA", "Força a troca de senha a cada (dias)", tipo=INTEIRO,
@@ -92,7 +97,8 @@ CAMPOS = (
 _POR_NOME = {c.nome: c for c in CAMPOS}
 # Garantias do formato: campos do schema na mesma ordem do GET, sem credencial.
 assert [c.nome for c in CAMPOS] == [k for k in CAMPOS_GET if k in _POR_NOME]
-assert not set(_POR_NOME) & set(CREDENCIAIS + CONTROLADOS_PELO_RM)
+# SENHA é o único segredo no schema (senha inicial, só na inclusão; ver campo_senha).
+assert not set(_POR_NOME) & (set(CREDENCIAIS + CONTROLADOS_PELO_RM) - {"SENHA"})
 
 
 def _regras(valores: dict, operacao: str) -> list[dict]:
@@ -115,6 +121,10 @@ def _avisos(valores: dict, operacao: str) -> list[str]:
         avisos.append("Login OIDC ligado sem e-mail: normalmente o provedor identifica o usuário pelo e-mail.")
     if not valores.get("STATUS"):
         avisos.append("O usuário será gerado INATIVO (STATUS 0).")
+    if operacao == "incluir" and not valores.get("SENHA"):
+        avisos.append("Sem senha: no envio vai a Senha inicial informada na tela (Opções de envio).")
+    if operacao == "incluir" and valores.get("SENHA") and not valores.get("OBRIGAALTERARSENHA"):
+        avisos.append("Senha definida na planilha e OBRIGAALTERARSENHA = F: o usuário não será obrigado a trocá-la.")
     return avisos
 
 
@@ -200,14 +210,14 @@ MODULO = Modulo(
     entrega=_entrega,
     entrega_lote=_entrega_lote,
     campo_chave="CODUSUARIO",
-    versao_schema="3",  # v3: modelo enxuto (9 colunas); v2: nomes do RM, ordem do GET, 1/0 e T/F
+    versao_schema="4",  # v4: coluna SENHA; v3: modelo enxuto (9 colunas); v2: nomes do RM, 1/0 e T/F
     tabela_xml="GUSUARIO",
     listas_config={"codigos_acesso": "CODACESSO"},
     campos_saida=CAMPOS_GET,
     id_do_registro=lambda payload: payload.get("CODUSUARIO"),
     # SENHA fica de fora desta lista: o RM exige senha para INCLUIR usuário
-    # ("O Campo SENHA é obrigatório!"). A tela manda a senha só em inclusão e
-    # nunca num PUT (campo_senha); a planilha continua sem coluna de senha.
+    # ("O Campo SENHA é obrigatório!"). Vem da planilha ou da "Senha inicial" da tela,
+    # só em inclusão e nunca num PUT (campo_senha).
     campos_nao_enviar=tuple(c for c in CREDENCIAIS if c != "SENHA") + CONTROLADOS_PELO_RM,
     campo_senha="SENHA",
     # Sem estes o RM recusa a inclusão com 0007 (confirmado em 12/2026). NUMLOGININVALIDO é do RM
@@ -218,16 +228,18 @@ MODULO = Modulo(
     # coluna a mais, com o nome técnico, que a leitura aceita.
     campos_planilha=(
         "CODUSUARIO", "NOME", "CODACESSO", "DATAINICIO", "EMAIL", "STATUS",
-        "OBRIGAALTERARSENHA", "DATAEXPIRACAO", "ULTIMACOLIGADA",
+        "OBRIGAALTERARSENHA", "DATAEXPIRACAO", "ULTIMACOLIGADA", "SENHA",
     ),
     nao_validado=(
         "Tamanhos máximos dos campos não foram confirmados (só há um teto geral de 255 caracteres).",
         "Confirmados num POST real: OBRIGAALTERARSENHA e ACESSONET em T/F, NUMLOGININVALIDO e "
         "ULTIMACOLIGADA inteiros. Ainda inferidos: DIASEXPSENHA, INTEGRADOFLUIG, CONFIRMABTNOK e "
         "FULLDETERMINED (inteiros).",
-        "Credenciais (SENHA, TOTPSECRETKEY, senhas de redes sociais, ULTIMASSENHAS) e campos que o RM "
+        "A regra da senha (mínimo 8, maiúscula, minúscula, número e especial) é a combinada com o time; "
+        "a política de senha configurada no RM do cliente pode exigir mais.",
+        "Credenciais (TOTPSECRETKEY, senhas de redes sociais, ULTIMASSENHAS) e campos que o RM "
         "controla (último acesso, logins inválidos, CONTROLE, DTAEXPSENHA) saem null no JSON. A SENHA "
-        "vai só na inclusão (o RM exige), pela \"Senha inicial\" da tela ou preenchida no JSON; nunca num PUT. "
+        "vai só na inclusão (o RM exige), pela coluna SENHA da planilha ou pela \"Senha inicial\" da tela; nunca num PUT. "
         "NUMLOGININVALIDO = 0 e ULTIMACOLIGADA = 1 entram sozinhos na inclusão quando faltam.",
         "A URL do REST, a porta e a autenticação são do seu ambiente (placeholders nas instruções).",
         "A alteração (PUT) usa o código do usuário na URL -- confirme no seu ambiente.",

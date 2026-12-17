@@ -94,12 +94,20 @@ def test_payload_de_envio_segue_a_ordem_do_get_sem_nulls():
     assert None not in payload.values()  # num PUT, null apagaria o valor no RM
 
 
-def test_payload_nunca_leva_senha_nem_campos_do_rm():
-    normalizados, _ = normalizar_e_validar(MODULO, {**VALIDO, "SENHA": "x", "TOTPSECRETKEY": "y"}, "incluir")
+def test_payload_nunca_leva_segredos_nem_campos_do_rm():
+    normalizados, _ = normalizar_e_validar(MODULO, {**VALIDO, "SENHA": "Duke092#", "TOTPSECRETKEY": "y"}, "incluir")
     payload = gerar_payload(normalizados)
-    proibidos = {"SENHA", "TOTPSECRETKEY", "SENHATWITTER", "SENHAFACEBOOK", "SENHALINKEDIN",
+    proibidos = {"TOTPSECRETKEY", "SENHATWITTER", "SENHAFACEBOOK", "SENHALINKEDIN",
                  "DATAULTIMOACESSO", "CONTROLE", "ULTIMASSENHAS", "NUMLOGININVALIDO"}
     assert proibidos.isdisjoint(payload)
+    assert payload["SENHA"] == "Duke092#"  # senha inicial: só na inclusão
+
+
+def test_senha_so_na_inclusao_e_dentro_da_regra():
+    _, erros = normalizar_e_validar(MODULO, {**VALIDO, "SENHA": "fraca"}, "incluir")
+    assert [e["campo"] for e in erros] == ["SENHA"] and "fraca" not in erros[0]["mensagem"]
+    normalizados, erros = normalizar_e_validar(MODULO, {**VALIDO, "SENHA": "fraca"}, "alterar")
+    assert erros == [] and "SENHA" not in gerar_payload(normalizados)
 
 
 def test_email_invalido():

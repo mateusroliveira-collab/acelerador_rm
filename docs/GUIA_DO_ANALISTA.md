@@ -185,7 +185,8 @@ O RM recusou por uma restrição do banco. Causas comuns:
    pela tela consulta antes e **pula** quem já existe (ou **altera**, em *Opções de envio*).
 2. **"non-null": faltou um campo que a inclusão exige.** Num RM real, o usuário novo só foi gravado
    com `SENHA`, `OBRIGAALTERARSENHA` e `ACESSONET` em `T`/`F`, `NUMLOGININVALIDO` e
-   `ULTIMACOLIGADA`. A tela já manda todos: a senha vem da **Senha inicial** (*Opções de envio*),
+   `ULTIMACOLIGADA`. A tela já manda todos: a senha vem da coluna `SENHA` da planilha ou, se vazia, da
+   **Senha inicial** (*Opções de envio*),
    `NUMLOGININVALIDO = 0` e `ULTIMACOLIGADA = 1` entram sozinhos quando faltam.
 3. **Um código ligado não existe nessa base** — no cadastro de usuário, o `CODACESSO`.
 4. **O JSON do GET foi enviado inteiro num POST** (`messages`/`data`, com `id` e `"SENHA": null`).
@@ -197,7 +198,15 @@ outro, separados por vírgula ou um por linha). O contador da aba mostra quantos
 faz um POST por usuário, com o resultado de cada um. Uma `SENHA` dentro do registro vale só para
 aquele usuário; quem vier sem ela recebe a **Senha inicial**.
 
-O que o gerador **nunca** faz: gerar senha ou campos controlados pelo RM. Teste de exemplo:
+**Senha na planilha (coluna `SENHA`).** Senha inicial de cada usuário novo: mínimo 8 caracteres,
+com maiúscula, minúscula, número e caractere especial, sem espaços. A planilha recusa fora da regra
+e o site confere de novo (o erro diz o que falta, sem mostrar a senha). Só vale para **incluir**:
+numa alteração a coluna é ignorada. Mantenha `OBRIGAALTERARSENHA` = T para o usuário trocar no
+primeiro acesso. A planilha preenchida tem senhas: peça ao cliente que envie por canal seguro e
+apague depois da carga. No formulário e na prévia a senha aparece mascarada; no *Corpo* do envio ela
+aparece como está (é o que vai para o RM).
+
+O que o gerador **nunca** faz: gerar senha, guardar a planilha ou preencher campos controlados pelo RM. Teste de exemplo:
 `docs/exemplos/cadastro_usuarios_ficticio.xlsx` (30 usuários fictícios; esperado 27 válidos e 3 com
 erro nas linhas 6, 12 e 20).
 

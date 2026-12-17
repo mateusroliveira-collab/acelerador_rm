@@ -44,6 +44,7 @@ def main(saida: str = "cadastro_usuarios_ficticio.xlsx") -> None:
             "EMAIL": f"{login}@exemplo.com",
             "OBRIGAALTERARSENHA": "T",
             "ULTIMACOLIGADA": 1,
+            "SENHA": f"Teste@{1000 + i}",  # fictícia
         }
         for campo, valor in valores.items():
             ws.cell(row=linha, column=col[campo], value=valor)

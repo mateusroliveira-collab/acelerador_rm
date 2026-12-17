@@ -21,6 +21,32 @@ TEXTO, EMAIL, INTEIRO, BOOLEANO, DATA = "texto", "email", "inteiro", "booleano",
 _RE_EMAIL = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 LIMITE_TEXTO_PADRAO = 255  # só um teto de sanidade; limites reais por campo, quando conhecidos
 
+# Regra da senha inicial (campos `sensivel`): a mesma da validação da planilha (xlsx.py).
+SENHA_MINIMO = 8
+REGRA_SENHA = (
+    f"mínimo de {SENHA_MINIMO} caracteres, com letra maiúscula, letra minúscula, número e "
+    "caractere especial (ex.: @ # $ %), sem espaços"
+)
+_ALFANUMERICOS = frozenset("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789")
+
+
+def problemas_senha(senha: str) -> list[str]:
+    """O que falta na senha para seguir a regra (vazio = ok). Nunca devolve a própria senha."""
+    falta = []
+    if len(senha) < SENHA_MINIMO:
+        falta.append(f"ter pelo menos {SENHA_MINIMO} caracteres")
+    if senha == senha.lower():
+        falta.append("ter letra maiúscula")
+    if senha == senha.upper():
+        falta.append("ter letra minúscula")
+    if not any(ch in "0123456789" for ch in senha):
+        falta.append("ter número")
+    if all(ch in _ALFANUMERICOS for ch in senha):
+        falta.append("ter caractere especial (ex.: @ # $ %)")
+    if any(ch.isspace() for ch in senha):
+        falta.append("não ter espaços")
+    return falta
+
 
 @dataclass(frozen=True)
 class Campo:
@@ -34,6 +60,10 @@ class Campo:
     tamanho_max: int | None = None
     # Como o booleano vai no payload: "01" -> 1/0, "TF" -> "T"/"F"
     formato_booleano: str = "01"
+    # Senha: segue REGRA_SENHA, a tela mostra como senha e o valor nunca aparece em mensagem.
+    sensivel: bool = False
+    # Só vai na inclusão: numa alteração o campo é ignorado (não troca a senha de ninguém).
+    so_inclusao: bool = False
 
     def para_dict(self, opcoes: list | None = None) -> dict:
         return {
@@ -41,6 +71,7 @@ class Campo:
             "obrigatorio": self.obrigatorio, "padrao": self.padrao,
             "ajuda": self.ajuda, "aba": self.aba, "tamanho_max": self.tamanho_max,
             "formato_booleano": self.formato_booleano if self.tipo == BOOLEANO else None,
+            "sensivel": self.sensivel, "so_inclusao": self.so_inclusao,
             "opcoes": opcoes,  # lista fechada de valores válidos (config do cliente) ou None
         }
 
@@ -150,6 +181,8 @@ def normalizar_e_validar(
         return {}, [{"campo": "operacao", "mensagem": f"Operação inválida: {operacao!r}."}]
 
     for c in modulo.campos:
+        if c.so_inclusao and operacao != "incluir":
+            continue  # ex.: SENHA numa alteração: nem valida, nem vai no envio
         bruto = valores.get(c.nome, c.padrao)
         if c.tipo == BOOLEANO:
             if _vazio(bruto):
@@ -173,6 +206,11 @@ def normalizar_e_validar(
                 erros.append({"campo": c.nome, "mensagem": f"{c.rotulo}: máximo de {limite} caracteres."})
             if c.tipo == EMAIL and not _RE_EMAIL.match(texto):
                 erros.append({"campo": c.nome, "mensagem": f"{c.rotulo}: e-mail inválido."})
+            if c.sensivel:
+                texto = str(bruto)  # senha vai como foi digitada (a regra já recusa espaços)
+                falta = problemas_senha(texto)
+                if falta:
+                    erros.append({"campo": c.nome, "mensagem": f"{c.rotulo} precisa " + ", ".join(falta) + "."})
             saida[c.nome] = texto
         elif c.tipo == INTEIRO:
             try:

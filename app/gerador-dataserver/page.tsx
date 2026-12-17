@@ -15,7 +15,19 @@ type Campo = {
   ajuda: string;
   aba: string;
   opcoes?: string[] | null;
+  /** Senha: input de senha e valor mascarado na prévia. */
+  sensivel?: boolean;
+  /** Só na inclusão (ex.: SENHA): some do formulário numa alteração. */
+  so_inclusao?: boolean;
 };
+
+/** Esconde o valor das chaves de senha num JSON para exibir na tela (o arquivo baixado leva o valor). */
+function mascararSenhasNoTexto(texto: string, campos: string[]): string {
+  return campos.reduce(
+    (t, nome) => t.replace(new RegExp(`("${nome}"\\s*:\\s*)"(?:[^"\\\\]|\\\\.)*"`, "g"), '$1"••••••"'),
+    texto,
+  );
+}
 type Modulo = {
   chave: string;
   nome: string;
@@ -365,7 +377,9 @@ export default function GeradorDataServerPage() {
     }
   }
 
-  const abas = modulo ? Array.from(new Set(modulo.campos.map((c) => c.aba))) : [];
+  const camposDoForm = modulo ? modulo.campos.filter((c) => !(c.so_inclusao && operacao !== "incluir")) : [];
+  const abas = Array.from(new Set(camposDoForm.map((c) => c.aba)));
+  const camposSensiveis = modulo ? modulo.campos.filter((c) => c.sensivel).map((c) => c.nome) : [];
   const linkCliente = typeof window !== "undefined" ? `${window.location.origin}/planilha-modelo` : "/planilha-modelo";
   const { campo, rotulo, botao, botaoSecundario } = estilo;
 
@@ -680,7 +694,7 @@ export default function GeradorDataServerPage() {
           {abas.map((aba) => (
             <Secao key={aba} titulo={aba}>
               <div className="grid gap-4 sm:grid-cols-2">
-                {modulo.campos
+                {camposDoForm
                   .filter((c) => c.aba === aba)
                   .map((c) => {
                     const id = `campo-${c.nome}`;
@@ -713,7 +727,18 @@ export default function GeradorDataServerPage() {
                             ) : (
                               <input
                                 id={id}
-                                type={c.tipo === "data" ? "date" : c.tipo === "inteiro" ? "number" : c.tipo === "email" ? "email" : "text"}
+                                type={
+                                  c.sensivel
+                                    ? "password"
+                                    : c.tipo === "data"
+                                      ? "date"
+                                      : c.tipo === "inteiro"
+                                        ? "number"
+                                        : c.tipo === "email"
+                                          ? "email"
+                                          : "text"
+                                }
+                                autoComplete={c.sensivel ? "new-password" : undefined}
                                 min={c.tipo === "inteiro" ? 0 : undefined}
                                 value={String(valores[c.nome] ?? "")}
                                 onChange={(e) => alterar(c.nome, e.target.value)}
@@ -750,7 +775,9 @@ export default function GeradorDataServerPage() {
                   </ul>
                 </Aviso>
               )}
-              <pre className="max-h-80 overflow-auto rounded-lg border border-line bg-paper p-3 font-mono text-xs text-ink">{resultado.json}</pre>
+              <pre className="max-h-80 overflow-auto rounded-lg border border-line bg-paper p-3 font-mono text-xs text-ink">
+                {mascararSenhasNoTexto(resultado.json, camposSensiveis)}
+              </pre>
               <div className="mt-3 flex flex-wrap gap-2">
                 <button onClick={() => baixar("get")} className={botaoSecundario}>
                   Baixar JSON (formato do GET)
