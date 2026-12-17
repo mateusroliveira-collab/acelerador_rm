@@ -190,6 +190,12 @@ O RM recusou por uma restrição do banco. Causas comuns:
 4. **O JSON do GET foi enviado inteiro num POST** (`messages`/`data`, com `id` e `"SENHA": null`).
    A tela separa os registros e manda um por chamada, sem `id` e sem `null`.
 
+**Vários usuários de uma vez:** o REST do RM recebe um usuário por POST, então quem repete a chamada
+é a tela. Cole todos no *Corpo* (lista `[ {...}, {...} ]`, envelope do GET, ou objetos um depois do
+outro, separados por vírgula ou um por linha). O contador da aba mostra quantos ela leu, e o envio
+faz um POST por usuário, com o resultado de cada um. Uma `SENHA` dentro do registro vale só para
+aquele usuário; quem vier sem ela recebe a **Senha inicial**.
+
 O que o gerador **nunca** faz: gerar senha ou campos controlados pelo RM. Teste de exemplo:
 `docs/exemplos/cadastro_usuarios_ficticio.xlsx` (30 usuários fictícios; esperado 27 válidos e 3 com
 erro nas linhas 6, 12 e 20).
@@ -339,7 +345,7 @@ Se algo der errado, a janela não fecha sozinha: mostra o erro e espera um Enter
    (ex.: `filter=CODCOLIGADA = 1`) e marque **Trazer completo** para vir com os itens de débito e
    crédito (`TITMEVCDB`/`TITMEVCCR`; um GET por evento). Para um só, digite a chave (`1$_$1`).
 3. **Usar como corpo** (ou **Anexar ao corpo**). **Anexar arquivos .json** junta eventos de outros
-   lugares (envelope do GET, lista ou um registro). Dá para editar o JSON à mão.
+   lugares (envelope do GET, lista, um registro ou vários objetos soltos). Dá para editar o JSON à mão.
 4. Coligada diferente no destino? **Trocar para a coligada** muda `CODCOLIGADA` no evento e nos itens
    (e, se marcado, `CODCOLCONTA`), inclusive `id`/`parent_id`.
 5. **Envie**: método **POST**, base de destino ("para: ..."). Marque/desmarque os registros na lista.

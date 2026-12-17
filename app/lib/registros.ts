@@ -26,13 +26,59 @@ export function extrairRegistros(json: unknown): Registro[] {
   return [json];
 }
 
-/** Lê o texto do corpo. Lança Error com mensagem em português se não for JSON. */
+/**
+ * Objetos colados um depois do outro, sem colchetes: "{...},{...}" ou um por
+ * linha (JSONL). Devolve null se o texto não for só isso.
+ */
+function objetosSoltos(texto: string): unknown[] | null {
+  const partes: string[] = [];
+  let profundidade = 0;
+  let inicio = -1;
+  let emTexto = false;
+  let escape = false;
+  for (let i = 0; i < texto.length; i++) {
+    const c = texto[i];
+    if (emTexto) {
+      if (escape) escape = false;
+      else if (c === "\\") escape = true;
+      else if (c === '"') emTexto = false;
+      continue;
+    }
+    if (profundidade === 0) {
+      if (c === "{") {
+        inicio = i;
+        profundidade = 1;
+      } else if (!/[\s,]/.test(c)) return null; // algo fora de um objeto
+      continue;
+    }
+    if (c === '"') emTexto = true;
+    else if (c === "{" || c === "[") profundidade++;
+    else if (c === "}" || c === "]") {
+      profundidade--;
+      if (profundidade === 0) partes.push(texto.slice(inicio, i + 1));
+    }
+  }
+  if (profundidade !== 0 || partes.length < 2) return null;
+  try {
+    return partes.map((p) => JSON.parse(p));
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Lê o texto do corpo: envelope do GET, lista, um registro, ou vários
+ * registros soltos (separados por vírgula ou um por linha). Lança Error com
+ * mensagem em português se não for JSON.
+ */
 export function lerRegistros(texto: string): Registro[] {
   if (!texto.trim()) return [];
   let json: unknown;
   try {
     json = JSON.parse(texto);
   } catch (e) {
+    const soltos = objetosSoltos(texto);
+    if (soltos) return extrairRegistros(soltos);
     const detalhe = e instanceof Error ? e.message : "";
     throw new Error(`O corpo não é um JSON válido. ${detalhe}`.trim());
   }

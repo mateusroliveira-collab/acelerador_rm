@@ -722,7 +722,7 @@ export function PostmanRm({
     const novos: Registro[] = [];
     for (const f of Array.from(lista)) {
       try {
-        novos.push(...extrairRegistros(JSON.parse(await f.text())));
+        novos.push(...lerRegistros(await f.text()));
       } catch {
         setErro(`"${f.name}" não é um JSON válido: não foi anexado.`);
       }
