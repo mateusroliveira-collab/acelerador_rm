@@ -110,6 +110,23 @@ function textoResposta(corpo: unknown) {
   return typeof corpo === "string" ? corpo : JSON.stringify(corpo, null, 2);
 }
 
+/**
+ * Tira o campo de senha de uma resposta do RM (em qualquer nível). O RM devolve a senha
+ * CRIPTOGRAFADA num GET por chave ou na resposta do POST: mostrar não serve, e reenviar esse
+ * valor gravaria o texto criptografado como se fosse a senha.
+ */
+function semCampoSenha(valor: unknown, campo: string | undefined): unknown {
+  if (!campo) return valor;
+  if (Array.isArray(valor)) return valor.map((v) => semCampoSenha(v, campo));
+  if (!valor || typeof valor !== "object") return valor;
+  const saida: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(valor as Record<string, unknown>)) {
+    if (k === campo) continue;
+    saida[k] = semCampoSenha(v, campo);
+  }
+  return saida;
+}
+
 function lerUsuariosSalvos(): Record<string, string> {
   try {
     return JSON.parse(localStorage.getItem(CHAVE_USUARIOS) || "{}") || {};
@@ -145,6 +162,8 @@ export type PostmanRmProps = {
   nomeArquivo?: string;
   /** Campo de senha (ex.: SENHA): vai só em inclusão, nunca num PUT; "Senha inicial" preenche quem vier sem. */
   campoSenha?: string;
+  /** Valores que a inclusão (POST) exige e o registro pode não trazer; nunca vão num PUT. */
+  padroesInclusao?: Record<string, unknown>;
   /** Numera as etapas 1-2-3 (desligue quando a página já numera os próprios passos). */
   numerar?: boolean;
 };
@@ -160,6 +179,7 @@ export function PostmanRm({
   dataserverFixo = false,
   nomeArquivo = "registros",
   campoSenha,
+  padroesInclusao,
   numerar = true,
 }: PostmanRmProps) {
   // Conexão
@@ -600,9 +620,16 @@ export function PostmanRm({
     }
   }
 
-  /** Registro pronto para o envio: limpo e com a senha só na inclusão. */
+  /** Campos que só vão na inclusão: a senha e os padrões de inclusão (o conector os tira de todo PUT). */
+  const camposSoInclusao = [...(campoSenha ? [campoSenha] : []), ...Object.keys(padroesInclusao ?? {})];
+
+  /** Registro pronto para o envio: limpo, com a senha e os padrões de inclusão só no POST. */
   function prepararEnvio(r: Registro): Registro {
     const limpo = limparParaEnvio(r, opcoesLimpeza);
+    for (const [campo, valor] of Object.entries(padroesInclusao ?? {})) {
+      if (metodo === "PUT") delete limpo[campo];
+      else if (metodo === "POST" && (limpo[campo] === undefined || limpo[campo] === null)) limpo[campo] = valor;
+    }
     if (!campoSenha) return limpo;
     const atual = limpo[campoSenha];
     if (atual === null || atual === undefined || String(atual).trim() === "") delete limpo[campoSenha];
@@ -653,7 +680,7 @@ export function PostmanRm({
           metodo,
           caminho,
           registros: parte.map(({ r }) => prepararEnvio(r)),
-          campos_so_inclusao: campoSenha ? [campoSenha] : undefined,
+          campos_so_inclusao: camposSoInclusao.length ? camposSoInclusao : undefined,
           campo_chave: campoChave.trim() || null,
           parar_no_erro: pararNoErro,
           se_existir: metodo === "POST" && !conectorAntigo ? seExistir : undefined,
@@ -710,7 +737,8 @@ export function PostmanRm({
 
   function usarResposta(anexar: boolean) {
     if (!resposta?.corpo) return;
-    const novos = extrairRegistros(resposta.corpo);
+    // Sem a senha: a que vem do RM é criptografada e não serve como senha de inclusão.
+    const novos = extrairRegistros(semCampoSenha(resposta.corpo, campoSenha));
     if (!novos.length) return setErro("A resposta não tem registros (data vazio).");
     setCorpo(textoEnvelope(anexar ? [...registros, ...novos] : novos));
     setMetodo("POST");
@@ -1386,10 +1414,10 @@ export function PostmanRm({
                 )}
                 {resposta.corpo !== undefined && (
                   <>
-                    <button onClick={() => copiar(textoResposta(resposta.corpo), "resp")} className={`${botaoSec} ${resposta.ok ? "" : "ml-auto"}`}>
+                    <button onClick={() => copiar(textoResposta(semCampoSenha(resposta.corpo, campoSenha)), "resp")} className={`${botaoSec} ${resposta.ok ? "" : "ml-auto"}`}>
                       {copiado === "resp" ? "Copiado!" : "Copiar"}
                     </button>
-                    <button onClick={() => baixarJson(textoResposta(resposta.corpo), `${nomeArquivo}_resposta.json`)} className={botaoSec}>
+                    <button onClick={() => baixarJson(textoResposta(semCampoSenha(resposta.corpo, campoSenha)), `${nomeArquivo}_resposta.json`)} className={botaoSec}>
                       Baixar
                     </button>
                   </>
@@ -1403,7 +1431,7 @@ export function PostmanRm({
               )}
               {resposta.corpo !== undefined && (
                 <pre className="mt-2 max-h-96 overflow-auto rounded-lg border border-line bg-paper p-3 font-mono text-xs text-ink">
-                  {textoResposta(resposta.corpo)}
+                  {textoResposta(semCampoSenha(resposta.corpo, campoSenha))}
                 </pre>
               )}
               {resposta.truncado && <p className="mt-1 text-xs text-muted">Resposta grande: mostrando só o começo.</p>}

@@ -59,6 +59,8 @@ def test_payload_tem_formato_do_exemplo_do_rm():
     assert payload["IGNORARAUTENTICACAOLDAP"] == "F"  # string T/F, como no exemplo
     assert payload["DATAINICIO"] == "2026-11-18T00:00:00-03:00"  # ISO com fuso
     assert "DATAEXPIRACAO" not in payload  # vazio = sempre válido
+    # Como o RM gravou num POST real (12/2026): T/F, com "T" quando a planilha não informa
+    assert payload["OBRIGAALTERARSENHA"] == "T" and payload["ACESSONET"] == "T"
 
 
 # Chaves do GET real de GlbUsuarioData, na ordem em que o RM devolve.
@@ -190,3 +192,5 @@ def test_modulo_informa_senha_so_na_inclusao():
     assert m["campo_senha"] == "SENHA"
     assert "SENHA" not in m["campos_nao_enviar"]  # o RM exige senha para incluir usuário
     assert {"TOTPSECRETKEY", "ULTIMASSENHAS", "SENHATWITTER", "id"} <= set(m["campos_nao_enviar"])
+    # sem estes o RM recusou a inclusão com 0007 (non-null); a tela os põe só no POST
+    assert m["padroes_inclusao"] == {"NUMLOGININVALIDO": 0, "ULTIMACOLIGADA": 1}

@@ -87,6 +87,9 @@ class Modulo:
     campos_nao_enviar: tuple[str, ...] = field(default_factory=tuple)
     # Campo de senha: vai só em inclusão (POST), nunca em alteração (PUT).
     campo_senha: str | None = None
+    # Valores que a inclusão (POST) precisa e o registro pode não trazer (campos que o RM não
+    # preenche sozinho). Entram só no POST, quando o registro não tem o campo; nunca num PUT.
+    padroes_inclusao: dict[str, Any] = field(default_factory=dict)
 
     def para_dict(self, config: dict | None = None) -> dict:
         por_campo = {campo: chave for chave, campo in self.listas_config.items()}
@@ -102,6 +105,7 @@ class Modulo:
             "nao_validado": list(self.nao_validado),
             "campos_nao_enviar": list(self.campos_nao_enviar),
             "campo_senha": self.campo_senha,
+            "padroes_inclusao": dict(self.padroes_inclusao),
             "lote": True,
         }
 

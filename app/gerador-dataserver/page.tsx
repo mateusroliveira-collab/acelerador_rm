@@ -27,6 +27,7 @@ type Modulo = {
   nao_validado: string[];
   campos_nao_enviar?: string[];
   campo_senha?: string | null;
+  padroes_inclusao?: Record<string, string | number | boolean | null>;
   planilha_modelo_url?: string | null;
   planilha_modelo_xlsx_url?: string | null;
 };
@@ -794,6 +795,7 @@ function EnvioAoRm({ modulo, operacao, registros }: { modulo: Modulo; operacao: 
       campoChavePadrao={modulo.campo_chave ?? ""}
       camposNaoEnviar={modulo.campos_nao_enviar ?? []}
       campoSenha={modulo.campo_senha ?? undefined}
+      padroesInclusao={modulo.padroes_inclusao}
       registrosIniciais={registros}
       metodoInicial={operacao === "alterar" ? "PUT" : "POST"}
       nomeArquivo={`${modulo.dataserver}_${operacao}`}

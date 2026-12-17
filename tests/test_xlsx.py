@@ -167,7 +167,8 @@ def test_valores_no_formato_do_rm_e_sim_nao_antigo():
     corpo = _validar(_preencher({2: rm, 3: antigo})).json()
     assert corpo["validos"] == 2
     a, b = [json.loads(l) for l in corpo["jsonl"].strip().splitlines()]
-    assert (a["STATUS"], a["OIDC_ENABLED"], a["IGNORARAUTENTICACAOLDAP"], a["OBRIGAALTERARSENHA"]) == (0, 1, "T", 0)
+    # OBRIGAALTERARSENHA: o RM grava T/F (confirmado num POST real); 0/1 da planilha antiga continua aceito
+    assert (a["STATUS"], a["OIDC_ENABLED"], a["IGNORARAUTENTICACAOLDAP"], a["OBRIGAALTERARSENHA"]) == (0, 1, "T", "F")
     assert (b["STATUS"], b["IGNORARAUTENTICACAOLDAP"]) == (0, "T")
 
 

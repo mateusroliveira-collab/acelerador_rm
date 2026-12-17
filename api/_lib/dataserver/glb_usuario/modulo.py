@@ -10,6 +10,11 @@ Formato: a planilha e o JSON seguem o retorno do GET -- nomes técnicos dos
 campos, na mesma ordem, booleanos como o RM grava (1/0 e T/F) e, no JSON,
 o envelope {"messages", "length", "data"} com todas as chaves do GET.
 
+Inclusão (POST) confirmada num RM real (12/2026): o usuário novo foi gravado com SENHA,
+OBRIGAALTERARSENHA e ACESSONET em T/F, NUMLOGININVALIDO e ULTIMACOLIGADA preenchidos; a carga
+sem esses campos dava 0007 ("non-null"). O RM devolve a SENHA criptografada: esse valor nunca é
+reenviado (viraria a senha literal).
+
 DE PROPÓSITO fora da planilha e do envio (saem null no JSON):
  - SENHA (e qualquer credencial): a ferramenta nunca pede nem gera senha;
    no RM a senha de usuário novo fica desabilitada, e a primeira senha segue
@@ -72,8 +77,9 @@ CAMPOS = (
     Campo("DIASEXPSENHA", "Força a troca de senha a cada (dias)", tipo=INTEIRO,
           ajuda="Deixe vazio para não forçar a troca periódica."),
     Campo("OBRIGAALTERARSENHA", "Alterar senha no próximo login", tipo=BOOLEANO, padrao=True,
-          ajuda="1 = sim; 0 = não. Vazio = 1."),
-    Campo("ACESSONET", "Acesso .NET", tipo=INTEIRO, aba="Outros", ajuda=_INFERIDO),
+          formato_booleano="TF", ajuda="T = sim; F = não. Vazio = T."),
+    Campo("ACESSONET", "Acesso .NET", tipo=BOOLEANO, padrao=True, aba="Outros", formato_booleano="TF",
+          ajuda="T = pode entrar no RM; F = não. Vazio = T (o RM exige o campo na inclusão)."),
     Campo("LIVEID", "Live ID", aba="Outros"),
     Campo("USUARIOTWITTER", "Usuário Twitter", aba="Outros"),
     Campo("USUARIOFACEBOOK", "Usuário Facebook", aba="Outros"),
@@ -204,14 +210,18 @@ MODULO = Modulo(
     # nunca num PUT (campo_senha); a planilha continua sem coluna de senha.
     campos_nao_enviar=tuple(c for c in CREDENCIAIS if c != "SENHA") + CONTROLADOS_PELO_RM,
     campo_senha="SENHA",
+    # Sem estes o RM recusa a inclusão com 0007 (confirmado em 12/2026). NUMLOGININVALIDO é do RM
+    # (sai da planilha) e ULTIMACOLIGADA = 1 só quando a planilha não informa.
+    padroes_inclusao={"NUMLOGININVALIDO": 0, "ULTIMACOLIGADA": 1},
     nao_validado=(
         "Tamanhos máximos dos campos não foram confirmados (só há um teto geral de 255 caracteres).",
-        "Os formatos de OBRIGAALTERARSENHA (1/0), DIASEXPSENHA, INTEGRADOFLUIG, CONFIRMABTNOK, "
-        "ULTIMACOLIGADA, ACESSONET e FULLDETERMINED (inteiros) foram inferidos: o exemplo recebido "
-        "só tinha esses campos vazios ou zerados.",
+        "Confirmados num POST real: OBRIGAALTERARSENHA e ACESSONET em T/F, NUMLOGININVALIDO e "
+        "ULTIMACOLIGADA inteiros. Ainda inferidos: DIASEXPSENHA, INTEGRADOFLUIG, CONFIRMABTNOK e "
+        "FULLDETERMINED (inteiros).",
         "Credenciais (SENHA, TOTPSECRETKEY, senhas de redes sociais, ULTIMASSENHAS) e campos que o RM "
         "controla (último acesso, logins inválidos, CONTROLE, DTAEXPSENHA) saem null no JSON. A SENHA "
-        "vai só na inclusão (o RM exige), pela \"Senha inicial\" da tela ou preenchida no JSON; nunca num PUT.",
+        "vai só na inclusão (o RM exige), pela \"Senha inicial\" da tela ou preenchida no JSON; nunca num PUT. "
+        "NUMLOGININVALIDO = 0 e ULTIMACOLIGADA = 1 entram sozinhos na inclusão quando faltam.",
         "A URL do REST, a porta e a autenticação são do seu ambiente (placeholders nas instruções).",
         "A alteração (PUT) usa o código do usuário na URL -- confirme no seu ambiente.",
         "O XML (DataSet para SaveRecord) foi inferido do padrão do RM e não foi confirmado: valide em homologação.",

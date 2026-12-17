@@ -41,10 +41,10 @@ Linha 1 = cabeçalho (congelada e protegida). Linhas 2 a 501 = dados (até 500 u
 | M | `INTEGRADOFLUIG` | | inteiro (vazio = não envia) |
 | N | `OIDC_ENABLED` | Sim | lista `1`, `0` (vazio = 0) |
 | O | `CONFIRMABTNOK` | | inteiro *(tipo inferido)* |
-| P | `ULTIMACOLIGADA` | | inteiro |
+| P | `ULTIMACOLIGADA` | | inteiro (vazio = 1 na inclusão) |
 | Q | `DIASEXPSENHA` | | inteiro, 0 ou maior |
-| R | `OBRIGAALTERARSENHA` | | lista `1`, `0` (vazio = 1) |
-| S | `ACESSONET` | | inteiro *(tipo inferido)* |
+| R | `OBRIGAALTERARSENHA` | | lista `T`, `F` (vazio = T; `1`/`0` também aceitos) |
+| S | `ACESSONET` | | lista `T`, `F` (vazio = T) |
 | T | `LIVEID` | | texto |
 | U | `USUARIOTWITTER` | | texto |
 | V | `USUARIOFACEBOOK` | | texto |

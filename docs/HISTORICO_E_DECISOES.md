@@ -130,6 +130,7 @@ que ainda falta validar. Atualizado em 09/12/2026. Os hashes entre parênteses s
 | 09/12 | MITs de referência **não** vão para o Git; testes dos interpretadores com MIT sintética | As MITs trazem dados reais de clientes | Usar trechos reais nos testes |
 | 09/12 | DIRF tratada como extinta (aviso no Fiscal) | Substituída pela EFD-Reinf/eSocial a partir de 2025; MIT que ainda a cita precisa de revisão | Aceitar DIRF sem aviso |
 | 09/12 | **Compras, Estoque e Faturamento é um módulo só** (`materiais`); chaves e links antigos (`compras`, `estoque`, `faturamento`) redirecionam | É um produto só no RM (mesmos parâmetros 04.xx, fórmulas T e tipos de movimento); três módulos repetiam o mesmo conteúdo | Três módulos separados |
+| 17/12 | Inclusão de usuário com `OBRIGAALTERARSENHA`/`ACESSONET` em T/F e `NUMLOGININVALIDO = 0`, `ULTIMACOLIGADA = 1` quando faltam; senha tirada das respostas do RM | A carga dava 0007 (non-null) e o POST só passou com esses campos; o RM devolve a senha criptografada, que reenviada viraria a senha literal | Formato 1/0 deduzido e envio só com os campos da planilha |
 | 09/12 | Biblioteca de parâmetros se chama **Parâmetros Gerais** só em Compras, Estoque e Faturamento; nos demais módulos, **XML de parâmetros** | "Parâmetros Gerais" é o nome da tela no RM de materiais; nos outros módulos o termo confunde com a seção da MIT | Mesmo nome em todos |
 
 ## 3. Pendências
@@ -155,8 +156,10 @@ que ainda falta validar. Atualizado em 09/12/2026. Os hashes entre parênteses s
   caminho é editável na tela.
 - **Eventos contábeis**: nome do DataServer, se o POST aceita as tabelas filhas (`TITMEVCDB`/`TITMEVCCR`)
   no mesmo corpo e o comportamento do GET por chave inexistente (usado no "se já existir").
-- **GlbUsuarioData**: formato de `OBRIGAALTERARSENHA` (1/0) e `DIASEXPSENHA` (inteiro), tamanhos
-  máximos dos campos, aba "Segurança" da tela do RM (não coberta).
+- **GlbUsuarioData**: `DIASEXPSENHA` (inteiro), tamanhos máximos dos campos, aba "Segurança" da tela
+  do RM (não coberta). Confirmado em 12/2026 num POST real: `OBRIGAALTERARSENHA` e `ACESSONET` em
+  T/F; inclusão exige `SENHA`, `NUMLOGININVALIDO` e `ULTIMACOLIGADA`. Falta saber qual desses é
+  de fato obrigatório (todos vão juntos) e conferir o login com a senha inicial.
 - **Saída XML do Gerador**: formato inferido do padrão DataSet do RM.
 - **Modelo Excel**: abrir no Excel real e conferir listas entre abas, recusa de data inválida e
   proteção do cabeçalho.

@@ -180,12 +180,15 @@ envio**.
 
 ### Erro 0007 ("Falha ao ativar restrições... non-null, unique ou foreign-key")
 O RM recusou por uma restrição do banco. Causas comuns:
-1. **O usuário já existe** (ex.: `mestre`) e foi enviado como inclusão. O envio pela tela consulta
-   antes e **pula** quem já existe (ou **altera**, em *Opções de envio*).
-2. **Um código ligado não existe nessa base** — no cadastro de usuário, o `CODACESSO`.
-3. **O JSON do GET foi enviado inteiro num POST** (`messages`/`data`, com `id` e `null` em
-   credenciais e campos do RM). A tela separa os registros e manda um por chamada, sem `id`, sem
-   `null`, sem `SENHA` e sem campos controlados pelo RM.
+1. **"Chave duplicada": o usuário já existe** (ex.: `mestre`) e foi enviado como inclusão. O envio
+   pela tela consulta antes e **pula** quem já existe (ou **altera**, em *Opções de envio*).
+2. **"non-null": faltou um campo que a inclusão exige.** Num RM real, o usuário novo só foi gravado
+   com `SENHA`, `OBRIGAALTERARSENHA` e `ACESSONET` em `T`/`F`, `NUMLOGININVALIDO` e
+   `ULTIMACOLIGADA`. A tela já manda todos: a senha vem da **Senha inicial** (*Opções de envio*),
+   `NUMLOGININVALIDO = 0` e `ULTIMACOLIGADA = 1` entram sozinhos quando faltam.
+3. **Um código ligado não existe nessa base** — no cadastro de usuário, o `CODACESSO`.
+4. **O JSON do GET foi enviado inteiro num POST** (`messages`/`data`, com `id` e `"SENHA": null`).
+   A tela separa os registros e manda um por chamada, sem `id` e sem `null`.
 
 O que o gerador **nunca** faz: gerar senha ou campos controlados pelo RM. Teste de exemplo:
 `docs/exemplos/cadastro_usuarios_ficticio.xlsx` (30 usuários fictícios; esperado 27 válidos e 3 com
@@ -194,22 +197,29 @@ erro nas linhas 6, 12 e 20).
 ---
 
 **No Postman (ou SOAP UI):** o corpo do POST/PUT é **um registro só**, sem `messages`/`data`, sem
-`id`, sem campos `null` e **sem `SENHA`** — o GET devolve a senha como `null` por segurança, e
-mandar `"SENHA": null` de volta num PUT tenta apagar a senha (coluna obrigatória) → 0007. Exemplo de
-PUT em `/rmsrestdataserver/rest/GlbUsuarioData/ana.silva`:
+`id` e sem campos `null`. Inclusão (POST em `/rmsrestdataserver/rest/GlbUsuarioData`), no formato
+que um RM real aceitou:
 ```json
 {
   "CODUSUARIO": "ana.silva",
   "NOME": "Ana Paula Silva",
   "CODACESSO": "Acesso01",
   "STATUS": 1,
-  "DATAINICIO": "2026-11-25T00:00:00-03:00",
+  "DATAINICIO": "2026-12-17T00:00:00-03:00",
   "IGNORARAUTENTICACAOLDAP": "F",
   "EMAIL": "ana.silva@exemplo.com",
   "OIDC_ENABLED": 0,
-  "OBRIGAALTERARSENHA": 1
+  "SENHA": "<senha inicial>",
+  "OBRIGAALTERARSENHA": "T",
+  "ACESSONET": "T",
+  "NUMLOGININVALIDO": 0,
+  "ULTIMACOLIGADA": 1
 }
 ```
+Alteração (PUT em `.../GlbUsuarioData/ana.silva`): o mesmo corpo **sem** `SENHA`,
+`NUMLOGININVALIDO` e `ULTIMACOLIGADA` (um PUT com `"SENHA": null` tenta apagar a senha → 0007).
+A resposta do RM traz a `SENHA` **criptografada**: nunca reenvie esse valor (ele viraria a senha
+literal). A tela tira a senha das respostas que mostra e de "usar a resposta como corpo".
 Na tela, *Opções de envio > Ver como o primeiro registro vai ser enviado > Copiar corpo* dá esse
 corpo pronto.
 
