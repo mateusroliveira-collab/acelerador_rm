@@ -51,7 +51,7 @@ VALORES = {"CODUSUARIO": "ana.teste", "CODACESSO": "Acesso01", "DATAINICIO": "20
 def test_v1_e_alias_respondem_igual_e_so_v1_esta_na_documentacao():
     a = client.get(f"{V1}/modulos").json()
     b = client.get("/api/dataserver/modulos").json()
-    assert a == b and a[0]["versao_schema"] == "2"
+    assert a == b and a[0]["versao_schema"] == "3"
     paths = client.get("/openapi.json").json()["paths"]
     assert any(p.startswith("/api/v1/dataserver") for p in paths)
     assert not any(p.startswith("/api/dataserver") for p in paths)
@@ -143,12 +143,12 @@ def test_config_corrompida_nao_derruba_a_geracao():
 
 def test_versao_do_schema_nas_respostas_e_no_log_sem_dados_pessoais():
     r = client.post(f"{V1}/glb-usuario/gerar", json={"operacao": "incluir", "cliente": "acme", "valores": VALORES})
-    assert r.json()["versao_schema"] == "2"
+    assert r.json()["versao_schema"] == "3"
     db = SessionLocal()
     try:
         ultimo = db.query(RegistroUso).filter_by(ferramenta="dataserver").order_by(RegistroUso.id.desc()).first()
         detalhes = json.loads(ultimo.detalhes)
-        assert detalhes["versao_schema"] == "2" and detalhes["cliente"] == "acme"
+        assert detalhes["versao_schema"] == "3" and detalhes["cliente"] == "acme"
         assert "ana.teste" not in ultimo.detalhes
     finally:
         db.close()
@@ -170,7 +170,7 @@ def test_contrato_com_o_sheets_valores_como_a_planilha_mostra():
     linhas = [json.loads(l) for l in corpo["jsonl"].strip().splitlines()]
     assert linhas[0]["STATUS"] == 1 and linhas[1]["STATUS"] == 0
     assert linhas[1]["DATAEXPIRACAO"] == "2026-12-31T00:00:00-03:00"
-    assert corpo["versao_schema"] == "2"
+    assert corpo["versao_schema"] == "3"
 
 
 def test_erro_do_lote_traz_campo_e_numero_de_linha_da_planilha():

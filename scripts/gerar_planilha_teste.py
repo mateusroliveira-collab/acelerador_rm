@@ -41,10 +41,9 @@ def main(saida: str = "cadastro_usuarios_ficticio.xlsx") -> None:
             "CODACESSO": "Acesso01" if i % 2 == 0 else "Acesso02",
             "STATUS": 1,
             "DATAINICIO": datetime(2026, 12, 1 + i % 28),
-            "IGNORARAUTENTICACAOLDAP": "F",
             "EMAIL": f"{login}@exemplo.com",
-            "OIDC_ENABLED": 0,
-            "OBRIGAALTERARSENHA": 1,
+            "OBRIGAALTERARSENHA": "T",
+            "ULTIMACOLIGADA": 1,
         }
         for campo, valor in valores.items():
             ws.cell(row=linha, column=col[campo], value=valor)

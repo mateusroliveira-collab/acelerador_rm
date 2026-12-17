@@ -94,6 +94,13 @@ que ainda falta validar. Atualizado em 09/12/2026. Os hashes entre parênteses s
 | **Dicionário de XMLs** (antigo Buscador): nome amigável, descrição editável, filtro por módulo, contribuição de vários arquivos | (este commit) |
 | **Interpretadores MIT 041 independentes** para Patrimônio, Fiscal, Financeiro e Contábil, montados sobre as MITs de referência de cada módulo: seções esperadas, dados extraídos, escopo, pontos de atenção com trecho e links para os parâmetros relacionados | (este commit) |
 
+### Fase 9 — Séries e Tipos de documento (17/12/2026)
+| Entrega | Commit |
+|---|---|
+| **Bibliotecas de cadastros em JSON**: Séries (Compras, Estoque e Faturamento) e Tipos de documento (Financeiro), com classificação por etiquetas, pesquisa, download e **envio em massa** pelo Postman facilitado (um POST por registro) | (este commit) |
+| **Planilha-modelo da GUSUARIO enxuta** (v3): 9 colunas (`CODUSUARIO`, `NOME`, `CODACESSO`, `DATAINICIO`, `EMAIL`, `STATUS`, `OBRIGAALTERARSENHA`, `DATAEXPIRACAO`, `ULTIMACOLIGADA`), filtro no cabeçalho, mesmo padrão da planilha do Google; o resto vai com o padrão e continua aceito como coluna a mais | (este commit) |
+| Corpo do envio aceita vários objetos soltos (`{...},{...}` ou um por linha), não só lista | `2c05373` |
+
 ## 2. Decisões
 
 | Data | Decisão | Por quê | Alternativa descartada |
@@ -131,6 +138,8 @@ que ainda falta validar. Atualizado em 09/12/2026. Os hashes entre parênteses s
 | 09/12 | DIRF tratada como extinta (aviso no Fiscal) | Substituída pela EFD-Reinf/eSocial a partir de 2025; MIT que ainda a cita precisa de revisão | Aceitar DIRF sem aviso |
 | 09/12 | **Compras, Estoque e Faturamento é um módulo só** (`materiais`); chaves e links antigos (`compras`, `estoque`, `faturamento`) redirecionam | É um produto só no RM (mesmos parâmetros 04.xx, fórmulas T e tipos de movimento); três módulos repetiam o mesmo conteúdo | Três módulos separados |
 | 17/12 | Inclusão de usuário com `OBRIGAALTERARSENHA`/`ACESSONET` em T/F e `NUMLOGININVALIDO = 0`, `ULTIMACOLIGADA = 1` quando faltam; senha tirada das respostas do RM | A carga dava 0007 (non-null) e o POST só passou com esses campos; o RM devolve a senha criptografada, que reenviada viraria a senha literal | Formato 1/0 deduzido e envio só com os campos da planilha |
+| 17/12 | Séries e tipos de documento numa tabela só (`cadastro_json`, com `tipo`), JSON guardado sem auditoria e sem e-mail | Os dois são JSON do REST com o mesmo fluxo (subir, classificar, enviar); um tipo novo é uma linha em `cadastros_json.py`. A biblioteca é do time inteiro: usuário e e-mail do cliente não ficam nela | Uma tabela e uma tela por cadastro |
+| 17/12 | Modelo da GUSUARIO com 9 colunas, não com os 26 campos do GET | O cliente não sabe preencher os campos de rede, Fluig, redes sociais e OIDC; os padrões (ACESSONET = T, IGNORAR... = F, OIDC = 0) já servem. A leitura continua aceitando todos | Modelo com todos os campos, na ordem do GET |
 | 09/12 | Biblioteca de parâmetros se chama **Parâmetros Gerais** só em Compras, Estoque e Faturamento; nos demais módulos, **XML de parâmetros** | "Parâmetros Gerais" é o nome da tela no RM de materiais; nos outros módulos o termo confunde com a seção da MIT | Mesmo nome em todos |
 
 ## 3. Pendências
@@ -160,6 +169,8 @@ que ainda falta validar. Atualizado em 09/12/2026. Os hashes entre parênteses s
   do RM (não coberta). Confirmado em 12/2026 num POST real: `OBRIGAALTERARSENHA` e `ACESSONET` em
   T/F; inclusão exige `SENHA`, `NUMLOGININVALIDO` e `ULTIMACOLIGADA`. Falta saber qual desses é
   de fato obrigatório (todos vão juntos) e conferir o login com a senha inicial.
+- **Séries e tipos de documento**: nome dos DataServers (sugerido `FinTDOData` para `FTDO`; o de
+  `TSERIE` não foi encontrado), campos chave e se o POST aceita o JSON do GET como veio.
 - **Saída XML do Gerador**: formato inferido do padrão DataSet do RM.
 - **Modelo Excel**: abrir no Excel real e conferir listas entre abas, recusa de data inválida e
   proteção do cabeçalho.

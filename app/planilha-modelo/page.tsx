@@ -82,8 +82,8 @@ export default function PlanilhaModeloPage() {
               (a aba <strong>Instruções</strong> tem a lista completa).
             </li>
             <li>
-              Campos de sim/não: <strong>1</strong> = sim e <strong>0</strong> = não
-              (IGNORARAUTENTICACAOLDAP usa <strong>T</strong> = sim e <strong>F</strong> = não).
+              Campos de sim/não: STATUS usa <strong>1</strong> = ativo e <strong>0</strong> = inativo;
+              OBRIGAALTERARSENHA usa <strong>T</strong> = sim e <strong>F</strong> = não.
             </li>
             <li>
               Colunas com seta têm uma lista: escolha o valor (código de acesso, 1/0, T/F). Se a lista

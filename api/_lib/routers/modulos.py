@@ -11,7 +11,8 @@ from .. import config
 from .. import modulos as mod
 from .. import parametros_gerais as pg
 from ..db import SessionLocal
-from ..models import FormulaTotvs, ParametroPersonalizado, XmlPersonalizado
+from .. import cadastros_json as cj
+from ..models import CadastroJson, FormulaTotvs, ParametroPersonalizado, XmlPersonalizado
 from ..pesquisa_xml import indice_base_fixa
 
 router = APIRouter(prefix="/api/modulos", tags=["modulos"])
@@ -21,6 +22,7 @@ def _contagens() -> dict[str, Counter]:
     parametros = Counter(m for a in pg.indice_base() for m in a.modulos)
     xmls = Counter(m for i in indice_base_fixa() for m in mod.do_grupo_xml(i.grupo))
     formulas: Counter = Counter()
+    cadastros = {t.chave: Counter() for t in cj.TIPOS.values()}
     try:
         db = SessionLocal()
         try:
@@ -33,11 +35,14 @@ def _contagens() -> dict[str, Counter]:
             for (grupo,) in db.query(XmlPersonalizado.grupo).filter(XmlPersonalizado.excluido.isnot(True)):
                 if config.grupo_existe(grupo):
                     xmls.update(mod.do_grupo_xml(grupo))
+            for (tipo,) in db.query(CadastroJson.tipo).filter(CadastroJson.excluido.isnot(True)):
+                if tipo in cadastros:
+                    cadastros[tipo][cj.TIPOS[tipo].modulo] += 1
         finally:
             db.close()
     except Exception:
         pass
-    return {"parametros": parametros, "formulas": formulas, "xmls": xmls}
+    return {"parametros": parametros, "formulas": formulas, "xmls": xmls, **cadastros}
 
 
 @router.get("")

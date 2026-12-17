@@ -90,6 +90,15 @@ class Modulo:
     # Valores que a inclusão (POST) precisa e o registro pode não trazer (campos que o RM não
     # preenche sozinho). Entram só no POST, quando o registro não tem o campo; nunca num PUT.
     padroes_inclusao: dict[str, Any] = field(default_factory=dict)
+    # Colunas do modelo (xlsx/CSV) que vai para o cliente, na ordem; vazio = todos os campos.
+    # A leitura continua aceitando qualquer campo do schema (coluna a mais é lida normalmente).
+    campos_planilha: tuple[str, ...] = field(default_factory=tuple)
+
+    def campos_do_modelo(self) -> list:
+        if not self.campos_planilha:
+            return list(self.campos)
+        por_nome = {c.nome: c for c in self.campos}
+        return [por_nome[n] for n in self.campos_planilha]
 
     def para_dict(self, config: dict | None = None) -> dict:
         por_campo = {campo: chave for chave, campo in self.listas_config.items()}

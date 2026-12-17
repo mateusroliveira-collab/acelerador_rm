@@ -29,9 +29,13 @@ from api._lib.models import Cliente, RegistroUso  # noqa: E402
 client = TestClient(app)
 V1 = "/api/v1/dataserver"
 
-# Cabeçalho = nomes técnicos do RM, na ordem do GET de GlbUsuarioData (sem id,
-# credenciais e campos controlados pelo RM).
+# Modelo enxuto para o cliente: nomes técnicos do RM, só o que ele costuma saber.
 CABECALHOS = [
+    "CODUSUARIO", "NOME", "CODACESSO", "DATAINICIO", "EMAIL", "STATUS",
+    "OBRIGAALTERARSENHA", "DATAEXPIRACAO", "ULTIMACOLIGADA",
+]
+# Todos os campos do schema, na ordem do GET (a leitura aceita qualquer um como coluna a mais).
+TODOS = [
     "CODUSUARIO", "NOME", "CODACESSO", "STATUS", "DATAINICIO", "IGNORARAUTENTICACAOLDAP",
     "DATAEXPIRACAO", "CODUSUARIOREDE", "DOMINIOREDE", "EMAIL", "NOMESOCIAL", "CODEXTERNO",
     "INTEGRADOFLUIG", "OIDC_ENABLED", "CONFIRMABTNOK", "ULTIMACOLIGADA", "DIASEXPSENHA",
@@ -49,9 +53,13 @@ def _preencher(linhas: dict, modelo: bytes | None = None) -> bytes:
     """linhas: {numero_da_linha_excel: {NOME_DO_CAMPO: valor}}"""
     wb = load_workbook(io.BytesIO(modelo or _modelo_bytes()))
     ws = wb["Dados"]
+    col = dict(COL)
     for n, cols in linhas.items():
         for campo, valor in cols.items():
-            ws.cell(row=n, column=COL[campo], value=valor)
+            if campo not in col:  # campo fora do modelo: o analista acrescenta a coluna
+                col[campo] = ws.max_column + 1
+                ws.cell(row=1, column=col[campo], value=campo)
+            ws.cell(row=n, column=col[campo], value=valor)
     buf = io.BytesIO()
     wb.save(buf)
     return buf.getvalue()
@@ -77,11 +85,13 @@ def test_modelo_tem_cabecalhos_abas_validacoes_e_protecao():
     ws = wb["Dados"]
     assert [c.value for c in ws[1]] == CABECALHOS
     assert ws.freeze_panes == "A2" and ws.protection.sheet is True
-    assert ws["A1"].fill.fgColor.rgb.endswith("FFF2CC") and ws["B1"].fill.fgColor.rgb.endswith("EFEFEF")
+    assert ws["A1"].fill.fgColor.rgb.endswith("FFF2CC") and ws["B1"].fill.fgColor.rgb.endswith("FFFFFF")
+    assert ws["C1"].fill.fgColor.rgb.endswith("FFF2CC") and ws["D1"].fill.fgColor.rgb.endswith("FFF2CC")
+    assert ws.auto_filter.ref == "A1:I501" and ws.protection.autoFilter is False
     assert "Usuário" in ws["A1"].comment.text  # a dica traz o rótulo da tela do RM
     assert ws["A1"].comment is not None
     assert ws["A2"].protection.locked is False and ws["A1"].protection.locked is True
-    assert len(ws.data_validations.dataValidation) >= 8  # acesso, 4 sim/não, 2 datas, inteiros, e-mail
+    assert len(ws.data_validations.dataValidation) == 7  # acesso, 2 datas, e-mail, 2 sim/não, inteiro
     formulas = {dv.formula1 for dv in ws.data_validations.dataValidation}
     assert "Listas!$A$2:$A$200" in formulas
     assert '"1,0"' in formulas and '"T,F"' in formulas  # booleanos como o RM grava
@@ -91,10 +101,19 @@ def test_modelo_tem_cabecalhos_abas_validacoes_e_protecao():
     assert {wi.cell(row=i, column=1).value for i in range(1, wi.max_row + 1)} >= set(CABECALHOS)
 
 
-def test_cabecalhos_do_modelo_mapeiam_todos_os_campos():
+def test_todos_os_campos_continuam_aceitos_como_coluna():
     from api._lib.dataserver.lote import mapear_colunas
-    mapa, ignoradas = mapear_colunas(MODULO, CABECALHOS)
-    assert ignoradas == [] and [mapa[i] for i in range(len(CABECALHOS))] == [c.nome for c in MODULO.campos]
+    mapa, ignoradas = mapear_colunas(MODULO, TODOS)
+    assert ignoradas == [] and [mapa[i] for i in range(len(TODOS))] == [c.nome for c in MODULO.campos]
+
+
+def test_modelo_enxuto_inclui_com_os_padroes_dos_campos_fora_dele():
+    linha = {k: v for k, v in ANA.items() if k in COL}  # só as 9 colunas do modelo
+    corpo = _validar(_preencher({2: linha})).json()
+    assert corpo["validos"] == 1, corpo
+    payload = json.loads(corpo["jsonl"].strip())
+    assert payload["ACESSONET"] == "T" and payload["OBRIGAALTERARSENHA"] == "T"
+    assert payload["IGNORARAUTENTICACAOLDAP"] == "F" and payload["STATUS"] == 1 and payload["OIDC_ENABLED"] == 0
 
 
 def test_planilha_antiga_com_rotulos_continua_sendo_lida():
@@ -192,10 +211,10 @@ def test_planilha_marcada_devolve_o_mesmo_arquivo_com_celulas_vermelhas_e_coment
     wb = load_workbook(io.BytesIO(marcada))
     ws = wb["Dados"]
     assert wb.sheetnames[0] == "Erros"
-    assert ws["J5"].fill.fgColor.rgb.endswith("F4C7C3") and "e-mail" in ws["J5"].comment.text.lower()  # EMAIL
+    assert ws["E5"].fill.fgColor.rgb.endswith("F4C7C3") and "e-mail" in ws["E5"].comment.text.lower()  # EMAIL
     assert ws["C5"].fill.fgColor.rgb.endswith("F4C7C3") and "obrigatório" in ws["C5"].comment.text  # CODACESSO
-    assert ws["A2"].fill.fgColor.rgb != ws["J5"].fill.fgColor.rgb  # linha válida não é marcada
-    assert len(ws.data_validations.dataValidation) >= 8  # as validações do modelo continuam lá
+    assert ws["A2"].fill.fgColor.rgb != ws["E5"].fill.fgColor.rgb  # linha válida não é marcada
+    assert len(ws.data_validations.dataValidation) >= 7  # as validações do modelo continuam lá
     assert wb["Erros"]["B1"].value == "CODUSUARIO"
     assert wb["Erros"]["A2"].value == 5 and wb["Erros"]["B2"].value == "bia.teste"
     # a planilha marcada pode ser validada de novo (é um xlsx comum)

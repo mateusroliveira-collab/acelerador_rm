@@ -148,10 +148,24 @@ Todas sob `/api`. A documentação interativa fica em `/docs` (local).
 | GET | `/baixar?ids=1,2,3` | Um `.TotvsFormula` com as fórmulas na ordem pedida (até 1000) |
 | DELETE | `/{id}` | Exclusão reversível |
 
+### Séries e Tipos de documento (`/api/cadastros`)
+`{tipo}` = `series` ou `tipos-documento` (outro → 404). A configuração de cada tipo (módulo, tabela,
+DataServer sugerido, chave, classificações sugeridas) fica em `api/_lib/cadastros_json.py`.
+
+| Método | Rota | O que faz |
+|---|---|---|
+| GET | `/tipos` | Os tipos de cadastro e a configuração de cada um |
+| POST | `/{tipo}/enviar` | `{arquivo, registros, classificacoes}` (até 2000 registros): tira auditoria e e-mails; registro igual não duplica |
+| GET | `/{tipo}/listar?q=&classificacao=` | Registros (sem o JSON), contagem por classificação; `classificacao=__sem__` = sem classificação; até 1000 |
+| GET | `/{tipo}/registros?ids=1,2` | O JSON dos registros, na ordem pedida (corpo do envio em massa ou download) |
+| GET | `/{tipo}/{id}` | Resumo + JSON |
+| PATCH | `/{tipo}/{id}` | `{descricao, classificacoes}` |
+| DELETE | `/{tipo}/{id}` | Exclusão reversível |
+
 ### Módulos e interpretadores MIT 041
 | Método | Rota | O que faz |
 |---|---|---|
-| GET | `/api/modulos` | Os módulos com a contagem de cada biblioteca (parâmetros, fórmulas, XMLs) |
+| GET | `/api/modulos` | Os módulos com a contagem de cada biblioteca (parâmetros, fórmulas, XMLs, séries, tipos de documento) |
 | GET | `/api/backoffice/{modulo}/referencia` | O que o interpretador procura (seções e conferências) |
 | POST | `/api/backoffice/{modulo}/interpretar` | `{texto}` → resultado |
 | POST | `/api/backoffice/{modulo}/interpretar-pdf` | PDF (campo `arquivo`, até 15 MB) → resultado. `modulo` = `patrimonio`, `fiscal`, `financeiro` ou `contabil` (outro → 404; arquivo que não é PDF → 400) |
@@ -176,6 +190,7 @@ módulo e contagens.
 | `parametro_personalizado` | XMLs de parâmetros enviados: código (ex.: 04.01), nome, conteúdo original, total de parâmetros, hash, `modulos`, `categoria`, `descricao`, `excluido`/`excluido_em` |
 | `formula_totvs` | Uma linha por fórmula: coligada, aplicação, código, título, texto, dependências, `item_xml` (item original), hash do conteúdo, arquivo de origem, `modulos`, `descricao`, `excluido`/`excluido_em` |
 | `anotacao_biblioteca` | Nome, descrição, categoria e módulos que o analista cadastrou num item da base fixa (`biblioteca` = `parametros` ou `xml` + `chave`) |
+| `cadastro_json` | Um registro de cadastro em JSON (`tipo` = `series` ou `tipos-documento`): código, nome, coligada, `registro` (JSON sem auditoria), hash, arquivo de origem, `classificacoes` (separadas por barra vertical), `descricao`, `excluido`/`excluido_em` |
 | `impexp_preview` | A imagem `<preview>` dos itens de exportação do RM (igual em todos), guardada uma vez e recolocada no download |
 
 - `criar_tabelas()` roda no startup e é **idempotente**: cria tabelas novas e adiciona colunas que
@@ -229,7 +244,7 @@ repetido. Resposta 2xx com `messages[].type == "error"` conta como falha.
 - `/api/log/recentes` e `/api/log/resumo` são públicos (expõem termos de busca e nomes de XML).
 - `POST /api/xml/enviar` e `DELETE /api/xml/personalizado/{id}` são públicos (a exclusão é
   reversível e registrada no log). O mesmo vale para enviar/excluir em `/api/parametros` e
-  `/api/formulas`.
+  `/api/formulas` e `/api/cadastros`.
 - Se o site passar a ser acessado por gente de fora do time, priorize um login (ou proteção da
   Vercel) antes de qualquer outra coisa.
 
@@ -278,6 +293,7 @@ O servidor recebe a planilha, devolve o resultado e descarta. A senha só existe
 | `/evento-contabil-automatico` | `app/evento-contabil-automatico/page.tsx` |
 | `/parametros-gerais` | `app/parametros-gerais/page.tsx` |
 | `/cadastro-formulas` | `app/cadastro-formulas/page.tsx` |
+| `/cadastro-series`, `/cadastro-tipos-documento` | `app/components/BibliotecaCadastros.tsx` (biblioteca de JSON + `PostmanRm` para o envio em massa) |
 | `/modulos/[modulo]` | `app/modulos/[modulo]/` (página do módulo: ferramentas e bibliotecas filtradas) |
 | `/interpretador-mit041/[modulo]` | `app/interpretador-mit041/[modulo]/Interpretador.tsx` (patrimonio, fiscal, financeiro, contabil) |
 

@@ -130,9 +130,11 @@ export function nomeBibliotecaParametros(chave?: string | null): string {
   return paraChaveAtual(chave) === "materiais" ? "Parâmetros Gerais" : "XML de parâmetros";
 }
 
-/** Bibliotecas comuns a todos os módulos (filtradas pelo módulo na própria página). */
-export function bibliotecasDoModulo(m: Modulo): (Ferramenta & { contagem: "parametros" | "formulas" | "xmls" })[] {
-  const lista: (Ferramenta & { contagem: "parametros" | "formulas" | "xmls" })[] = [
+export type ContagemBiblioteca = "parametros" | "formulas" | "xmls" | "series" | "tipos-documento";
+
+/** Bibliotecas do módulo: as comuns (filtradas pelo módulo na própria página) e as próprias dele. */
+export function bibliotecasDoModulo(m: Modulo): (Ferramenta & { contagem: ContagemBiblioteca })[] {
+  const lista: (Ferramenta & { contagem: ContagemBiblioteca })[] = [
     {
       href: `/parametros-gerais?modulo=${m.chave}`,
       titulo: nomeBibliotecaParametros(m.chave),
@@ -155,6 +157,24 @@ export function bibliotecasDoModulo(m: Modulo): (Ferramenta & { contagem: "param
       descricao: "Templates de tipos de movimento do módulo, com a regra de negócio e a finalidade de cada um; baixe higienizado.",
       etiquetas: ["biblioteca de XMLs"],
       contagem: "xmls",
+    });
+  if (m.chave === "materiais")
+    lista.push({
+      href: "/cadastro-series",
+      titulo: "Séries",
+      descricao: "Cadastros de série (TSERIE) em JSON, classificados: suba os seus e envie vários de uma vez para outra base.",
+      etiquetas: ["JSON", "biblioteca", "envio em massa"],
+      contagem: "series",
+      conector: true,
+    });
+  if (m.chave === "financeiro")
+    lista.push({
+      href: "/cadastro-tipos-documento",
+      titulo: "Tipos de documento",
+      descricao: "Tipos de documento (FTDO) em JSON, classificados: suba os seus e envie vários de uma vez para outra base.",
+      etiquetas: ["JSON", "biblioteca", "envio em massa"],
+      contagem: "tipos-documento",
+      conector: true,
     });
   return lista;
 }

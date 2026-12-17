@@ -4,15 +4,17 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { CartaoFerramenta, Icone } from "../../components/modulos";
 import { PaginaFerramenta } from "../../components/ui";
-import { MODULOS, POR_CHAVE, bibliotecasDoModulo, type ChaveModulo } from "../../lib/modulos";
+import { MODULOS, POR_CHAVE, bibliotecasDoModulo, type ChaveModulo, type ContagemBiblioteca } from "../../lib/modulos";
 
-type Contagens = { parametros: number; formulas: number; xmls: number };
+type Contagens = Partial<Record<ContagemBiblioteca, number>>;
 
 const ICONE_BIBLIOTECA = {
   parametros: "M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6",
   formulas: "M4 4h16v16H4zM8 9h3M9.5 7.5v3M13 9h3M8 15.5l3-3M8 12.5l3 3M13 14h3M13 16h3",
   xmls: "M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.35-4.35",
-};
+  series: "M4 6h16M4 12h16M4 18h10M18 16v4M16 18h4",
+  "tipos-documento": "M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5",
+} satisfies Record<ContagemBiblioteca, string>;
 
 export function PaginaModulo({ chave }: { chave: ChaveModulo }) {
   const m = POR_CHAVE[chave];
@@ -33,7 +35,13 @@ export function PaginaModulo({ chave }: { chave: ChaveModulo }) {
   }, [chave]);
 
   const plural = (n: number, um: string, varios: string) => `${n} ${n === 1 ? um : varios}`;
-  const rotulo = { parametros: ["arquivo", "arquivos"], formulas: ["fórmula", "fórmulas"], xmls: ["XML", "XMLs"] } as const;
+  const rotulo = {
+    parametros: ["arquivo", "arquivos"],
+    formulas: ["fórmula", "fórmulas"],
+    xmls: ["XML", "XMLs"],
+    series: ["série", "séries"],
+    "tipos-documento": ["tipo", "tipos"],
+  } as const;
 
   return (
     <PaginaFerramenta titulo={m.nome} selo={m.produto} descricao={m.descricao}>

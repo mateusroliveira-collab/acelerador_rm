@@ -80,7 +80,7 @@ r = client.post("/api/dataserver/glb-usuario/lote", json={"operacao": "incluir",
 checar("POST /api/dataserver/glb-usuario/lote", r.status_code == 200 and r.json()["validos"] == 2)
 
 r = client.get("/api/v1/dataserver/modulos")
-checar("GET /api/v1/dataserver/modulos", r.status_code == 200 and r.json()[0]["versao_schema"] == "2")
+checar("GET /api/v1/dataserver/modulos", r.status_code == 200 and r.json()[0]["versao_schema"] == "3")
 
 r = client.get("/api/v1/dataserver/modulos")
 checar("modulos traz planilha_modelo_url", r.status_code == 200 and "planilha_modelo_url" in r.json()[0])
@@ -124,6 +124,14 @@ for _modulo in ("patrimonio", "fiscal", "financeiro", "contabil"):
 
 r = client.get("/api/backoffice/materiais/referencia")
 checar("GET /api/backoffice/materiais/referencia (sem interpretador: 404)", r.status_code == 404)
+
+# --- Séries e tipos de documento (só leitura: o smoke não grava na biblioteca) -------------
+r = client.get("/api/cadastros/tipos")
+checar("GET /api/cadastros/tipos", r.status_code == 200
+       and {t["chave"]: t["modulo"] for t in r.json()} == {"series": "materiais", "tipos-documento": "financeiro"})
+for _tipo in ("series", "tipos-documento"):
+    r = client.get(f"/api/cadastros/{_tipo}/listar")
+    checar(f"GET /api/cadastros/{_tipo}/listar", r.status_code == 200 and "registros" in r.json())
 
 print()
 if falhas:

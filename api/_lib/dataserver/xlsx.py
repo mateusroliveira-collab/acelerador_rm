@@ -74,9 +74,9 @@ def gerar_modelo_xlsx(modulo: Modulo, config: dict | None = None) -> bytes:
     wb = Workbook()
     ws = wb.active
     ws.title = ABA_DADOS
-    campos = modulo.campos
+    campos = modulo.campos_do_modelo()
     amarelo = PatternFill("solid", fgColor="FFF2CC")
-    cinza = PatternFill("solid", fgColor="EFEFEF")
+    branco = PatternFill("solid", fgColor="FFFFFF")
     ultima = MAX_LINHAS + 1
     por_campo_lista = {campo: chave for chave, campo in modulo.listas_config.items()}
 
@@ -84,7 +84,7 @@ def gerar_modelo_xlsx(modulo: Modulo, config: dict | None = None) -> bytes:
         letra = get_column_letter(j)
         cel = ws.cell(row=1, column=j, value=_cabecalho(c))
         cel.font = Font(bold=True)
-        cel.fill = amarelo if c.obrigatorio else cinza
+        cel.fill = amarelo if c.obrigatorio else branco
         cel.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
         cel.comment = Comment(_dica(c), "Acelerador RM", width=280, height=110)
         ws.column_dimensions[letra].width = max(16, min(38, len(_cabecalho(c)) + 4))
@@ -132,7 +132,10 @@ def gerar_modelo_xlsx(modulo: Modulo, config: dict | None = None) -> bytes:
 
     ws.row_dimensions[1].height = 34
     ws.freeze_panes = "A2"
+    ws.auto_filter.ref = f"A1:{get_column_letter(len(campos))}{ultima}"
     ws.protection.sheet = True  # sem senha: o analista desprotege em Revisão > Desproteger planilha
+    ws.protection.autoFilter = False  # o filtro do cabeçalho funciona com a aba protegida
+    ws.protection.sort = False
 
     # --- Listas ---------------------------------------------------------------
     wl = wb.create_sheet(ABA_LISTAS)
@@ -150,13 +153,15 @@ def gerar_modelo_xlsx(modulo: Modulo, config: dict | None = None) -> bytes:
 
     # --- Instruções -----------------------------------------------------------
     wi = wb.create_sheet(ABA_INSTRUCOES)
+    booleanos = [c for c in campos if c.tipo == BOOLEANO]
+    sim_nao = "; ".join(f"{c.nome}: {'/'.join(c.valores_booleanos())}" for c in booleanos)
     linhas = [
         f"Como preencher -- {modulo.nome} ({modulo.dataserver})",
         "",
         "1. Preencha a aba Dados, uma linha por usuário. Colunas com fundo amarelo são obrigatórias.",
-        "2. O cabeçalho usa os nomes dos campos do RM, na mesma ordem em que o RM devolve os dados.",
+        "2. O cabeçalho usa os nomes dos campos do RM (ex.: CODUSUARIO).",
         "3. Passe o mouse no título da coluna (ou selecione a célula) para ver o que é e como preencher.",
-        "4. Sim/não vai como o RM grava: 1 = sim e 0 = não (IGNORARAUTENTICACAOLDAP usa T = sim e F = não).",
+        "4. Sim/não vai como o RM grava" + (f" ({sim_nao}); o primeiro valor é sim." if sim_nao else "."),
         "5. Colunas com seta têm uma lista: escolha o valor. Datas: DD/MM/AAAA.",
         "6. Deixe vazio o que não souber -- exceto as colunas obrigatórias.",
         "7. NÃO informe senha: ela não faz parte deste cadastro.",

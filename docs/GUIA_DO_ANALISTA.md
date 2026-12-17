@@ -19,7 +19,8 @@ Sumário:
 6. [XML de parâmetros e Parâmetros Gerais](#6-xml-de-parâmetros-e-parâmetros-gerais)
 7. [Cadastro de Fórmulas](#7-cadastro-de-fórmulas)
 8. [Interpretadores MIT 041 por módulo](#8-interpretadores-mit-041-por-módulo)
-9. [Dúvidas frequentes](#9-dúvidas-frequentes)
+9. [Séries e Tipos de documento (cadastros em JSON)](#9-séries-e-tipos-de-documento-cadastros-em-json)
+10. [Dúvidas frequentes](#10-dúvidas-frequentes)
 
 ---
 
@@ -512,11 +513,39 @@ outro lugar) e algo errado pode passar. Use-os como uma revisão a mais, não co
 
 ---
 
-## 9. Dúvidas frequentes
+## 9. Séries e Tipos de documento (cadastros em JSON)
+
+Duas bibliotecas de cadastros no formato JSON do RM, com envio em massa para outra base:
+- **Séries** (`TSERIE`), no módulo **Compras, Estoque e Faturamento** (`/cadastro-series`);
+- **Tipos de documento** (`FTDO`), no módulo **Financeiro** (`/cadastro-tipos-documento`).
+
+As duas telas funcionam igual, em três passos:
+
+1. **Subir**: arraste os `.json` (ou cole o JSON). Vale o que o GET do DataServer devolve (envelope
+   com `data`), uma lista ou um registro só. Escolha antes a **classificação** dos registros
+   enviados (ex.: *NF-e (modelo 55)*, *Saída*; *A pagar*, *Boleto*), sugerida ou digitada. Antes de
+   guardar saem os campos de auditoria (`RECCREATEDBY`, `RECMODIFIEDON`...) e qualquer texto com
+   `@` (e-mail). O mesmo registro enviado de novo não duplica.
+2. **Encontrar e escolher**: pesquise por código, nome, descrição ou classificação, filtre pelas
+   etiquetas de classificação e marque os que precisa. **Classificar** muda as etiquetas e a descrição
+   de um registro; **Ver JSON** mostra o que vai ser enviado; **Baixar JSON** baixa os marcados.
+3. **Enviar ao RM em massa**: **Levar para o envio** põe os marcados no *Corpo* do Postman
+   facilitado (o mesmo da seção 5). Escolha a base de destino e envie: é **um POST por registro**,
+   com o resultado de cada um. O que já existir é pulado (ou alterado, em *Opções de envio*), e
+   **Trocar para a coligada** ajusta a coligada. A mesma tela puxa (GET) de uma base: baixe a
+   resposta e suba no passo 1.
+
+**Confira o DataServer.** Os nomes ainda não foram validados num RM real: para tipos de documento a
+tela sugere `FinTDOData` (chave `CODCOLIGADA,CODTDO`); para séries o campo vem vazio e a chave usa o
+`id` que o GET devolve. A tela lembra o que você usar neste navegador.
+
+---
+
+## 10. Dúvidas frequentes
 
 **A ferramenta usa IA?** Não. São regras; cada conclusão mostra a evidência.
 
-**O que fica guardado das fórmulas e parâmetros?** O que você enviar fica na biblioteca, visível para todo o time: o arquivo de parâmetros inteiro e, de cada fórmula, o item exportado pelo RM (inclui o usuário e o CNPJ gravados pelo RM na exportação). Não envie o que não puder ser compartilhado com o time.
+**O que fica guardado das fórmulas e parâmetros?** O que você enviar fica na biblioteca, visível para todo o time: o arquivo de parâmetros inteiro e, de cada fórmula, o item exportado pelo RM (inclui o usuário e o CNPJ gravados pelo RM na exportação). Das séries e tipos de documento fica o JSON de cada registro, sem os campos de auditoria e sem e-mails. Não envie o que não puder ser compartilhado com o time.
 
 **Meus dados ficam salvos?** O site guarda apenas: log de uso (ferramenta, ação, contagens, termos
 pesquisados e nomes de arquivo — sem conteúdo de MIT, de planilha ou senha); o que você envia para

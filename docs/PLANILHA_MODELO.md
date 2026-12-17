@@ -14,47 +14,45 @@ diferente do que o validador espera. Não depende de Google nem de link.
   `docs/exemplos/cadastro_usuarios_ficticio.xlsx`): 30 usuários, 27 válidos e 3 com erro (linhas 6, 12 e 20).
 
 Abaixo, a especificação do conteúdo do modelo (a mesma vale para uma planilha do Google, se preferir
-montar uma à mão). O modelo segue o **formato do GET** do `GlbUsuarioData`: cabeçalho com os nomes
-técnicos dos campos, **na mesma ordem** em que o RM devolve, e valores como o RM grava (1/0, T/F).
-Ficam de fora só o `id` (é o próprio `CODUSUARIO`), as credenciais (`SENHA`, `TOTPSECRETKEY`, senhas
-de redes sociais, `ULTIMASSENHAS`) e os campos que o RM controla (`DATAULTIMOACESSO`,
-`DATAULTIMOACESSOVALIDO`, `CONTROLE`, `DTAEXPSENHA`, `NUMLOGININVALIDO`, `DATALOGININVALIDO`) — no
-JSON de saída eles aparecem, com `null`.
+montar uma à mão). Desde a versão 3 o modelo é **enxuto**: 9 colunas, só o que o cliente costuma
+saber, com os nomes técnicos do `GlbUsuarioData` e valores como o RM grava (1/0, T/F). A lista de
+colunas fica em `campos_planilha` (`api/_lib/dataserver/glb_usuario/modulo.py`).
+
+Os demais campos vão com o padrão: `ACESSONET` = T, `IGNORARAUTENTICACAOLDAP` = F,
+`OIDC_ENABLED` = 0 e, na inclusão, `NUMLOGININVALIDO` = 0. Se um cliente precisar de algum deles
+(ex.: `CODUSUARIOREDE`/`DOMINIOREDE` para login de rede), basta **acrescentar a coluna** com o nome
+técnico (tabela "Outros campos aceitos"): a leitura reconhece qualquer campo do schema. Credenciais
+(`SENHA`...) e campos controlados pelo RM nunca entram na planilha.
 
 ## Aba "Dados"
 Linha 1 = cabeçalho (congelada e protegida). Linhas 2 a 501 = dados (até 500 usuários).
 
 | Col | Cabeçalho | Obrig. | Validação / formato |
 |---|---|---|---|
-| A | `CODUSUARIO` | Sim | texto (login; chave do registro) |
+| A | `CODUSUARIO` | Sim | texto (login; chave do registro; sem espaços) |
 | B | `NOME` | | texto |
 | C | `CODACESSO` | Sim | lista = `Listas!A2:A200` (recusa valor fora da lista) |
-| D | `STATUS` | | lista `1`, `0` (vazio = 1, ativo) |
-| E | `DATAINICIO` | Sim | data, formato `dd/MM/yyyy` |
-| F | `IGNORARAUTENTICACAOLDAP` | | lista `T`, `F` (vazio = F) |
-| G | `DATAEXPIRACAO` | | data, formato `dd/MM/yyyy` (vazio = sempre válido) |
-| H | `CODUSUARIOREDE` | | texto |
-| I | `DOMINIOREDE` | | texto |
-| J | `EMAIL` | | e-mail válido |
-| K | `NOMESOCIAL` | | texto |
-| L | `CODEXTERNO` | | texto |
-| M | `INTEGRADOFLUIG` | | inteiro (vazio = não envia) |
-| N | `OIDC_ENABLED` | Sim | lista `1`, `0` (vazio = 0) |
-| O | `CONFIRMABTNOK` | | inteiro *(tipo inferido)* |
-| P | `ULTIMACOLIGADA` | | inteiro (vazio = 1 na inclusão) |
-| Q | `DIASEXPSENHA` | | inteiro, 0 ou maior |
-| R | `OBRIGAALTERARSENHA` | | lista `T`, `F` (vazio = T; `1`/`0` também aceitos) |
-| S | `ACESSONET` | | lista `T`, `F` (vazio = T) |
-| T | `LIVEID` | | texto |
-| U | `USUARIOTWITTER` | | texto |
-| V | `USUARIOFACEBOOK` | | texto |
-| W | `USUARIOLINKEDIN` | | texto |
-| X | `FULLDETERMINED` | | inteiro *(tipo inferido)* |
-| Y | `USERID` | | texto |
-| Z | `USERIDFLUIGIDENTITY` | | texto |
+| D | `DATAINICIO` | Sim | data, formato `dd/MM/yyyy` |
+| E | `EMAIL` | | e-mail válido |
+| F | `STATUS` | | lista `1`, `0` (vazio = 1, ativo) |
+| G | `OBRIGAALTERARSENHA` | | lista `T`, `F` (vazio = T; `1`/`0` também aceitos) |
+| H | `DATAEXPIRACAO` | | data, formato `dd/MM/yyyy` (vazio = sempre válido; não antes de `DATAINICIO`) |
+| I | `ULTIMACOLIGADA` | | inteiro (vazio = 1 na inclusão) |
+
+Outros campos aceitos como coluna a mais (fora do modelo):
+
+| Cabeçalho | Validação / formato |
+|---|---|
+| `NOMESOCIAL`, `CODEXTERNO`, `LIVEID`, `USERID`, `USERIDFLUIGIDENTITY`, `USUARIOTWITTER`, `USUARIOFACEBOOK`, `USUARIOLINKEDIN` | texto |
+| `CODUSUARIOREDE`, `DOMINIOREDE` | texto (preencha os dois juntos) |
+| `IGNORARAUTENTICACAOLDAP` | `T`, `F` (vazio = F) |
+| `ACESSONET` | `T`, `F` (vazio = T) |
+| `OIDC_ENABLED` | `1`, `0` (vazio = 0) |
+| `DIASEXPSENHA` | inteiro, 0 ou maior |
+| `INTEGRADOFLUIG`, `CONFIRMABTNOK`, `FULLDETERMINED` | inteiro *(tipo inferido nos dois últimos)* |
 
 Formatação:
-- Cabeçalho em negrito, centralizado. Obrigatórios com fundo amarelo (`#FFF2CC`); demais cinza (`#EFEFEF`).
+- Cabeçalho em negrito, centralizado, com **filtro**. Obrigatórios com fundo amarelo (`#FFF2CC`); demais brancos.
 - Colunas de texto com formato **Texto simples** (preserva zeros à esquerda); datas em `dd/MM/yyyy`.
 - Em cada título, uma **nota** com o nome do campo na tela do RM, o formato e como preencher.
 - Validações rígidas ("Rejeitar entrada") com seta de lista onde houver.
@@ -79,9 +77,9 @@ Protegida (só o analista edita). Se ficar com os valores de exemplo, o cliente 
 Texto para o cliente (protegida):
 
 1. Preencha a aba **Dados**, uma linha por usuário. Colunas com fundo amarelo são obrigatórias.
-2. O cabeçalho usa os nomes dos campos do RM, na ordem em que o RM devolve os dados.
+2. O cabeçalho usa os nomes dos campos do RM (ex.: `CODUSUARIO`).
 3. Passe o mouse no título da coluna para ver o que é e como preencher.
-4. Sim/não como o RM grava: `1`/`0` (`IGNORARAUTENTICACAOLDAP`: `T`/`F`).
+4. Sim/não como o RM grava: `STATUS` `1`/`0`; `OBRIGAALTERARSENHA` `T`/`F` (o texto sai das colunas do modelo).
 5. Colunas com seta têm uma lista: escolha o valor. Datas: DD/MM/AAAA.
 6. **Não informe senha.** Ela não faz parte deste cadastro.
 7. Não altere o cabeçalho nem a ordem das colunas.
@@ -89,8 +87,8 @@ Texto para o cliente (protegida):
 
 Abaixo do texto, a aba traz o **dicionário dos campos** (campo, descrição, obrigatório, formato).
 
-Exemplo de linha (colunas A a G; o resto vazio):
-`maria.silva | Maria Silva | Acesso01 | 1 | 01/12/2026 | F | `
+Exemplo de linha (colunas A a I):
+`maria.silva | Maria Silva | Acesso01 | 01/12/2026 | maria.silva@exemplo.com | 1 | T | | 1`
 
 ## Saída
 - **JSON (formato do GET)**: `{"messages": [], "length": N, "data": [ ... ]}`, cada registro com as

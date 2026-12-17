@@ -156,3 +156,31 @@ class Cliente(Base):
     ativo = Column(Boolean, default=True, nullable=False, server_default=sa_true())
     config = Column(Text, nullable=True)  # JSON
     criado_em = Column(DateTime, default=datetime.utcnow)
+
+
+class CadastroJson(Base):
+    """
+    Um registro de cadastro do RM no formato JSON do REST DataServer (o que o GET devolve),
+    enviado por um analista para reaproveitar em outras bases: séries (Compras, Estoque e
+    Faturamento) e tipos de documento (Financeiro). `tipo` diz qual biblioteca.
+
+    `registro` é o JSON já sem os campos de auditoria do RM (RECCREATEDBY...), pronto para
+    o POST. Código, nome e coligada ficam em colunas para listar sem abrir o JSON;
+    `classificacoes` são etiquetas do analista (ex.: "NF-e", "A pagar"), separadas por vírgula.
+    """
+
+    __tablename__ = "cadastro_json"
+
+    id = Column(Integer, primary_key=True, index=True)
+    criado_em = Column(DateTime, default=datetime.utcnow, index=True)
+    tipo = Column(String(30), index=True, nullable=False)
+    codigo = Column(String(120), index=True)
+    nome = Column(String(255), nullable=True)
+    codcoligada = Column(Integer, nullable=True)
+    registro = Column(Text, nullable=False)
+    hash = Column(String(64), index=True)
+    arquivo_origem = Column(String(255), nullable=True)
+    classificacoes = Column(Text, nullable=True)
+    descricao = Column(Text, nullable=True)
+    excluido = Column(Boolean, default=False, nullable=False, server_default=sa_false())
+    excluido_em = Column(DateTime, nullable=True)

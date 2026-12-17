@@ -36,8 +36,8 @@ _EXEMPLOS_LOTE = {
     "glb-usuario": {
         "CODUSUARIO": "usuario.exemplo", "NOME": "Usuário de Exemplo",
         "EMAIL": "usuario.exemplo@exemplo.com", "CODACESSO": "Acesso01",
-        "STATUS": "1", "OIDC_ENABLED": "0", "OBRIGAALTERARSENHA": "1",
-        "DATAINICIO": "01/01/2026", "IGNORARAUTENTICACAOLDAP": "F",
+        "STATUS": "1", "OIDC_ENABLED": "0", "OBRIGAALTERARSENHA": "T",
+        "DATAINICIO": "01/01/2026", "IGNORARAUTENTICACAOLDAP": "F", "ULTIMACOLIGADA": "1",
     },
 }
 
@@ -135,8 +135,9 @@ def modelo_csv(chave: str, autenticado: str = Depends(identificar_cliente)):
     """CSV de modelo (cabeçalho + 1 linha fictícia), abre direto no Excel pt-BR."""
     modulo = _modulo(chave)
     exemplo = _EXEMPLOS_LOTE.get(chave, {})
-    cabecalho = ";".join(c.nome for c in modulo.campos)
-    linha = ";".join(exemplo.get(c.nome, "") for c in modulo.campos)
+    campos = modulo.campos_do_modelo()
+    cabecalho = ";".join(c.nome for c in campos)
+    linha = ";".join(exemplo.get(c.nome, "") for c in campos)
     conteudo = "﻿" + cabecalho + "\r\n" + linha + "\r\n"  # BOM: Excel lê os acentos
     return Response(
         content=conteudo.encode("utf-8"),

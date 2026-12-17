@@ -200,7 +200,7 @@ MODULO = Modulo(
     entrega=_entrega,
     entrega_lote=_entrega_lote,
     campo_chave="CODUSUARIO",
-    versao_schema="2",  # v2: colunas com os nomes do RM, na ordem do GET, valores 1/0 e T/F
+    versao_schema="3",  # v3: modelo enxuto (9 colunas); v2: nomes do RM, ordem do GET, 1/0 e T/F
     tabela_xml="GUSUARIO",
     listas_config={"codigos_acesso": "CODACESSO"},
     campos_saida=CAMPOS_GET,
@@ -213,6 +213,13 @@ MODULO = Modulo(
     # Sem estes o RM recusa a inclusão com 0007 (confirmado em 12/2026). NUMLOGININVALIDO é do RM
     # (sai da planilha) e ULTIMACOLIGADA = 1 só quando a planilha não informa.
     padroes_inclusao={"NUMLOGININVALIDO": 0, "ULTIMACOLIGADA": 1},
+    # Modelo para o cliente: só o que ele costuma saber. O resto vai com o padrão do campo
+    # (ACESSONET = T, IGNORARAUTENTICACAOLDAP = F, OIDC_ENABLED = 0...) e pode entrar como
+    # coluna a mais, com o nome técnico, que a leitura aceita.
+    campos_planilha=(
+        "CODUSUARIO", "NOME", "CODACESSO", "DATAINICIO", "EMAIL", "STATUS",
+        "OBRIGAALTERARSENHA", "DATAEXPIRACAO", "ULTIMACOLIGADA",
+    ),
     nao_validado=(
         "Tamanhos máximos dos campos não foram confirmados (só há um teto geral de 255 caracteres).",
         "Confirmados num POST real: OBRIGAALTERARSENHA e ACESSONET em T/F, NUMLOGININVALIDO e "
