@@ -41,6 +41,7 @@ class _RmFalso(BaseHTTPRequestHandler):
         _RmFalso.recebidos.append({
             "metodo": self.command, "caminho": self.path,
             "auth": self.headers.get("Authorization"), "corpo": json.loads(corpo) if corpo else None,
+            "coligada": self.headers.get("CODCOLIGADA"), "alias": self.headers.get("Alias"),
         })
         if "/instavel" in self.path:
             _RmFalso.instavel += 1
@@ -200,6 +201,47 @@ def test_lote_put_usa_chave_na_url_e_para_no_erro(ambiente):
                                          "registros": regs, "usuario": "mestre", "senha": SENHA})
     assert (r["enviados"], r["sucesso"], r["nao_enviados"]) == (2, 1, 1)
     assert _RmFalso.recebidos[0]["caminho"].endswith("/GlbUsuarioData/ana")
+
+
+def test_cabecalhos_a_mais_vao_para_o_rm_como_no_postman(ambiente):
+    # EstLOCData e FisTributoData pedem o contexto da coligada (cabeçalho CODCOLIGADA).
+    _, base = ambiente
+    _, _, r = _chamar(base, "/rm", {"metodo": "GET", "caminho": "/rmsrestdataserver/rest/EstLOCData",
+                                    "cabecalhos": {"CODCOLIGADA": "1", "Alias": "CorporeRM"},
+                                    "usuario": "mestre", "senha": SENHA})
+    assert r["ok"]
+    rec = _RmFalso.recebidos[-1]
+    assert (rec["coligada"], rec["alias"]) == ("1", "CorporeRM")
+    assert base64.b64decode(rec["auth"].split()[1]).decode() == f"mestre:{SENHA}"
+
+    _chamar(base, "/rm/varios", {"chamadas": [{"caminho": "/rmsrestdataserver/rest/EstLOCData/1$_$1$_$01"}],
+                                 "cabecalhos": {"CODCOLIGADA": "1"}, "usuario": "mestre", "senha": SENHA})
+    assert _RmFalso.recebidos[-1]["coligada"] == "1"
+
+
+def test_lote_manda_a_coligada_de_cada_registro_no_cabecalho(ambiente):
+    _, base = ambiente
+    regs = [{"CODCOLIGADA": 1, "CODFILIAL": 1, "CODLOC": "01"}, {"CODCOLIGADA": 2, "CODFILIAL": 1, "CODLOC": "01"},
+            {"CODLOC": "sem coligada"}]
+    _, _, r = _chamar(base, "/rm/lote", {"metodo": "POST", "caminho": "/rmsrestdataserver/rest/EstLOCData",
+                                         "campo_chave": "CODCOLIGADA,CODFILIAL,CODLOC", "se_existir": "erro",
+                                         "cabecalhos": {"CODCOLIGADA": "1", "Alias": "CorporeRM"}, "paralelo": 1,
+                                         "registros": regs, "usuario": "mestre", "senha": SENHA})
+    assert r["sucesso"] == 3
+    assert [x["coligada"] for x in _RmFalso.recebidos] == ["1", "2", "1"]
+    assert all(x["alias"] == "CorporeRM" for x in _RmFalso.recebidos)
+
+
+@pytest.mark.parametrize("cabecalhos", [
+    {"Authorization": "Basic xxx"}, {"Host": "outro"}, {"X-Conector-Token": "a"}, {"Proxy-Authorization": "x"},
+    {"CODCOLIGADA": "1\r\nX-Injetado: 1"}, {"nome com espaço": "1"}, ["CODCOLIGADA", "1"],
+])
+def test_cabecalho_controlado_ou_invalido_e_recusado(ambiente, cabecalhos):
+    _, base = ambiente
+    status, _, r = _chamar(base, "/rm", {"metodo": "GET", "caminho": "/rmsrestdataserver/rest/EstLOCData",
+                                         "cabecalhos": cabecalhos, "usuario": "mestre", "senha": SENHA})
+    assert status == 400 and r["erro"]
+    assert _RmFalso.recebidos == []
 
 
 def test_senha_nunca_aparece_no_log(ambiente):

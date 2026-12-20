@@ -105,10 +105,11 @@ que ainda falta validar. Atualizado em 09/12/2026. Os hashes entre parênteses s
 ### Fase 10 — Tributos, locais de estoque e grupos de patrimônio (20/12/2026)
 | Entrega | Commit |
 |---|---|
-| **Três bibliotecas de cadastros em JSON** no mesmo padrão de Séries: Tributos (Fiscal, `FisTributoData`), Locais de estoque (Compras, Estoque e Faturamento, `EstLOCData`, código `filial/local`) e Grupos de patrimônio (Patrimônio, `PatGrupoPatrimonioData`) | (este commit) |
-| **Guardar na biblioteca direto do GET**: o resultado do GET na tela de envio tem o botão, sem baixar e subir | (este commit) |
-| **Ajustar os registros antes do envio** em todas as telas do Postman facilitado: tirar campos, valor igual em todos, filtrar a seleção, tirar repetidos | (este commit) |
-| Vários `.json` de uma vez em todas as telas (arrastar para o *Corpo*, resumo do que entrou); arquivo grande guardado em partes na biblioteca | (este commit) |
+| **Três bibliotecas de cadastros em JSON** no mesmo padrão de Séries: Tributos (Fiscal, `FisTributoData`), Locais de estoque (Compras, Estoque e Faturamento, `EstLOCData`, código `filial/local`) e Grupos de patrimônio (Patrimônio, `PatGrupoPatrimonioData`) | `03510c4` |
+| **Guardar na biblioteca direto do GET**: o resultado do GET na tela de envio tem o botão, sem baixar e subir | `03510c4` |
+| **Ajustar os registros antes do envio** em todas as telas do Postman facilitado: tirar campos, valor igual em todos, filtrar a seleção, tirar repetidos | `03510c4` |
+| Vários `.json` de uma vez em todas as telas (arrastar para o *Corpo*, resumo do que entrou); arquivo grande guardado em partes na biblioteca | `03510c4` |
+| **Cabeçalhos para o RM (conector 2.2)**: aba *Cabeçalhos* no Postman facilitado (`CODCOLIGADA`, `Alias`), padrão `CODCOLIGADA: 1` em locais de estoque, tributos e grupos de patrimônio; no lote o `CODCOLIGADA` acompanha cada registro. Corrige o erro de `EstLOCData` e `FisTributoData` no site (no Postman funcionavam com o cabeçalho) | (este commit) |
 
 ## 2. Decisões
 
@@ -151,6 +152,7 @@ que ainda falta validar. Atualizado em 09/12/2026. Os hashes entre parênteses s
 | 17/12 | Modelo da GUSUARIO com 9 colunas, não com os 26 campos do GET | O cliente não sabe preencher os campos de rede, Fluig, redes sociais e OIDC; os padrões (ACESSONET = T, IGNORAR... = F, OIDC = 0) já servem. A leitura continua aceitando todos | Modelo com todos os campos, na ordem do GET |
 | 17/12 | **Senha inicial na planilha** (revê a decisão de nunca pedir senha) | O time precisa de senha por usuário na carga; o RM exige SENHA para incluir. Fica só na inclusão, com regra, nunca em log nem no banco, e a planilha é lida em memória | Uma senha inicial só, digitada na tela, para todos |
 | 20/12 | Tributos e grupos de patrimônio com **campo chave vazio** (usa o `id` do GET); locais de estoque com `CODCOLIGADA,CODFILIAL,CODLOC` | Os DataServers foram informados pelo time, mas a chave das tabelas de tributo e de grupo patrimonial não foi conferida; o `id` que o próprio GET devolve é a chave certa por definição. A de `TLOC` é a conhecida | Chutar os campos da chave |
+| 20/12 | Cabeçalhos livres para o RM, com lista de proibidos, em vez de só um campo de coligada | O Postman do time usa `CODCOLIGADA` e `Alias`; outros DataServers podem pedir outro contexto. O conector recusa os que mexem em autenticação e destino (`Authorization`, `Host`, `Proxy-*`...) e quebra de linha no valor | Só `CODCOLIGADA` fixo |
 | 20/12 | Ajustes do corpo no PostmanRm (vale para todas as telas), não em cada biblioteca | O mesmo problema (JSON de outra base fora do ponto) aparece em todo DataServer; um lugar só para manter | Ajustes próprios por cadastro |
 | 09/12 | Biblioteca de parâmetros se chama **Parâmetros Gerais** só em Compras, Estoque e Faturamento; nos demais módulos, **XML de parâmetros** | "Parâmetros Gerais" é o nome da tela no RM de materiais; nos outros módulos o termo confunde com a seção da MIT | Mesmo nome em todos |
 

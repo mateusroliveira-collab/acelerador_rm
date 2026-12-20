@@ -26,6 +26,7 @@ export type TipoCadastro = {
   sugestoes: string[];
   dataserver_confirmado?: boolean;
   descricao?: string;
+  cabecalhos?: string;
 };
 
 type Item = {
@@ -733,6 +734,7 @@ export function BibliotecaCadastros({ tipo: chaveTipo }: { tipo: string }) {
                   lembrarComo={`cadastro-${tipo.chave}`}
                   nomeArquivo={tipo.chave}
                   guardarResposta={{ rotulo: "Guardar na biblioteca", guardar: guardarDoGet }}
+                  cabecalhosPadrao={tipo.cabecalhos ?? ""}
                 />
               </>
             )}

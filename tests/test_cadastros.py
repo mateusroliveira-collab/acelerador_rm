@@ -56,6 +56,10 @@ def test_tipos_novos_com_o_dataserver_informado():
         assert tipos[chave]["dataserver_confirmado"] is True
         assert tipos[chave]["sugestoes"]
     assert tipos["series"]["dataserver_confirmado"] is False
+    # DataServers por coligada: o contexto vai no cabeçalho CODCOLIGADA, como no Postman
+    for chave in esperado:
+        assert tipos[chave]["cabecalhos"] == "CODCOLIGADA: 1"
+    assert tipos["series"]["cabecalhos"] == ""
     assert tipos["locais-estoque"]["campo_chave"] == "CODCOLIGADA,CODFILIAL,CODLOC"
     # Sem a chave conferida: o envio usa o "id" do GET
     assert tipos["tributos"]["campo_chave"] == "" and tipos["grupos-patrimonio"]["campo_chave"] == ""

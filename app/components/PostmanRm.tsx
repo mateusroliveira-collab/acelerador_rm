@@ -109,6 +109,21 @@ function parsearParametros(texto: string): Record<string, string> {
   return saida;
 }
 
+/**
+ * Cabeçalhos a mais para o RM, um por linha ("CODCOLIGADA: 1" ou "CODCOLIGADA=1"), como no
+ * Postman. Linha vazia ou começando com # é ignorada.
+ */
+export function parsearCabecalhos(texto: string): Record<string, string> {
+  const saida: Record<string, string> = {};
+  for (const linha of texto.split("\n")) {
+    const t = linha.trim();
+    if (!t || t.startsWith("#")) continue;
+    const i = t.search(/[:=]/);
+    if (i > 0) saida[t.slice(0, i).trim()] = t.slice(i + 1).trim();
+  }
+  return saida;
+}
+
 function textoResposta(corpo: unknown) {
   return typeof corpo === "string" ? corpo : JSON.stringify(corpo, null, 2);
 }
@@ -174,6 +189,11 @@ export type PostmanRmProps = {
    * "guardar" devolve o texto a mostrar (ex.: "12 novos, 3 já estavam lá").
    */
   guardarResposta?: { rotulo: string; guardar: (registros: Registro[], origem: string) => Promise<string> };
+  /**
+   * Cabeçalhos a mais para o RM, um por linha (ex.: "CODCOLIGADA: 1"). DataServers por coligada
+   * (EstLOCData, FisTributoData...) pedem o contexto da coligada nesse cabeçalho.
+   */
+  cabecalhosPadrao?: string;
 };
 
 export function PostmanRm({
@@ -190,6 +210,7 @@ export function PostmanRm({
   padroesInclusao,
   numerar = true,
   guardarResposta,
+  cabecalhosPadrao = "",
 }: PostmanRmProps) {
   // Conexão
   const [porta, setPorta] = useState(PORTA_PADRAO);
@@ -222,7 +243,8 @@ export function PostmanRm({
   const [parametros, setParametros] = useState("");
   const [caminhoManual, setCaminhoManual] = useState<string | null>(null);
   const [corpo, setCorpo] = useState("");
-  const [aba, setAba] = useState<"corpo" | "parametros" | "opcoes">(metodoInicial === "GET" ? "parametros" : "corpo");
+  const [aba, setAba] = useState<"corpo" | "parametros" | "cabecalhos" | "opcoes">(metodoInicial === "GET" ? "parametros" : "corpo");
+  const [cabecalhosTexto, setCabecalhosTexto] = useState(cabecalhosPadrao);
   const [selecionados, setSelecionados] = useState<Set<number>>(new Set());
 
   // Opções de envio
@@ -269,6 +291,7 @@ export function PostmanRm({
         const v = JSON.parse(localStorage.getItem(`postman_rm:${lembrarComo}`) || "null");
         if (v?.dataserver && !dataserverFixo) setDataserver(v.dataserver);
         if (v?.campoChave) setCampoChave(v.campoChave);
+        if (typeof v?.cabecalhos === "string") setCabecalhosTexto(v.cabecalhos);
       } catch {
         /* preferência corrompida: ignora */
       }
@@ -279,11 +302,11 @@ export function PostmanRm({
   useEffect(() => {
     if (!lembrarComo) return;
     try {
-      localStorage.setItem(`postman_rm:${lembrarComo}`, JSON.stringify({ dataserver, campoChave }));
+      localStorage.setItem(`postman_rm:${lembrarComo}`, JSON.stringify({ dataserver, campoChave, cabecalhos: cabecalhosTexto }));
     } catch {
       /* sem armazenamento */
     }
-  }, [lembrarComo, dataserver, campoChave]);
+  }, [lembrarComo, dataserver, campoChave, cabecalhosTexto]);
 
   // Lote novo vindo da tela (ex.: planilha revalidada): recomeça.
   useEffect(() => {
@@ -327,6 +350,9 @@ export function PostmanRm({
       !(status?.bases ?? []).some((b) => todos.some((x) => x.instalacao === r.instalacao && b.rm === x.endereco))
   );
   const conectorAntigo = status !== null && !versaoAtende(status.versao);
+  const cabecalhos = parsearCabecalhos(cabecalhosTexto);
+  const qtdCabecalhos = Object.keys(cabecalhos).length;
+  const semCabecalhos = !!status && qtdCabecalhos > 0 && !versaoAtende(status.versao, "2.2.0");
   const raiz = PREFIXO_DS + dataserver.trim();
   const caminhoAuto =
     chave.trim() && (metodo === "GET" || metodo === "DELETE") ? `${raiz}/${chaveNaUrl(chave.trim())}` : raiz;
@@ -356,10 +382,22 @@ export function PostmanRm({
     pedido: Record<string, unknown>,
     baseAlvo: string = base
   ) {
+    if (semCabecalhos) {
+      throw new Error(
+        `Este conector (${status?.versao}) não manda cabeçalhos (${Object.keys(cabecalhos).join(", ")}) ao RM: ` +
+          "baixe o conector_rm.py novo (2.2.0 ou mais) e abra de novo."
+      );
+    }
     const r = await fetch(`${urlConector(porta)}${rota}`, {
       method: "POST",
       headers: { "Content-Type": "application/json", "X-Conector-Token": token.trim() },
-      body: JSON.stringify({ ...pedido, usuario, senha, base: baseAlvo || undefined }),
+      body: JSON.stringify({
+        ...pedido,
+        usuario,
+        senha,
+        base: baseAlvo || undefined,
+        cabecalhos: qtdCabecalhos ? cabecalhos : undefined,
+      }),
     });
     const dados = await r.json().catch(() => null);
     if (!dados) throw new Error("Resposta inválida do conector.");
@@ -1224,6 +1262,7 @@ export function PostmanRm({
             [
               ["corpo", `Corpo${registros.length ? ` · ${registros.length}` : ""}`],
               ["parametros", "Parâmetros (GET)"],
+              ["cabecalhos", `Cabeçalhos${qtdCabecalhos ? ` · ${qtdCabecalhos}` : ""}`],
               ["opcoes", "Opções de envio"],
             ] as const
           ).map(([id, texto]) => (
@@ -1377,6 +1416,31 @@ export function PostmanRm({
           </div>
         )}
 
+        {aba === "cabecalhos" && (
+          <div className="mt-3 space-y-2 text-xs">
+            <textarea
+              value={cabecalhosTexto}
+              onChange={(e) => setCabecalhosTexto(e.target.value)}
+              rows={3}
+              spellCheck={false}
+              placeholder={"um por linha, nome: valor\nCODCOLIGADA: 1\nAlias: CorporeRM"}
+              className={`${campo} font-mono text-xs`}
+            />
+            <p className="text-muted">
+              Vão em toda chamada ao RM, como os <em>Headers</em> do Postman (o usuário e a senha o conector põe sozinho).{" "}
+              <code>CODCOLIGADA</code> é o contexto da coligada: DataServers por coligada (locais de estoque, tributos...)
+              dão erro sem ele. No envio em massa ele acompanha a coligada de cada registro. <code>Alias</code> escolhe a
+              base do RM quando o servidor tem mais de uma (ex.: <code>CorporeRM</code>).
+            </p>
+            {semCabecalhos && (
+              <Aviso tipo="atencao">
+                O conector aberto ({status?.versao}) não manda cabeçalhos: baixe o conector_rm.py novo (2.2.0 ou mais) e abra de
+                novo.
+              </Aviso>
+            )}
+          </div>
+        )}
+
         {aba === "opcoes" && (
           <div className="mt-3 grid gap-2 text-xs text-ink">
             <label className="flex flex-wrap items-center gap-2">
@@ -1508,6 +1572,12 @@ export function PostmanRm({
               {(resposta.erro || !resposta.ok) && (
                 <Aviso tipo="erro" className="mt-2">
                   {resposta.erro ?? (mensagemDoRm(resposta.corpo) || resposta.dica)}
+                  {!resposta.erro && !Object.keys(cabecalhos).some((k) => k.toUpperCase() === "CODCOLIGADA") && (
+                    <span className="block">
+                      Dica: DataServers por coligada (locais de estoque, tributos...) pedem o contexto da coligada. Informe{" "}
+                      <code>CODCOLIGADA: 1</code> na aba <strong>Cabeçalhos</strong>, como no Postman.
+                    </span>
+                  )}
                   {resposta.como_corrigir && <span className="block">Como corrigir: {resposta.como_corrigir}</span>}
                 </Aviso>
               )}

@@ -57,6 +57,7 @@ import concurrent.futures
 import http.client
 import json
 import os
+import re
 import secrets
 import socket
 import ssl
@@ -71,7 +72,7 @@ from dataclasses import dataclass, field
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-VERSAO = "2.1.0"
+VERSAO = "2.2.0"
 PORTA_PADRAO = 8765
 PREFIXOS_PERMITIDOS = ("/rmsrestdataserver/", "/api/")
 METODOS = ("GET", "POST", "PUT", "DELETE")
@@ -86,7 +87,15 @@ MAX_CHAMADAS_VARIAS = 300
 SEPARADOR_CHAVE = "$_$"  # chave composta no REST do RM (ex.: CODCOLIGADA$_$CODEVENTO = "1$_$1")
 SE_EXISTIR = ("erro", "pular", "alterar")
 SITE_PADRAO = "https://acelerador-rm.vercel.app"
-ROTA_TESTE_RM = "/rmsrestdataserver/rest/GlbUsuarioData"  # sem senha: 401 = REST do RM respondendo
+ROTA_TESTE_RM = "/rmsrestdataserver/rest/GlbUsuarioData"
+# Cabeçalhos a mais para o RM (como no Postman): CODCOLIGADA (contexto da coligada, que os
+# DataServers por coligada exigem -- ex.: EstLOCData, FisTributoData) e Alias (base do RM).
+MAX_CABECALHOS = 20
+NOME_CABECALHO = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
+CABECALHOS_PROIBIDOS = frozenset({
+    "authorization", "host", "content-length", "content-type", "accept", "connection", "cookie",
+    "transfer-encoding", "te", "upgrade", "expect", "x-conector-token",
+})  # sem senha: 401 = REST do RM respondendo
 MAX_CORPO_SITE = 20_000_000  # uploads de planilha pela tela servida pelo conector
 MAX_CACHE_SITE = 60_000_000  # arquivos estáticos do site guardados em memória
 # Configuração e código de pareamento guardados ao lado do conector (nunca senha).
@@ -355,8 +364,45 @@ def _http(cfg: Config, metodo: str, url: str, cabecalhos: dict, dados: bytes | N
             raise
 
 
+def limpar_cabecalhos(extra: object) -> dict:
+    """
+    Cabeçalhos a mais que a tela pede para mandar ao RM (ex.: {"CODCOLIGADA": "1", "Alias":
+    "CorporeRM"}). Recusa nome fora do padrão, valor com quebra de linha e os que o conector
+    controla (Authorization, Host...), para a tela não trocar a autenticação nem o destino.
+    """
+    if not extra:
+        return {}
+    if not isinstance(extra, dict):
+        raise ErroConector(400, "Cabeçalhos inválidos (esperado nome: valor).")
+    if len(extra) > MAX_CABECALHOS:
+        raise ErroConector(400, f"Mais de {MAX_CABECALHOS} cabeçalhos.")
+    saida = {}
+    for nome, valor in extra.items():
+        nome = str(nome).strip()
+        if not NOME_CABECALHO.match(nome):
+            raise ErroConector(400, f"Nome de cabeçalho inválido: {nome[:40]}.", "Use letras, números, - e _.")
+        if nome.lower() in CABECALHOS_PROIBIDOS or nome.lower().startswith(("proxy-", "sec-")):
+            raise ErroConector(400, f"O cabeçalho {nome} é controlado pelo conector.", "Tire-o da lista de cabeçalhos.")
+        texto = "" if valor is None else str(valor).strip()
+        if "\r" in texto or "\n" in texto or len(texto) > 500:
+            raise ErroConector(400, f"Valor inválido no cabeçalho {nome}.")
+        saida[nome] = texto
+    return saida
+
+
+def _com_coligada_do_registro(cabecalhos: dict, reg: object) -> dict:
+    """No lote, o cabeçalho CODCOLIGADA acompanha a coligada de cada registro (se ele tiver)."""
+    if not isinstance(reg, dict) or reg.get("CODCOLIGADA") in (None, ""):
+        return cabecalhos
+    nomes = [k for k in cabecalhos if k.upper() == "CODCOLIGADA"]
+    if not nomes:
+        return cabecalhos
+    return {**cabecalhos, nomes[0]: str(reg["CODCOLIGADA"]).strip()}
+
+
 def chamar_rm(cfg: Config, metodo: str, caminho: str, usuario: str, senha: str,
-              corpo: object = None, parametros: dict | None = None, base: str | None = None) -> dict:
+              corpo: object = None, parametros: dict | None = None, base: str | None = None,
+              cabecalhos_extra: dict | None = None) -> dict:
     metodo = (metodo or "").upper()
     if metodo not in METODOS:
         raise ErroConector(400, f"Método inválido: {metodo}.", "Use GET, POST, PUT ou DELETE.")
@@ -366,6 +412,7 @@ def chamar_rm(cfg: Config, metodo: str, caminho: str, usuario: str, senha: str,
 
     dados = None
     cabecalhos = {
+        **limpar_cabecalhos(cabecalhos_extra),
         "Accept": "application/json",
         "Authorization": "Basic " + base64.b64encode(f"{usuario}:{senha}".encode("utf-8")).decode("ascii"),
     }
@@ -414,19 +461,20 @@ def _erro_de_negocio(corpo: object) -> bool:
 
 
 def chamar_varias(cfg: Config, chamadas: list, usuario: str, senha: str, base: str | None = None,
-                  paralelo: int = PARALELO_PADRAO) -> dict:
+                  paralelo: int = PARALELO_PADRAO, cabecalhos: dict | None = None) -> dict:
     """Várias consultas (GET) ao mesmo tempo -- ex.: "trazer completo" um registro por chave."""
     if not isinstance(chamadas, list) or not chamadas:
         raise ErroConector(400, "Nenhuma consulta informada.")
     if len(chamadas) > MAX_CHAMADAS_VARIAS:
         raise ErroConector(400, f"Mais de {MAX_CHAMADAS_VARIAS} consultas de uma vez.", "Filtre a consulta.")
     cfg.url_da_base(base)
+    cabecalhos = limpar_cabecalhos(cabecalhos)
 
     def uma(item):
         i, c = item
         try:
             r = chamar_rm(cfg, "GET", (c or {}).get("caminho"), usuario, senha,
-                          parametros=(c or {}).get("parametros"), base=base)
+                          parametros=(c or {}).get("parametros"), base=base, cabecalhos_extra=cabecalhos)
             return {"indice": i, "ok": r["ok"], "status": r["status"], "corpo": r["corpo"], "dica": r["dica"]}
         except ErroConector as e:
             return {"indice": i, "ok": False, "status": None, "erro": e.mensagem, "como_corrigir": e.como_corrigir}
@@ -466,8 +514,12 @@ def _existe(resposta: dict) -> bool:
 def enviar_lote(cfg: Config, metodo: str, caminho: str, registros: list, usuario: str, senha: str,
                 campo_chave: str | None = None, parar_no_erro: bool = False,
                 base: str | None = None, se_existir: str = "erro",
-                campos_so_inclusao: list | None = None, paralelo: int = PARALELO_PADRAO) -> dict:
+                campos_so_inclusao: list | None = None, paralelo: int = PARALELO_PADRAO,
+                cabecalhos: dict | None = None) -> dict:
     """
+    `cabecalhos` vão em toda chamada ao RM; o CODCOLIGADA acompanha a coligada de cada registro
+    (um lote pode ter várias coligadas, e o contexto do RM precisa ser o do registro).
+
     `campos_so_inclusao` (ex.: ["SENHA"]): vão só em inclusão (POST); são
     retirados de todo PUT -- inclusive quando "se já existir: alterar" troca o
     POST por PUT --, para alterar um registro não trocar a senha sem querer.
@@ -491,6 +543,7 @@ def enviar_lote(cfg: Config, metodo: str, caminho: str, registros: list, usuario
     if precisa_chave and not campo_chave:
         raise ErroConector(400, "Informe o campo chave (ex.: CODUSUARIO ou CODCOLIGADA,CODEVENTO).")
     cfg.url_da_base(base)  # base desconhecida: recusa antes de chamar qualquer coisa
+    cabecalhos = limpar_cabecalhos(cabecalhos)
 
     raiz = caminho.rstrip("/")
     parar = threading.Event()  # RM fora do ar (ou "parar no primeiro erro"): não manda o resto
@@ -506,10 +559,11 @@ def enviar_lote(cfg: Config, metodo: str, caminho: str, registros: list, usuario
             return {"indice": i, "chave": None, "ok": False, "status": None, "acao": None,
                     "erro": f"Registro sem {campo_chave}."}
         url_chave = f"{raiz}/{urllib.parse.quote(chave, safe='$_')}" if chave else raiz
+        extra = _com_coligada_do_registro(cabecalhos, reg)
         try:
             metodo_reg, acao = metodo, ("alterado" if metodo == "PUT" else "incluido")
             if metodo == "POST" and se_existir != "erro":
-                if _existe(chamar_rm(cfg, "GET", url_chave, usuario, senha, base=base)):
+                if _existe(chamar_rm(cfg, "GET", url_chave, usuario, senha, base=base, cabecalhos_extra=extra)):
                     if se_existir == "pular":
                         return {"indice": i, "chave": chave, "ok": True, "status": None,
                                 "acao": "pulado", "resposta": "Já existe no RM: não foi enviado."}
@@ -518,7 +572,7 @@ def enviar_lote(cfg: Config, metodo: str, caminho: str, registros: list, usuario
             if metodo_reg == "PUT" and campos_so_inclusao and isinstance(reg, dict):
                 corpo = {k: v for k, v in reg.items() if k not in set(campos_so_inclusao)}
             r = chamar_rm(cfg, metodo_reg, url_chave if metodo_reg == "PUT" else raiz, usuario, senha,
-                          corpo=corpo, base=base)
+                          corpo=corpo, base=base, cabecalhos_extra=extra)
             item_r = {"indice": i, "chave": chave or None, "ok": r["ok"], "status": r["status"],
                       "acao": acao if r["ok"] else None, "resposta": r["corpo"], "dica": r["dica"]}
         except ErroConector as e:
@@ -903,18 +957,20 @@ def criar_servidor(cfg: Config, porta: int = PORTA_PADRAO) -> ThreadingHTTPServe
                     r = self._remover_base(pedido)
                 elif rota == "/rm/varios":
                     r = chamar_varias(cfg, pedido.get("chamadas"), pedido.get("usuario"), pedido.get("senha"),
-                                      pedido.get("base"), pedido.get("paralelo") or PARALELO_PADRAO)
+                                      pedido.get("base"), pedido.get("paralelo") or PARALELO_PADRAO,
+                                      pedido.get("cabecalhos"))
                 elif rota == "/rm":
                     r = chamar_rm(cfg, pedido.get("metodo"), pedido.get("caminho"), pedido.get("usuario"),
                                   pedido.get("senha"), pedido.get("corpo"), pedido.get("parametros"),
-                                  pedido.get("base"))
+                                  pedido.get("base"), pedido.get("cabecalhos"))
                 else:
                     r = enviar_lote(cfg, pedido.get("metodo"), pedido.get("caminho"), pedido.get("registros"),
                                     pedido.get("usuario"), pedido.get("senha"), pedido.get("campo_chave"),
                                     bool(pedido.get("parar_no_erro")), pedido.get("base"),
                                     pedido.get("se_existir") or "erro",
                                     pedido.get("campos_so_inclusao") or None,
-                                    pedido.get("paralelo") or PARALELO_PADRAO)
+                                    pedido.get("paralelo") or PARALELO_PADRAO,
+                                    pedido.get("cabecalhos"))
                     _log(cfg, f"lote {pedido.get('metodo')}: {r['sucesso']}/{r['total']} com sucesso")
             except ErroConector as e:
                 _log(cfg, f"recusado: {e.mensagem}")

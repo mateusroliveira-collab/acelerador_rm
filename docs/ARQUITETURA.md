@@ -222,7 +222,7 @@ Rotas do conector:
 | `GET /conector/pareamento` | Código de pareamento, só para a página servida pelo próprio conector (mesma origem) |
 | `GET /status` | Versão, bases (com alias e teste sem senha de cada uma), RM instalado na máquina |
 | `POST /conector/bases`, `/conector/bases/remover` | Bases adicionadas/removidas pela tela; testadas antes de guardar |
-| `POST /rm` | Uma chamada ao RM (GET/POST/PUT/DELETE) |
+| `POST /rm` | Uma chamada ao RM (GET/POST/PUT/DELETE). Em `/rm`, `/rm/lote` e `/rm/varios`, `cabecalhos` (2.2+) vão ao RM como no Postman (ex.: `CODCOLIGADA`, `Alias`); os de autenticação e destino são recusados; no lote o `CODCOLIGADA` acompanha cada registro |
 | `POST /rm/lote` | Um registro por chamada; até 4 ao mesmo tempo (`paralelo`, máx. 8); `se_existir` pular/alterar; `campos_so_inclusao` (ex.: SENHA nunca vai em PUT) |
 | `POST /rm/varios` | Várias consultas GET ao mesmo tempo (ex.: "trazer completo") |
 | qualquer outra | Página do site oficial (`--site`), buscada e entregue pelo conector |

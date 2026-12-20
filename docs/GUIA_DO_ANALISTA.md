@@ -372,6 +372,18 @@ Se algo der errado, a janela não fecha sozinha: mostra o erro e espera um Enter
 - **Trazer completo** (GET com tabelas filhas) busca vários registros ao mesmo tempo.
 - Ao fim do lote, a tela mostra sucesso, pulados, erros e o **tempo total**.
 
+### Cabeçalhos (aba "Cabeçalhos", conector 2.2)
+Como os *Headers* do Postman: um por linha, `nome: valor`. Vão em toda chamada ao RM (o usuário e a
+senha o conector põe sozinho; `Authorization`, `Host` e parecidos são recusados).
+- **`CODCOLIGADA`**: contexto da coligada. DataServers por coligada (ex.: `EstLOCData`,
+  `FisTributoData`, `PatGrupoPatrimonioData`) **dão erro sem ele**, mesmo funcionando no Postman com o
+  cabeçalho. As bibliotecas de locais de estoque, tributos e grupos de patrimônio já vêm com
+  `CODCOLIGADA: 1`. No envio em massa ele acompanha a coligada de cada registro.
+- **`Alias`**: escolhe a base do RM quando o servidor tem mais de uma (ex.: `CorporeRM`).
+
+A tela lembra os cabeçalhos por tela, neste navegador. Conector anterior ao 2.2 não manda
+cabeçalhos: a tela avisa para baixar o `conector_rm.py` novo.
+
 ### Opções de envio (aba "Opções de envio")
 - **Se já existir** (só POST): *pular* (padrão), *alterar* (manda PUT) ou *enviar POST mesmo assim*.
   A tela consulta cada registro pela chave antes.
@@ -400,6 +412,7 @@ inexistente na base ou campo obrigatório faltando).
 | RM recusou a conexão / não encontrei o endereço | Porta errada, serviço parado ou VPN desligada | Confira `--rm`, a VPN e o serviço do RM |
 | HTTP 401 / 403 | Senha errada / usuário sem permissão no DataServer | Confira usuário e perfil de acesso no RM |
 | Login recusado (`[FE005] Usuário ou Senha inválidos`) com um usuário que existe | Teste feito em **outra base** (confira a base e o endereço na mensagem), usuário de outro ambiente, usuário só com login OIDC ou bloqueado | Escolha a base certa em *Testar na base* (ou *testar login* na linha da base); use um usuário com senha do RM desse ambiente |
+| Erro no GET de locais de estoque, tributos ou outro DataServer por coligada, que funciona no Postman | Falta o contexto da coligada (o Postman manda o cabeçalho `CODCOLIGADA`) | Aba **Cabeçalhos**: `CODCOLIGADA: 1` (conector 2.2 ou mais) |
 | [0007] Falha ao ativar restrições | Já existe, código ligado inexistente na base ou campo obrigatório | Use "se já existir: pular/alterar"; confira contas, fórmulas, coligada |
 
 Segurança: o conector só escuta na própria máquina (`127.0.0.1`), exige o código de pareamento, só
