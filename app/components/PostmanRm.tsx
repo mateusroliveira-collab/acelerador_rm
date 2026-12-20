@@ -4,6 +4,7 @@ import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import {
   ENDERECO_LOCAL,
   PORTA_PADRAO,
+  VERSAO_ATUAL,
   StatusConector,
   atalhoWindows,
   comandoConector,
@@ -353,6 +354,7 @@ export function PostmanRm({
   const cabecalhos = parsearCabecalhos(cabecalhosTexto);
   const qtdCabecalhos = Object.keys(cabecalhos).length;
   const semCabecalhos = !!status && qtdCabecalhos > 0 && !versaoAtende(status.versao, "2.2.0");
+  const desatualizado = !!status && !versaoAtende(status.versao, VERSAO_ATUAL);
   const raiz = PREFIXO_DS + dataserver.trim();
   const caminhoAuto =
     chave.trim() && (metodo === "GET" || metodo === "DELETE") ? `${raiz}/${chaveNaUrl(chave.trim())}` : raiz;
@@ -384,8 +386,8 @@ export function PostmanRm({
   ) {
     if (semCabecalhos) {
       throw new Error(
-        `Este conector (${status?.versao}) não manda cabeçalhos (${Object.keys(cabecalhos).join(", ")}) ao RM: ` +
-          "baixe o conector_rm.py novo (2.2.0 ou mais) e abra de novo."
+        `O conector aberto é o ${status?.versao} e não manda cabeçalhos (${Object.keys(cabecalhos).join(", ")}) ao RM. ` +
+          `Atualize para o ${VERSAO_ATUAL}: siga o aviso "Conector desatualizado" em Conexão com o RM (etapa 1).`
       );
     }
     const r = await fetch(`${urlConector(porta)}${rota}`, {
@@ -878,6 +880,7 @@ export function PostmanRm({
   ) : status ? (
     <Selo tipo="ok">
       <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" /> Conectado · conector {status.versao}
+      {desatualizado && <> · atualize para {VERSAO_ATUAL}</>}
     </Selo>
   ) : (
     <Selo tipo="erro">Desconectado</Selo>
@@ -1097,10 +1100,29 @@ export function PostmanRm({
         )}
 
         {avisoConexao && <Aviso tipo="atencao" className="mt-3">{avisoConexao}</Aviso>}
-        {conectorAntigo && (
+        {desatualizado && (
           <Aviso tipo="atencao" className="mt-3">
-            Este conector é antigo ({status?.versao}): sem várias bases e sem &quot;se já existir&quot;. Baixe o novo
-            conector_rm.py e abra de novo.
+            <p>
+              <strong>Conector desatualizado:</strong> o aberto nesta máquina é o {status?.versao}; o atual é o{" "}
+              {VERSAO_ATUAL}
+              {conectorAntigo
+                ? ' (sem várias bases e sem "se já existir")'
+                : " (o novo manda cabeçalhos como CODCOLIGADA, que locais de estoque e tributos exigem)"}
+              . Para atualizar:
+            </p>
+            <ol className="mt-1 list-decimal space-y-0.5 pl-5">
+              <li>
+                Baixe o conector novo e salve na <strong>mesma pasta</strong> do atual. Se o navegador salvar como{" "}
+                <code>conector_rm (1).py</code>, tudo bem: o atalho <code>abrir_conector.bat</code> abre o mais novo da pasta.
+              </li>
+              <li>
+                Feche a janela preta do conector {status?.versao} (esta página perde a conexão; é normal).
+              </li>
+              <li>Abra de novo (dois cliques no atalho ou no arquivo novo): ele abre o Acelerador já conectado.</li>
+            </ol>
+            <a href="/conector/conector_rm.py" download className={`${estilo.botao} mt-2 inline-block`}>
+              Baixar conector {VERSAO_ATUAL}
+            </a>
           </Aviso>
         )}
 
@@ -1434,8 +1456,8 @@ export function PostmanRm({
             </p>
             {semCabecalhos && (
               <Aviso tipo="atencao">
-                O conector aberto ({status?.versao}) não manda cabeçalhos: baixe o conector_rm.py novo (2.2.0 ou mais) e abra de
-                novo.
+                O conector aberto ({status?.versao}) não manda cabeçalhos: atualize para o {VERSAO_ATUAL} (veja o aviso
+                &quot;Conector desatualizado&quot; em Conexão com o RM).
               </Aviso>
             )}
           </div>

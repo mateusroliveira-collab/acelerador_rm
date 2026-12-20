@@ -109,7 +109,8 @@ que ainda falta validar. Atualizado em 09/12/2026. Os hashes entre parênteses s
 | **Guardar na biblioteca direto do GET**: o resultado do GET na tela de envio tem o botão, sem baixar e subir | `03510c4` |
 | **Ajustar os registros antes do envio** em todas as telas do Postman facilitado: tirar campos, valor igual em todos, filtrar a seleção, tirar repetidos | `03510c4` |
 | Vários `.json` de uma vez em todas as telas (arrastar para o *Corpo*, resumo do que entrou); arquivo grande guardado em partes na biblioteca | `03510c4` |
-| **Cabeçalhos para o RM (conector 2.2)**: aba *Cabeçalhos* no Postman facilitado (`CODCOLIGADA`, `Alias`), padrão `CODCOLIGADA: 1` em locais de estoque, tributos e grupos de patrimônio; no lote o `CODCOLIGADA` acompanha cada registro. Corrige o erro de `EstLOCData` e `FisTributoData` no site (no Postman funcionavam com o cabeçalho) | (este commit) |
+| **Cabeçalhos para o RM (conector 2.2)**: aba *Cabeçalhos* no Postman facilitado (`CODCOLIGADA`, `Alias`), padrão `CODCOLIGADA: 1` em locais de estoque, tributos e grupos de patrimônio; no lote o `CODCOLIGADA` acompanha cada registro. Corrige o erro de `EstLOCData` e `FisTributoData` no site (no Postman funcionavam com o cabeçalho) | `196ad75` |
+| **Aviso de conector desatualizado** na conexão (versão aberta x a do site), com download e os passos; teste garante que a versão do site e a do `conector_rm.py` andam juntas | (este commit) |
 
 ## 2. Decisões
 

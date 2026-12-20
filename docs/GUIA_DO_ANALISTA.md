@@ -412,6 +412,7 @@ inexistente na base ou campo obrigatório faltando).
 | RM recusou a conexão / não encontrei o endereço | Porta errada, serviço parado ou VPN desligada | Confira `--rm`, a VPN e o serviço do RM |
 | HTTP 401 / 403 | Senha errada / usuário sem permissão no DataServer | Confira usuário e perfil de acesso no RM |
 | Login recusado (`[FE005] Usuário ou Senha inválidos`) com um usuário que existe | Teste feito em **outra base** (confira a base e o endereço na mensagem), usuário de outro ambiente, usuário só com login OIDC ou bloqueado | Escolha a base certa em *Testar na base* (ou *testar login* na linha da base); use um usuário com senha do RM desse ambiente |
+| "Conector desatualizado" / "não manda cabeçalhos" | O conector aberto na máquina é anterior ao do site (o site atualiza sozinho; o `conector_rm.py` não) | Baixe pelo botão do aviso, salve na mesma pasta, feche a janela preta do conector antigo e abra de novo |
 | Erro no GET de locais de estoque, tributos ou outro DataServer por coligada, que funciona no Postman | Falta o contexto da coligada (o Postman manda o cabeçalho `CODCOLIGADA`) | Aba **Cabeçalhos**: `CODCOLIGADA: 1` (conector 2.2 ou mais) |
 | [0007] Falha ao ativar restrições | Já existe, código ligado inexistente na base ou campo obrigatório | Use "se já existir: pular/alterar"; confira contas, fórmulas, coligada |
 

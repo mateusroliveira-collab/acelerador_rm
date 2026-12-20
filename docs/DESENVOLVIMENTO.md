@@ -134,7 +134,8 @@ validador `validador_<banco>.py` usando `ErroValidacao` (com `sugestao_rm`) e ro
 
 ### Conector RM
 - Só biblioteca padrão do Python (o analista não instala nada). Python 3.9+.
-- Mudança de comportamento: suba `VERSAO`; a tela mostra a versão conectada e usa `versaoAtende()`
+- Mudança de comportamento: suba `VERSAO` e, junto, `VERSAO_ATUAL` em `app/lib/conector.ts` (um teste
+  confere): conector aberto mais antigo mostra o aviso "Conector desatualizado" com o download. A tela mostra a versão conectada e usa `versaoAtende()`
   para ligar funções novas só em conectores que as têm (ex.: `/rm/varios` a partir da 2.1, `cabecalhos` a partir da 2.2).
 - Nunca logar usuário, senha ou corpo (há teste para isso).
 - Novos caminhos permitidos: `PREFIXOS_PERMITIDOS` (avalie o risco: o conector não pode virar proxy aberto).

@@ -801,3 +801,9 @@ def test_conexao_com_o_rm_e_reaproveitada():
         assert len(conexoes) == 1
     finally:
         rm.shutdown()
+
+
+def test_versao_do_conector_e_a_que_o_site_espera():
+    # A tela avisa "conector desatualizado" comparando com VERSAO_ATUAL (app/lib/conector.ts).
+    ts = (_ARQ.parent.parent.parent / "app" / "lib" / "conector.ts").read_text(encoding="utf-8")
+    assert f'export const VERSAO_ATUAL = "{conector.VERSAO}";' in ts
