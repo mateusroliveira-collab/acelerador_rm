@@ -28,6 +28,7 @@ import {
   textoEnvelope,
   trocarColigada,
 } from "../lib/registros";
+import { AjustesCorpo } from "./AjustesCorpo";
 import { Aviso, BarraProgresso, Secao, Selo, estilo } from "./ui";
 
 /**
@@ -36,7 +37,9 @@ import { Aviso, BarraProgresso, Secao, Selo, estilo } from "./ui";
  * 1. Conexão: conecta sozinho quando a página é aberta pelo conector
  *    (http://127.0.0.1:8765); bases do RM adicionadas e testadas aqui.
  * 2. Requisição: GET/POST/PUT/DELETE; o corpo aceita o JSON no formato do GET
- *    ({"messages","length","data"}), uma lista ou um registro, e arquivos .json.
+ *    ({"messages","length","data"}), uma lista ou um registro, e vários arquivos .json
+ *    de uma vez (escolhidos ou arrastados). "Ajustar os registros" deixa o JSON no ponto
+ *    para a base de destino (tirar campos, valor igual em todos, filtrar, repetidos).
  * 3. Resultado: progresso por pacotes (o conector manda alguns ao mesmo
  *    tempo), resposta do RM explicada, e o que deu certo sai da seleção.
  *
@@ -166,6 +169,11 @@ export type PostmanRmProps = {
   padroesInclusao?: Record<string, unknown>;
   /** Numera as etapas 1-2-3 (desligue quando a página já numera os próprios passos). */
   numerar?: boolean;
+  /**
+   * Botão no resultado do GET para guardar os registros direto numa biblioteca do site.
+   * "guardar" devolve o texto a mostrar (ex.: "12 novos, 3 já estavam lá").
+   */
+  guardarResposta?: { rotulo: string; guardar: (registros: Registro[], origem: string) => Promise<string> };
 };
 
 export function PostmanRm({
@@ -181,6 +189,7 @@ export function PostmanRm({
   campoSenha,
   padroesInclusao,
   numerar = true,
+  guardarResposta,
 }: PostmanRmProps) {
   // Conexão
   const [porta, setPorta] = useState(PORTA_PADRAO);
@@ -233,6 +242,10 @@ export function PostmanRm({
   const [lote, setLote] = useState<ResultadoLote | null>(null);
   const [erro, setErro] = useState<string | null>(null);
   const [copiado, setCopiado] = useState<string | null>(null);
+  const [avisoCorpo, setAvisoCorpo] = useState<string | null>(null);
+  const [arrastando, setArrastando] = useState(false);
+  const [guardando, setGuardando] = useState(false);
+  const [guardado, setGuardado] = useState<{ ok: boolean; texto: string } | null>(null);
   const arquivoRef = useRef<HTMLInputElement>(null);
   const cancelarRef = useRef(false);
   const [parando, setParando] = useState(false);
@@ -545,6 +558,7 @@ export function PostmanRm({
   async function executar() {
     setErro(null);
     setResposta(null);
+    setGuardado(null);
     setLote(null);
     cancelarRef.current = false;
     setParando(false);
@@ -715,16 +729,27 @@ export function PostmanRm({
     if (soPrimeiro && certos.size > 0) setSoPrimeiro(false);
   }
 
-  async function anexarArquivos(lista: FileList | null) {
-    if (!lista?.length) return;
+  /** Junta ao corpo os registros de vários arquivos .json (escolhidos ou arrastados). */
+  async function anexarArquivos(lista: FileList | File[] | null) {
+    const arquivos = Array.from(lista ?? []);
+    if (!arquivos.length) return;
     if (leitura.erro && corpo.trim()) return setErro("Corrija o JSON do corpo antes de anexar.");
     setErro(null);
+    setAvisoCorpo(null);
+    const json = arquivos.filter((f) => /\.json$/i.test(f.name) || f.type.includes("json"));
+    const ignorados = arquivos.filter((f) => !json.includes(f)).map((f) => f.name);
+    const invalidos: string[] = [];
+    const vazios: string[] = [];
     const novos: Registro[] = [];
-    for (const f of Array.from(lista)) {
+    let lidos = 0;
+    for (const f of json) {
       try {
-        novos.push(...lerRegistros(await f.text()));
+        const regs = lerRegistros(await f.text());
+        if (!regs.length) vazios.push(f.name);
+        else lidos++;
+        novos.push(...regs);
       } catch {
-        setErro(`"${f.name}" não é um JSON válido: não foi anexado.`);
+        invalidos.push(f.name);
       }
     }
     if (novos.length) {
@@ -732,7 +757,31 @@ export function PostmanRm({
       setMetodo((m) => (m === "GET" || m === "DELETE" ? "POST" : m));
       setAba("corpo");
     }
+    const partes = [
+      novos.length ? `${lidos} arquivo(s) anexado(s): ${novos.length} registro(s) no corpo.` : "",
+      invalidos.length ? `Não são JSON válidos (não anexados): ${invalidos.join(", ")}.` : "",
+      vazios.length ? `Sem registros: ${vazios.join(", ")}.` : "",
+      ignorados.length ? `Ignorei o que não é .json: ${ignorados.join(", ")}.` : "",
+    ].filter(Boolean);
+    if (invalidos.length && !novos.length) setErro(partes.join(" "));
+    else setAvisoCorpo(partes.join(" ") || null);
     if (arquivoRef.current) arquivoRef.current.value = "";
+  }
+
+  async function guardarNaBiblioteca() {
+    if (!guardarResposta || !resposta?.corpo) return;
+    const regs = extrairRegistros(semCampoSenha(resposta.corpo, campoSenha));
+    if (!regs.length) return;
+    setGuardando(true);
+    setGuardado(null);
+    try {
+      const origem = `GET ${dataserver.trim() || caminho}${base ? ` (base ${base})` : ""}`;
+      setGuardado({ ok: true, texto: await guardarResposta.guardar(regs, origem) });
+    } catch (e) {
+      setGuardado({ ok: false, texto: e instanceof Error ? e.message : "Não foi possível guardar." });
+    } finally {
+      setGuardando(false);
+    }
   }
 
   function usarResposta(anexar: boolean) {
@@ -1196,7 +1245,7 @@ export function PostmanRm({
           <div className="mt-3">
             <div className="flex flex-wrap gap-2">
               <label className={`${botaoSec} cursor-pointer`}>
-                Anexar arquivos .json
+                Anexar arquivos .json (um ou vários)
                 <input
                   ref={arquivoRef}
                   type="file"
@@ -1219,12 +1268,25 @@ export function PostmanRm({
             <textarea
               value={corpo}
               onChange={(e) => setCorpo(e.target.value)}
+              onDragOver={(e) => {
+                if (!e.dataTransfer.types.includes("Files")) return;
+                e.preventDefault();
+                setArrastando(true);
+              }}
+              onDragLeave={() => setArrastando(false)}
+              onDrop={(e) => {
+                if (!e.dataTransfer.files.length) return;
+                e.preventDefault();
+                setArrastando(false);
+                anexarArquivos(e.dataTransfer.files);
+              }}
               rows={12}
               spellCheck={false}
-              placeholder={'Cole o JSON no formato do GET: {"messages": [], "length": 1, "data": [ {...} ]}\nou anexe arquivos .json, ou faça um GET e clique "Usar como corpo".'}
-              className={`${campo} mt-2 font-mono text-xs leading-relaxed`}
+              placeholder={'Cole o JSON no formato do GET: {"messages": [], "length": 1, "data": [ {...} ]}\nou arraste aqui um ou vários arquivos .json, ou faça um GET e clique "Usar como corpo".'}
+              className={`${campo} mt-2 font-mono text-xs leading-relaxed ${arrastando ? "border-brand ring-2 ring-brand/30" : ""}`}
             />
             {leitura.erro && <p className="mt-1 text-xs text-red-600 dark:text-red-300">{leitura.erro}</p>}
+            {avisoCorpo && <p className="mt-1 text-xs text-muted">{avisoCorpo}</p>}
 
             {registros.length > 0 && (
               <div className="mt-3">
@@ -1268,6 +1330,16 @@ export function PostmanRm({
                   </table>
                 </div>
               </div>
+            )}
+
+            {registros.length > 0 && (
+              <AjustesCorpo
+                registros={registros}
+                selecionados={selecionados}
+                onRegistros={(novos) => setCorpo(textoEnvelope(novos))}
+                onSelecionados={setSelecionados}
+                camposProtegidos={campoSenha ? [campoSenha] : []}
+              />
             )}
 
             {permitirTrocarColigada && registros.length > 0 && (
@@ -1410,6 +1482,11 @@ export function PostmanRm({
                     <button onClick={() => usarResposta(true)} className={botaoSec}>
                       Anexar ao corpo
                     </button>
+                    {guardarResposta && (
+                      <button onClick={guardarNaBiblioteca} disabled={guardando} className={botaoSec}>
+                        {guardando ? "Guardando..." : guardarResposta.rotulo}
+                      </button>
+                    )}
                   </>
                 )}
                 {resposta.corpo !== undefined && (
@@ -1423,6 +1500,11 @@ export function PostmanRm({
                   </>
                 )}
               </div>
+              {guardado && (
+                <Aviso tipo={guardado.ok ? "sucesso" : "erro"} className="mt-2">
+                  {guardado.texto}
+                </Aviso>
+              )}
               {(resposta.erro || !resposta.ok) && (
                 <Aviso tipo="erro" className="mt-2">
                   {resposta.erro ?? (mensagemDoRm(resposta.corpo) || resposta.dica)}

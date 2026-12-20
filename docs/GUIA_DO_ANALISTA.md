@@ -19,7 +19,7 @@ Sumário:
 6. [XML de parâmetros e Parâmetros Gerais](#6-xml-de-parâmetros-e-parâmetros-gerais)
 7. [Cadastro de Fórmulas](#7-cadastro-de-fórmulas)
 8. [Interpretadores MIT 041 por módulo](#8-interpretadores-mit-041-por-módulo)
-9. [Séries e Tipos de documento (cadastros em JSON)](#9-séries-e-tipos-de-documento-cadastros-em-json)
+9. [Cadastros em JSON (séries, tipos de documento, tributos, locais de estoque, grupos de patrimônio)](#9-cadastros-em-json)
 10. [Dúvidas frequentes](#10-dúvidas-frequentes)
 
 ---
@@ -522,31 +522,56 @@ outro lugar) e algo errado pode passar. Use-os como uma revisão a mais, não co
 
 ---
 
-## 9. Séries e Tipos de documento (cadastros em JSON)
+## 9. Cadastros em JSON
 
-Duas bibliotecas de cadastros no formato JSON do RM, com envio em massa para outra base:
-- **Séries** (`TSERIE`), no módulo **Compras, Estoque e Faturamento** (`/cadastro-series`);
-- **Tipos de documento** (`FTDO`), no módulo **Financeiro** (`/cadastro-tipos-documento`).
+Bibliotecas de cadastros no formato JSON do RM, com envio em massa para outra base:
 
-As duas telas funcionam igual, em três passos:
+| Biblioteca | Módulo | Tela | DataServer | Campo chave |
+|---|---|---|---|---|
+| **Séries** (`TSERIE`) | Compras, Estoque e Faturamento | `/cadastro-series` | a informar | `id` do GET |
+| **Locais de estoque** (`TLOC`) | Compras, Estoque e Faturamento | `/cadastro-locais-estoque` | `EstLOCData` | `CODCOLIGADA,CODFILIAL,CODLOC` |
+| **Tipos de documento** (`FTDO`) | Financeiro | `/cadastro-tipos-documento` | `FinTDOData` (sugestão) | `CODCOLIGADA,CODTDO` |
+| **Tributos** | Fiscal | `/cadastro-tributos` | `FisTributoData` | `id` do GET |
+| **Grupos de patrimônio** | Patrimônio | `/cadastro-grupos-patrimonio` | `PatGrupoPatrimonioData` | `id` do GET |
 
-1. **Subir**: arraste os `.json` (ou cole o JSON). Vale o que o GET do DataServer devolve (envelope
-   com `data`), uma lista ou um registro só. Escolha antes a **classificação** dos registros
-   enviados (ex.: *NF-e (modelo 55)*, *Saída*; *A pagar*, *Boleto*), sugerida ou digitada. Antes de
-   guardar saem os campos de auditoria (`RECCREATEDBY`, `RECMODIFIEDON`...) e qualquer texto com
-   `@` (e-mail). O mesmo registro enviado de novo não duplica.
+"`id` do GET" quer dizer que a chave da tabela não foi conferida: para saber se o registro já
+existe, o envio usa o `id` que o próprio GET do RM devolve (ex.: `1$_$ICMS`). Se você souber os
+campos da chave, informe em *Campo chave*; a tela lembra neste navegador. Os locais de estoque
+aparecem como `filial/local` (ex.: `1/01.001`), porque o mesmo código pode existir em várias filiais.
+
+Todas as telas funcionam igual, em três passos:
+
+1. **Subir**: arraste um ou **vários** `.json` de uma vez (ou cole o JSON). Vale o que o GET do
+   DataServer devolve (envelope com `data`), uma lista ou um registro só; arquivo grande vai em
+   partes. Escolha antes a **classificação** dos registros enviados (ex.: *Estadual*, *ICMS*;
+   *Almoxarifado*; *Veículos*), sugerida ou digitada. Antes de guardar saem os campos de auditoria
+   (`RECCREATEDBY`, `RECMODIFIEDON`...) e qualquer texto com `@` (e-mail). O mesmo registro enviado
+   de novo não duplica.
+   **Direto do RM:** no passo 3, faça o GET na base de origem e clique em **Guardar na biblioteca**
+   no resultado: os registros entram com a classificação escolhida no passo 1, sem baixar e subir.
 2. **Encontrar e escolher**: pesquise por código, nome, descrição ou classificação, filtre pelas
    etiquetas de classificação e marque os que precisa. **Classificar** muda as etiquetas e a descrição
    de um registro; **Ver JSON** mostra o que vai ser enviado; **Baixar JSON** baixa os marcados.
 3. **Enviar ao RM em massa**: **Levar para o envio** põe os marcados no *Corpo* do Postman
-   facilitado (o mesmo da seção 5). Escolha a base de destino e envie: é **um POST por registro**,
-   com o resultado de cada um. O que já existir é pulado (ou alterado, em *Opções de envio*), e
-   **Trocar para a coligada** ajusta a coligada. A mesma tela puxa (GET) de uma base: baixe a
-   resposta e suba no passo 1.
+   facilitado (o mesmo da seção 5). Antes de enviar, deixe o JSON no ponto da base de destino:
+   - **Ajustar os registros antes do envio**:
+     - **tirar campos** de todos os registros (clique nos nomes; sai também das tabelas filhas);
+     - **pôr o mesmo valor** num campo (ex.: `CODFILIAL` = 2), em todos ou só nos selecionados;
+     - **selecionar só os que atendem** a um filtro (ex.: `CODCOLIGADA` é igual a 1) e tirar do corpo
+       os não selecionados;
+     - **tirar repetidos** (comum ao juntar vários arquivos do mesmo GET);
+   - **Trocar para a coligada** ajusta a coligada em todo o registro.
 
-**Confira o DataServer.** Os nomes ainda não foram validados num RM real: para tipos de documento a
-tela sugere `FinTDOData` (chave `CODCOLIGADA,CODTDO`); para séries o campo vem vazio e a chave usa o
-`id` que o GET devolve. A tela lembra o que você usar neste navegador.
+   Escolha a base de destino e envie: é **um POST por registro**, com o resultado de cada um. O que
+   já existir é pulado (ou alterado, em *Opções de envio*).
+
+O *Ajustar os registros* e o anexo de vários `.json` (escolhidos ou arrastados para o *Corpo*)
+valem em **todas** as telas que usam o Postman facilitado: Evento Contábil Automático, envio da
+GUSUARIO e as bibliotecas desta seção.
+
+**Confira o DataServer de séries e tipos de documento.** Esses dois nomes ainda não foram validados
+num RM real: para séries o campo vem vazio. Os de tributos, locais de estoque e grupos de patrimônio
+foram informados pelo time.
 
 ---
 

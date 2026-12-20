@@ -125,11 +125,15 @@ for _modulo in ("patrimonio", "fiscal", "financeiro", "contabil"):
 r = client.get("/api/backoffice/materiais/referencia")
 checar("GET /api/backoffice/materiais/referencia (sem interpretador: 404)", r.status_code == 404)
 
-# --- Séries e tipos de documento (só leitura: o smoke não grava na biblioteca) -------------
+# --- Bibliotecas de cadastros em JSON (só leitura: o smoke não grava na biblioteca) --------
+_CADASTROS = {
+    "series": "materiais", "tipos-documento": "financeiro", "tributos": "fiscal",
+    "locais-estoque": "materiais", "grupos-patrimonio": "patrimonio",
+}
 r = client.get("/api/cadastros/tipos")
 checar("GET /api/cadastros/tipos", r.status_code == 200
-       and {t["chave"]: t["modulo"] for t in r.json()} == {"series": "materiais", "tipos-documento": "financeiro"})
-for _tipo in ("series", "tipos-documento"):
+       and {t["chave"]: t["modulo"] for t in r.json()} == _CADASTROS)
+for _tipo in _CADASTROS:
     r = client.get(f"/api/cadastros/{_tipo}/listar")
     checar(f"GET /api/cadastros/{_tipo}/listar", r.status_code == 200 and "registros" in r.json())
 

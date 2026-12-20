@@ -1,4 +1,5 @@
-"""Bibliotecas de cadastros em JSON (séries e tipos de documento): envio, higienização, pesquisa e uso."""
+"""Bibliotecas de cadastros em JSON (séries, tipos de documento, tributos, locais de estoque e grupos de
+patrimônio): envio, higienização, pesquisa e uso."""
 
 import os
 import tempfile
@@ -40,6 +41,24 @@ def test_tipos_tem_series_e_tipos_documento():
     assert tipos["tipos-documento"]["modulo"] == "financeiro"
     assert tipos["tipos-documento"]["campo_chave"] == "CODCOLIGADA,CODTDO"
     assert tipos["series"]["sugestoes"]
+
+
+def test_tipos_novos_com_o_dataserver_informado():
+    tipos = {t["chave"]: t for t in client.get("/api/cadastros/tipos").json()}
+    esperado = {
+        "tributos": ("fiscal", "FisTributoData"),
+        "locais-estoque": ("materiais", "EstLOCData"),
+        "grupos-patrimonio": ("patrimonio", "PatGrupoPatrimonioData"),
+    }
+    for chave, (modulo, dataserver) in esperado.items():
+        assert tipos[chave]["modulo"] == modulo
+        assert tipos[chave]["dataserver"] == dataserver
+        assert tipos[chave]["dataserver_confirmado"] is True
+        assert tipos[chave]["sugestoes"]
+    assert tipos["series"]["dataserver_confirmado"] is False
+    assert tipos["locais-estoque"]["campo_chave"] == "CODCOLIGADA,CODFILIAL,CODLOC"
+    # Sem a chave conferida: o envio usa o "id" do GET
+    assert tipos["tributos"]["campo_chave"] == "" and tipos["grupos-patrimonio"]["campo_chave"] == ""
 
 
 def test_tipo_desconhecido_404():
@@ -119,3 +138,33 @@ def test_enviar_vazio_ou_invalido():
     assert _enviar("series", []).status_code == 400
     assert _enviar("series", ["texto", 1, {}]).status_code == 400
     assert client.get("/api/cadastros/series/registros", params={"ids": "a"}).status_code == 400
+
+
+def test_local_de_estoque_tem_a_filial_no_codigo():
+    locais = [
+        {"id": "1$_$1$_$01.001", "CODCOLIGADA": 1, "CODFILIAL": 1, "CODLOC": "01.001", "NOME": "Almoxarifado central"},
+        {"id": "1$_$2$_$01.001", "CODCOLIGADA": 1, "CODFILIAL": 2, "CODLOC": "01.001", "NOME": "Almoxarifado filial 2"},
+    ]
+    r = _enviar("locais-estoque", locais, ["Almoxarifado"])
+    assert r.status_code == 200
+    assert [a["codigo"] for a in r.json()["adicionados"]] == ["1/01.001", "2/01.001"]
+    lista = client.get("/api/cadastros/locais-estoque/listar", params={"q": "filial 2"}).json()
+    assert lista["total"] == 1 and lista["registros"][0]["codcoligada"] == 1
+    modulos = {m["chave"]: m["bibliotecas"] for m in client.get("/api/modulos").json()}
+    assert modulos["materiais"]["locais-estoque"] == 2 and modulos["fiscal"]["locais-estoque"] == 0
+
+
+def test_tributo_e_grupo_de_patrimonio_usam_o_codigo_ou_o_id():
+    r = _enviar("tributos", [
+        {"id": "1$_$ICMS", "CODCOLIGADA": 1, "CODTRIBUTO": "ICMS", "DESCRICAO": "ICMS próprio", "RECCREATEDBY": "x"},
+        {"id": "1$_$99", "CODCOLIGADA": 1, "DESCRICAO": "Sem código conhecido"},
+    ], ["Estadual"])
+    assert [a["codigo"] for a in r.json()["adicionados"]] == ["ICMS", "1$_$99"]
+    assert r.json()["campos_limpos"] == 1
+    regs = client.get("/api/cadastros/tributos/registros", params={"ids": str(r.json()["adicionados"][0]["id"])}).json()
+    assert "RECCREATEDBY" not in regs["registros"][0]
+
+    r = _enviar("grupos-patrimonio", [{"CODCOLIGADA": 1, "CODGRUPOPATRIMONIO": "0001", "DESCRICAO": "Veículos"}])
+    assert r.json()["adicionados"][0]["codigo"] == "0001"
+    modulos = {m["chave"]: m["bibliotecas"] for m in client.get("/api/modulos").json()}
+    assert modulos["patrimonio"]["grupos-patrimonio"] == 1 and modulos["fiscal"]["tributos"] == 2

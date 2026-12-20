@@ -218,3 +218,95 @@ export function descricaoDoRegistro(reg: Registro): string {
   }
   return "";
 }
+
+// ---------------------------------------------------------------- ajustes do corpo antes do envio
+
+/** Campos do primeiro nível, na ordem em que aparecem, com quantos registros têm cada um. */
+export function camposDosRegistros(regs: Registro[]): { campo: string; total: number }[] {
+  const contagem = new Map<string, number>();
+  for (const r of regs) for (const k of Object.keys(r)) contagem.set(k, (contagem.get(k) ?? 0) + 1);
+  return Array.from(contagem, ([campo, total]) => ({ campo, total }));
+}
+
+/** Tira os campos em todos os níveis (também nas tabelas filhas), como a limpeza do envio. */
+export function removerCampos(reg: Registro, campos: string[]): Registro {
+  const fora = new Set(campos);
+  const limpar = (valor: unknown): unknown => {
+    if (Array.isArray(valor)) return valor.map(limpar);
+    if (!ehObjeto(valor)) return valor;
+    const saida: Registro = {};
+    for (const [k, v] of Object.entries(valor)) if (!fora.has(k)) saida[k] = limpar(v);
+    return saida;
+  };
+  return limpar(reg) as Registro;
+}
+
+/**
+ * Valor para gravar num campo, a partir do texto digitado: vazio vira null; se o campo já é
+ * número no registro e o texto é numérico, continua número (código como "01" continua texto).
+ */
+export function valorDigitado(texto: string, atual: unknown): unknown {
+  if (texto === "") return null;
+  const numerico = /^-?\d+(\.\d+)?$/.test(texto.trim());
+  return typeof atual === "number" && numerico ? Number(texto.trim()) : texto;
+}
+
+/** Mesmo valor num campo do primeiro nível (o campo é criado se faltar). */
+export function definirCampo(reg: Registro, campo: string, texto: string): Registro {
+  return { ...reg, [campo]: valorDigitado(texto, reg[campo]) };
+}
+
+export type ModoFiltro = "igual" | "contem" | "diferente" | "vazio" | "preenchido";
+
+/** O registro atende ao filtro? Compara como texto, sem diferenciar maiúsculas nem espaços nas pontas. */
+export function atendeFiltro(reg: Registro, campo: string, modo: ModoFiltro, valor: string): boolean {
+  const bruto = reg[campo];
+  const texto = bruto === null || bruto === undefined ? "" : typeof bruto === "object" ? JSON.stringify(bruto) : String(bruto);
+  const a = texto.trim().toLowerCase();
+  const b = valor.trim().toLowerCase();
+  if (modo === "vazio") return a === "";
+  if (modo === "preenchido") return a !== "";
+  if (modo === "contem") return a.includes(b);
+  if (modo === "diferente") return a !== b;
+  return a === b;
+}
+
+function ordenado(valor: unknown): unknown {
+  if (Array.isArray(valor)) return valor.map(ordenado);
+  if (!ehObjeto(valor)) return valor;
+  return Object.fromEntries(Object.keys(valor).sort().map((k) => [k, ordenado(valor[k])]));
+}
+
+/** Tira os registros repetidos (mesmo conteúdo, a ordem dos campos não importa); fica o primeiro. */
+export function semRepetidos(regs: Registro[]): { registros: Registro[]; repetidos: number } {
+  const vistos = new Set<string>();
+  const registros = regs.filter((r) => {
+    const k = JSON.stringify(ordenado(r));
+    if (vistos.has(k)) return false;
+    vistos.add(k);
+    return true;
+  });
+  return { registros, repetidos: regs.length - registros.length };
+}
+
+/**
+ * Divide a lista em partes para mandar ao site sem passar do limite do corpo (~4,5 MB na Vercel)
+ * nem do limite de registros por chamada. Um registro maior que o limite vai sozinho.
+ */
+export function emPartes(regs: Registro[], maxCaracteres = 3_000_000, maxRegistros = 1000): Registro[][] {
+  const partes: Registro[][] = [];
+  let atual: Registro[] = [];
+  let tamanho = 0;
+  for (const r of regs) {
+    const t = JSON.stringify(r).length + 1;
+    if (atual.length && (tamanho + t > maxCaracteres || atual.length >= maxRegistros)) {
+      partes.push(atual);
+      atual = [];
+      tamanho = 0;
+    }
+    atual.push(r);
+    tamanho += t;
+  }
+  if (atual.length) partes.push(atual);
+  return partes;
+}

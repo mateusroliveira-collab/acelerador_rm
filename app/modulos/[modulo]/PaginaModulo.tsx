@@ -14,6 +14,9 @@ const ICONE_BIBLIOTECA = {
   xmls: "M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.35-4.35",
   series: "M4 6h16M4 12h16M4 18h10M18 16v4M16 18h4",
   "tipos-documento": "M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5",
+  tributos: "M19 5L5 19M6.5 9a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM17.5 20a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z",
+  "locais-estoque": "M3 21V8l9-5 9 5v13M7 21v-8h10v8M7 17h10",
+  "grupos-patrimonio": "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
 } satisfies Record<ContagemBiblioteca, string>;
 
 export function PaginaModulo({ chave }: { chave: ChaveModulo }) {
@@ -41,6 +44,9 @@ export function PaginaModulo({ chave }: { chave: ChaveModulo }) {
     xmls: ["XML", "XMLs"],
     series: ["série", "séries"],
     "tipos-documento": ["tipo", "tipos"],
+    tributos: ["tributo", "tributos"],
+    "locais-estoque": ["local", "locais"],
+    "grupos-patrimonio": ["grupo", "grupos"],
   } as const;
 
   return (

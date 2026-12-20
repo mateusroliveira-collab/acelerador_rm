@@ -102,6 +102,14 @@ que ainda falta validar. Atualizado em 09/12/2026. Os hashes entre parênteses s
 | **Coluna SENHA na planilha da GUSUARIO** (v4): senha inicial só na inclusão, com regra (mínimo 8, maiúscula, minúscula, número, especial, sem espaços) validada na planilha e no site; ignorada numa alteração; mascarada no formulário | (este commit) |
 | Corpo do envio aceita vários objetos soltos (`{...},{...}` ou um por linha), não só lista | `2c05373` |
 
+### Fase 10 — Tributos, locais de estoque e grupos de patrimônio (20/12/2026)
+| Entrega | Commit |
+|---|---|
+| **Três bibliotecas de cadastros em JSON** no mesmo padrão de Séries: Tributos (Fiscal, `FisTributoData`), Locais de estoque (Compras, Estoque e Faturamento, `EstLOCData`, código `filial/local`) e Grupos de patrimônio (Patrimônio, `PatGrupoPatrimonioData`) | (este commit) |
+| **Guardar na biblioteca direto do GET**: o resultado do GET na tela de envio tem o botão, sem baixar e subir | (este commit) |
+| **Ajustar os registros antes do envio** em todas as telas do Postman facilitado: tirar campos, valor igual em todos, filtrar a seleção, tirar repetidos | (este commit) |
+| Vários `.json` de uma vez em todas as telas (arrastar para o *Corpo*, resumo do que entrou); arquivo grande guardado em partes na biblioteca | (este commit) |
+
 ## 2. Decisões
 
 | Data | Decisão | Por quê | Alternativa descartada |
@@ -142,6 +150,8 @@ que ainda falta validar. Atualizado em 09/12/2026. Os hashes entre parênteses s
 | 17/12 | Séries e tipos de documento numa tabela só (`cadastro_json`, com `tipo`), JSON guardado sem auditoria e sem e-mail | Os dois são JSON do REST com o mesmo fluxo (subir, classificar, enviar); um tipo novo é uma linha em `cadastros_json.py`. A biblioteca é do time inteiro: usuário e e-mail do cliente não ficam nela | Uma tabela e uma tela por cadastro |
 | 17/12 | Modelo da GUSUARIO com 9 colunas, não com os 26 campos do GET | O cliente não sabe preencher os campos de rede, Fluig, redes sociais e OIDC; os padrões (ACESSONET = T, IGNORAR... = F, OIDC = 0) já servem. A leitura continua aceitando todos | Modelo com todos os campos, na ordem do GET |
 | 17/12 | **Senha inicial na planilha** (revê a decisão de nunca pedir senha) | O time precisa de senha por usuário na carga; o RM exige SENHA para incluir. Fica só na inclusão, com regra, nunca em log nem no banco, e a planilha é lida em memória | Uma senha inicial só, digitada na tela, para todos |
+| 20/12 | Tributos e grupos de patrimônio com **campo chave vazio** (usa o `id` do GET); locais de estoque com `CODCOLIGADA,CODFILIAL,CODLOC` | Os DataServers foram informados pelo time, mas a chave das tabelas de tributo e de grupo patrimonial não foi conferida; o `id` que o próprio GET devolve é a chave certa por definição. A de `TLOC` é a conhecida | Chutar os campos da chave |
+| 20/12 | Ajustes do corpo no PostmanRm (vale para todas as telas), não em cada biblioteca | O mesmo problema (JSON de outra base fora do ponto) aparece em todo DataServer; um lugar só para manter | Ajustes próprios por cadastro |
 | 09/12 | Biblioteca de parâmetros se chama **Parâmetros Gerais** só em Compras, Estoque e Faturamento; nos demais módulos, **XML de parâmetros** | "Parâmetros Gerais" é o nome da tela no RM de materiais; nos outros módulos o termo confunde com a seção da MIT | Mesmo nome em todos |
 
 ## 3. Pendências
@@ -173,6 +183,10 @@ que ainda falta validar. Atualizado em 09/12/2026. Os hashes entre parênteses s
   de fato obrigatório (todos vão juntos) e conferir o login com a senha inicial.
 - **Séries e tipos de documento**: nome dos DataServers (sugerido `FinTDOData` para `FTDO`; o de
   `TSERIE` não foi encontrado), campos chave e se o POST aceita o JSON do GET como veio.
+- **Tributos, locais de estoque e grupos de patrimônio** (`FisTributoData`, `EstLOCData`,
+  `PatGrupoPatrimonioData`): se o POST aceita o JSON do GET como veio (tabelas filhas, campos que o
+  RM gera), os campos da chave de tributo e de grupo e os nomes dos campos de código
+  (`CODTRIBUTO`, `CODGRUPOPATRIMONIO`; sem eles a lista mostra o `id`).
 - **Saída XML do Gerador**: formato inferido do padrão DataSet do RM.
 - **Modelo Excel**: abrir no Excel real e conferir listas entre abas, recusa de data inválida e
   proteção do cabeçalho.

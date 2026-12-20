@@ -130,7 +130,56 @@ export function nomeBibliotecaParametros(chave?: string | null): string {
   return paraChaveAtual(chave) === "materiais" ? "Parâmetros Gerais" : "XML de parâmetros";
 }
 
-export type ContagemBiblioteca = "parametros" | "formulas" | "xmls" | "series" | "tipos-documento";
+export type ChaveCadastroJson = "series" | "tipos-documento" | "tributos" | "locais-estoque" | "grupos-patrimonio";
+export type ContagemBiblioteca = "parametros" | "formulas" | "xmls" | ChaveCadastroJson;
+
+/**
+ * Bibliotecas de cadastros em JSON (REST DataServer do RM), uma por tipo de
+ * api/_lib/cadastros_json.py (mesmas chaves): GET de uma base, classificação e POST em massa em outra.
+ */
+export const CADASTROS_JSON: {
+  contagem: ChaveCadastroJson;
+  modulo: ChaveModulo;
+  href: string;
+  titulo: string;
+  descricao: string;
+}[] = [
+  {
+    contagem: "series",
+    modulo: "materiais",
+    href: "/cadastro-series",
+    titulo: "Séries",
+    descricao: "Cadastros de série (TSERIE) em JSON, classificados: suba os seus e envie vários de uma vez para outra base.",
+  },
+  {
+    contagem: "locais-estoque",
+    modulo: "materiais",
+    href: "/cadastro-locais-estoque",
+    titulo: "Locais de estoque",
+    descricao: "Locais de estoque (EstLOCData) em JSON, por filial: puxe de uma base, classifique e envie vários de uma vez para outra.",
+  },
+  {
+    contagem: "tipos-documento",
+    modulo: "financeiro",
+    href: "/cadastro-tipos-documento",
+    titulo: "Tipos de documento",
+    descricao: "Tipos de documento (FTDO) em JSON, classificados: suba os seus e envie vários de uma vez para outra base.",
+  },
+  {
+    contagem: "tributos",
+    modulo: "fiscal",
+    href: "/cadastro-tributos",
+    titulo: "Tributos",
+    descricao: "Cadastro de tributos (FisTributoData) em JSON: puxe de uma base, classifique e envie vários de uma vez para outra.",
+  },
+  {
+    contagem: "grupos-patrimonio",
+    modulo: "patrimonio",
+    href: "/cadastro-grupos-patrimonio",
+    titulo: "Grupos de patrimônio",
+    descricao: "Grupos patrimoniais (PatGrupoPatrimonioData) em JSON: puxe de uma base, classifique e envie vários de uma vez para outra.",
+  },
+];
 
 /** Bibliotecas do módulo: as comuns (filtradas pelo módulo na própria página) e as próprias dele. */
 export function bibliotecasDoModulo(m: Modulo): (Ferramenta & { contagem: ContagemBiblioteca })[] {
@@ -158,22 +207,13 @@ export function bibliotecasDoModulo(m: Modulo): (Ferramenta & { contagem: Contag
       etiquetas: ["biblioteca de XMLs"],
       contagem: "xmls",
     });
-  if (m.chave === "materiais")
+  for (const c of CADASTROS_JSON.filter((x) => x.modulo === m.chave))
     lista.push({
-      href: "/cadastro-series",
-      titulo: "Séries",
-      descricao: "Cadastros de série (TSERIE) em JSON, classificados: suba os seus e envie vários de uma vez para outra base.",
+      href: c.href,
+      titulo: c.titulo,
+      descricao: c.descricao,
       etiquetas: ["JSON", "biblioteca", "envio em massa"],
-      contagem: "series",
-      conector: true,
-    });
-  if (m.chave === "financeiro")
-    lista.push({
-      href: "/cadastro-tipos-documento",
-      titulo: "Tipos de documento",
-      descricao: "Tipos de documento (FTDO) em JSON, classificados: suba os seus e envie vários de uma vez para outra base.",
-      etiquetas: ["JSON", "biblioteca", "envio em massa"],
-      contagem: "tipos-documento",
+      contagem: c.contagem,
       conector: true,
     });
   return lista;

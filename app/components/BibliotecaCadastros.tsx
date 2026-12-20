@@ -3,14 +3,16 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { baixarBlob } from "../lib/download";
 import { POR_CHAVE, type ChaveModulo } from "../lib/modulos";
-import { lerRegistros, textoEnvelope, type Registro } from "../lib/registros";
+import { emPartes, lerRegistros, textoEnvelope, type Registro } from "../lib/registros";
 import { PostmanRm } from "./PostmanRm";
 import { AreaArquivos, Aviso, BarraProgresso, PaginaFerramenta, Secao, Selo, erroDaApi, estilo } from "./ui";
 
 /**
- * Biblioteca de cadastros em JSON (séries, tipos de documento): o analista sobe o JSON do GET
- * do RM, classifica, encontra e leva vários registros para o envio em massa (POST, um por
- * chamada, pelo Postman facilitado). A configuração de cada tipo vem de /api/cadastros/tipos.
+ * Biblioteca de cadastros em JSON (séries, tipos de documento, tributos, locais de estoque,
+ * grupos de patrimônio): o analista sobe o JSON do GET do RM (vários arquivos de uma vez, ou
+ * guarda direto a resposta de um GET feito na seção 3), classifica, encontra e leva vários
+ * registros para o envio em massa (POST, um por chamada, pelo Postman facilitado). A
+ * configuração de cada tipo vem de /api/cadastros/tipos.
  */
 
 export type TipoCadastro = {
@@ -22,6 +24,8 @@ export type TipoCadastro = {
   dataserver: string;
   campo_chave: string;
   sugestoes: string[];
+  dataserver_confirmado?: boolean;
+  descricao?: string;
 };
 
 type Item = {
@@ -43,6 +47,17 @@ type ResultadoEnvio = {
   campos_limpos?: number;
   erro?: string;
 };
+
+/** Junta o resultado das partes de um mesmo arquivo. */
+function somar(arquivo: string, partes: ResultadoEnvio[]): ResultadoEnvio {
+  return {
+    arquivo,
+    adicionados: partes.flatMap((p) => p.adicionados ?? []),
+    repetidos: partes.flatMap((p) => p.repetidos ?? []),
+    recusados: partes.flatMap((p) => p.recusados ?? []),
+    campos_limpos: partes.reduce((n, p) => n + (p.campos_limpos ?? 0), 0),
+  };
+}
 
 const SEM = "__sem__";
 
@@ -191,14 +206,38 @@ export function BibliotecaCadastros({ tipo: chaveTipo }: { tipo: string }) {
     [tipo, classes],
   );
 
+  /** Guarda em partes: a Vercel recusa corpo acima de ~4,5 MB e o site aceita até 2000 por chamada. */
   async function guardar(arquivo: string, registros: Registro[]): Promise<ResultadoEnvio> {
-    const r = await fetch(`/api/cadastros/${chaveTipo}/enviar`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ arquivo, registros, classificacoes: classesEnvio }),
-    });
-    if (!r.ok) throw new Error(await erroDaApi(r, "Não foi possível guardar."));
-    return r.json();
+    const partes: ResultadoEnvio[] = [];
+    for (const parte of emPartes(registros)) {
+      const r = await fetch(`/api/cadastros/${chaveTipo}/enviar`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ arquivo, registros: parte, classificacoes: classesEnvio }),
+      });
+      if (!r.ok) {
+        const msg = await erroDaApi(r, "Não foi possível guardar.");
+        const ja = partes.reduce((n, p) => n + (p.adicionados?.length ?? 0), 0);
+        throw new Error(ja ? `${msg} (${ja} registro(s) deste arquivo já tinham sido guardados)` : msg);
+      }
+      partes.push(await r.json());
+    }
+    return somar(arquivo, partes);
+  }
+
+  /** Guarda direto a resposta de um GET feito na seção 3 (com as classificações da seção 1). */
+  async function guardarDoGet(registros: Registro[], origem: string): Promise<string> {
+    const r = await guardar(origem, registros);
+    setResultados([r]);
+    await carregar();
+    const novos = r.adicionados?.length ?? 0;
+    const repetidos = r.repetidos?.length ?? 0;
+    return (
+      `${novos} registro(s) novo(s) na biblioteca` +
+      (repetidos ? `, ${repetidos} já estavam lá` : "") +
+      (classesEnvio.length ? ` · classificação: ${classesEnvio.join(", ")}` : " · sem classificação (classifique na seção 2)") +
+      "."
+    );
   }
 
   async function enviarTodos() {
@@ -210,7 +249,7 @@ export function BibliotecaCadastros({ tipo: chaveTipo }: { tipo: string }) {
     setEnviando({ feitos: 0, total: fontes.length });
     setResultados([]);
     const saida: ResultadoEnvio[] = [];
-    // Um arquivo por chamada: a Vercel recusa corpo acima de ~4,5 MB.
+    // Um arquivo por vez (e em partes, se for grande): a Vercel recusa corpo acima de ~4,5 MB.
     for (const [i, f] of fontes.entries()) {
       try {
         const registros = lerRegistros(await f.ler());
@@ -358,7 +397,7 @@ export function BibliotecaCadastros({ tipo: chaveTipo }: { tipo: string }) {
   return (
     <PaginaFerramenta
       titulo={tipo ? `${tipo.titulo} — ${modulo?.nome ?? ""}` : "Carregando..."}
-      selo={tipo ? `biblioteca de JSON · ${tipo.tabela}` : undefined}
+      selo={tipo ? `biblioteca de JSON · ${tipo.tabela || tipo.dataserver}` : undefined}
       voltarPara={modulo ? { href: `/modulos/${modulo.chave}`, rotulo: modulo.nome } : null}
       descricao={
         <>
@@ -373,9 +412,16 @@ export function BibliotecaCadastros({ tipo: chaveTipo }: { tipo: string }) {
           titulo={`Subir ${plural}`}
           descricao={
             <>
-              Use o JSON que o RM devolve num GET do DataServer (envelope com <code>data</code>, lista ou um registro só). Pode
-              puxar na seção 3, em <strong>Baixar resposta</strong>, e subir aqui. Antes de guardar saem os campos de
-              auditoria (<code>RECCREATEDBY</code>...) e e-mails; o mesmo registro enviado de novo não duplica.
+              Use o JSON que o RM devolve num GET do DataServer
+              {tipo?.dataserver ? (
+                <>
+                  {" "}
+                  (<code>{tipo.dataserver}</code>)
+                </>
+              ) : null}
+              : envelope com <code>data</code>, lista ou um registro só. Suba vários arquivos de uma vez, ou faça o GET na
+              seção 3 e clique em <strong>Guardar na biblioteca</strong>. Antes de guardar saem os campos de auditoria
+              (<code>RECCREATEDBY</code>...) e e-mails; o mesmo registro enviado de novo não duplica.
             </>
           }
         >
@@ -386,7 +432,7 @@ export function BibliotecaCadastros({ tipo: chaveTipo }: { tipo: string }) {
           <AreaArquivos
             extensoes={[".json"]}
             titulo={fila.length ? `${fila.length} arquivo(s) escolhido(s) -- clique para trocar` : "Arraste os arquivos .json aqui ou clique para escolher"}
-            dica="Um ou vários arquivos; até 4 MB cada"
+            dica="Um ou vários arquivos de uma vez; os grandes vão em partes"
             desabilitado={!!enviando}
             onArquivos={(aceitos, fora) => {
               setFila(aceitos);
@@ -649,23 +695,34 @@ export function BibliotecaCadastros({ tipo: chaveTipo }: { tipo: string }) {
             descricao={
               <>
                 Os registros levados da biblioteca entram no <em>Corpo</em>: escolha a base de destino e envie. É um POST por
-                registro; o que já existir é pulado (ou alterado, em <em>Opções de envio</em>). Coligada diferente? Use{" "}
-                <strong>Trocar para a coligada</strong>. Também serve para puxar (GET) de uma base e subir na seção 1.
+                registro; o que já existir é pulado (ou alterado, em <em>Opções de envio</em>). Antes de enviar, use{" "}
+                <strong>Ajustar os registros</strong> (tirar campos, valor igual em todos, filtrar) e{" "}
+                <strong>Trocar para a coligada</strong> para deixar o JSON no ponto da base de destino. Também serve para
+                puxar (GET) de uma base e guardar direto na biblioteca.
               </>
             }
           >
             {tipo && (
               <>
-                <Aviso tipo="atencao" className="mb-4">
-                  Confira o nome do DataServer de {tipo.titulo.toLowerCase()} ({tipo.tabela}) no seu RM
-                  {tipo.dataserver ? (
-                    <>
-                      {" "}
-                      (sugestão: <code>{tipo.dataserver}</code>)
-                    </>
-                  ) : null}
-                  : ele ainda não foi validado numa base real. A tela lembra o nome que você usar.
-                </Aviso>
+                {!tipo.dataserver_confirmado && (
+                  <Aviso tipo="atencao" className="mb-4">
+                    Confira o nome do DataServer de {tipo.titulo.toLowerCase()} ({tipo.tabela}) no seu RM
+                    {tipo.dataserver ? (
+                      <>
+                        {" "}
+                        (sugestão: <code>{tipo.dataserver}</code>)
+                      </>
+                    ) : null}
+                    : ele ainda não foi validado numa base real. A tela lembra o nome que você usar.
+                  </Aviso>
+                )}
+                {tipo.dataserver_confirmado && !tipo.campo_chave && (
+                  <Aviso tipo="info" className="mb-4">
+                    O campo chave de {tipo.titulo.toLowerCase()} fica vazio: o envio usa o <code>id</code> que o GET do RM devolve
+                    para saber se o registro já existe. Se souber os campos da chave (ex.: <code>CODCOLIGADA,CODIGO</code>),
+                    informe em <em>Campo chave</em>; a tela lembra.
+                  </Aviso>
+                )}
                 <PostmanRm
                   dataserverPadrao={tipo.dataserver}
                   campoChavePadrao={tipo.campo_chave}
@@ -675,6 +732,7 @@ export function BibliotecaCadastros({ tipo: chaveTipo }: { tipo: string }) {
                   permitirTrocarColigada
                   lembrarComo={`cadastro-${tipo.chave}`}
                   nomeArquivo={tipo.chave}
+                  guardarResposta={{ rotulo: "Guardar na biblioteca", guardar: guardarDoGet }}
                 />
               </>
             )}

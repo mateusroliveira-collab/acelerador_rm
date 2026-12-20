@@ -1,10 +1,11 @@
 """
-Bibliotecas de cadastros em JSON (séries, tipos de documento): o analista sobe o JSON do GET
-do RM, classifica cada registro e depois leva vários para o envio em massa (POST, um por
-chamada, pela tela "Postman facilitado").
+Bibliotecas de cadastros em JSON (séries, tipos de documento, tributos, locais de estoque, grupos
+de patrimônio): o analista sobe o JSON do GET do RM (ou guarda direto a resposta do GET feito na
+tela), classifica cada registro e depois leva vários para o envio em massa (POST, um por chamada,
+pela tela "Postman facilitado").
 
-Enviar: a tela lê os arquivos/textos e manda os registros (um arquivo por chamada: a Vercel
-limita o corpo a ~4,5 MB). Registro idêntico (depois da higienização) já guardado não duplica.
+Enviar: a tela lê os arquivos/textos e manda os registros em partes (a Vercel limita o corpo a
+~4,5 MB). Registro idêntico (depois da higienização) já guardado não duplica.
 """
 
 import json

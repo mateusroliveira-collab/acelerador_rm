@@ -148,9 +148,11 @@ Todas sob `/api`. A documentação interativa fica em `/docs` (local).
 | GET | `/baixar?ids=1,2,3` | Um `.TotvsFormula` com as fórmulas na ordem pedida (até 1000) |
 | DELETE | `/{id}` | Exclusão reversível |
 
-### Séries e Tipos de documento (`/api/cadastros`)
-`{tipo}` = `series` ou `tipos-documento` (outro → 404). A configuração de cada tipo (módulo, tabela,
-DataServer sugerido, chave, classificações sugeridas) fica em `api/_lib/cadastros_json.py`.
+### Cadastros em JSON (`/api/cadastros`)
+`{tipo}` = `series`, `tipos-documento`, `tributos`, `locais-estoque` ou `grupos-patrimonio` (outro →
+404). A configuração de cada tipo (módulo, tabela, DataServer e se ele foi confirmado, chave, campos
+de código e nome, classificações sugeridas) fica em `api/_lib/cadastros_json.py`: um tipo novo é uma
+entrada em `TIPOS`, uma página de 5 linhas e uma linha em `CADASTROS_JSON` (`app/lib/modulos.ts`).
 
 | Método | Rota | O que faz |
 |---|---|---|
@@ -190,7 +192,7 @@ módulo e contagens.
 | `parametro_personalizado` | XMLs de parâmetros enviados: código (ex.: 04.01), nome, conteúdo original, total de parâmetros, hash, `modulos`, `categoria`, `descricao`, `excluido`/`excluido_em` |
 | `formula_totvs` | Uma linha por fórmula: coligada, aplicação, código, título, texto, dependências, `item_xml` (item original), hash do conteúdo, arquivo de origem, `modulos`, `descricao`, `excluido`/`excluido_em` |
 | `anotacao_biblioteca` | Nome, descrição, categoria e módulos que o analista cadastrou num item da base fixa (`biblioteca` = `parametros` ou `xml` + `chave`) |
-| `cadastro_json` | Um registro de cadastro em JSON (`tipo` = `series` ou `tipos-documento`): código, nome, coligada, `registro` (JSON sem auditoria), hash, arquivo de origem, `classificacoes` (separadas por barra vertical), `descricao`, `excluido`/`excluido_em` |
+| `cadastro_json` | Um registro de cadastro em JSON (`tipo` = uma das chaves de `cadastros_json.TIPOS`): código, nome, coligada, `registro` (JSON sem auditoria), hash, arquivo de origem, `classificacoes` (separadas por barra vertical), `descricao`, `excluido`/`excluido_em` |
 | `impexp_preview` | A imagem `<preview>` dos itens de exportação do RM (igual em todos), guardada uma vez e recolocada no download |
 
 - `criar_tabelas()` roda no startup e é **idempotente**: cria tabelas novas e adiciona colunas que
@@ -293,7 +295,7 @@ O servidor recebe a planilha, devolve o resultado e descarta. A senha só existe
 | `/evento-contabil-automatico` | `app/evento-contabil-automatico/page.tsx` |
 | `/parametros-gerais` | `app/parametros-gerais/page.tsx` |
 | `/cadastro-formulas` | `app/cadastro-formulas/page.tsx` |
-| `/cadastro-series`, `/cadastro-tipos-documento` | `app/components/BibliotecaCadastros.tsx` (biblioteca de JSON + `PostmanRm` para o envio em massa) |
+| `/cadastro-series`, `/cadastro-tipos-documento`, `/cadastro-tributos`, `/cadastro-locais-estoque`, `/cadastro-grupos-patrimonio` | `app/components/BibliotecaCadastros.tsx` (biblioteca de JSON + `PostmanRm` para o envio em massa e para guardar direto a resposta de um GET) |
 | `/modulos/[modulo]` | `app/modulos/[modulo]/` (página do módulo: ferramentas e bibliotecas filtradas) |
 | `/interpretador-mit041/[modulo]` | `app/interpretador-mit041/[modulo]/Interpretador.tsx` (patrimonio, fiscal, financeiro, contabil) |
 
@@ -307,9 +309,12 @@ Componentes e utilitários: `app/components/ui.tsx` (peças visuais comuns: `Pag
 cabeçalho padrão com "← Ferramentas" --, `Secao`, `Aviso`, `Selo`, `BarraProgresso`, `AreaArquivos`
 (arrastar e soltar um ou vários arquivos), `erroDaApi` e as classes
 `estilo.*` de campo e botão), `app/components/PostmanRm.tsx` (Postman facilitado pelo conector, em 3
-etapas -- conexão, requisição, resultado --, usado no Cadastro da GUSUARIO e no Evento Contábil
-Automático), `app/lib/registros.ts` (formato do GET do
-RM: ler envelope, limpar para envio, chave composta `$_$`, trocar coligada, explicar erros do RM),
+etapas -- conexão, requisição, resultado --, usado no Cadastro da GUSUARIO, no Evento Contábil
+Automático e nas bibliotecas de cadastros em JSON; anexa vários `.json` de uma vez, escolhidos ou
+arrastados), `app/components/AjustesCorpo.tsx` (dentro do PostmanRm: tirar campos, valor igual em
+todos, filtrar a seleção, tirar repetidos), `app/lib/registros.ts` (formato do GET do
+RM: ler envelope, limpar para envio, chave composta `$_$`, trocar coligada, ajustes do corpo,
+divisão em partes para o limite da Vercel, explicar erros do RM),
 `app/lib/download.ts` (download de blob), `app/lib/conector.ts` (endereço do conector -- o mesmo da
 página quando ela é servida pelo conector --, detecção do modo local, porta e código na sessão da aba;
 nunca a senha). O usuário do RM pode ficar lembrado por base no `localStorage`; a senha nunca. Em desenvolvimento, `next.config.mjs` redireciona

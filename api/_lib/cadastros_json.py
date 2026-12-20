@@ -1,9 +1,14 @@
 """
-Bibliotecas de cadastros em JSON (formato do REST DataServer do RM): séries e tipos de documento.
+Bibliotecas de cadastros em JSON (formato do REST DataServer do RM): séries, tipos de documento,
+tributos, locais de estoque e grupos de patrimônio.
 
-Cada tipo diz o módulo, o DataServer sugerido, o campo chave e de onde sai o código e o nome
-de cada registro. O nome do DataServer NÃO foi conferido num RM real: a tela deixa editar e
-lembra o que o analista usou.
+Cada tipo diz o módulo, o DataServer, o campo chave e de onde sai o código e o nome de cada
+registro. Os DataServers de tributos, locais de estoque e grupos de patrimônio foram informados
+pelo time (dataserver_confirmado); os de séries e tipos de documento são sugestão. Em todos a
+tela deixa editar e lembra o que o analista usou.
+
+Campo chave vazio = o envio usa o "id" que o GET do RM devolve (ex.: "1$_$ICMS"): serve quando
+não sabemos a chave da tabela.
 
 Higienização antes de guardar (a biblioteca é compartilhada):
 - saem os campos de auditoria do RM (RECCREATEDBY, RECMODIFIEDON...), que trazem usuário e data;
@@ -34,6 +39,10 @@ class TipoCadastro:
     campos_codigo: tuple[str, ...]
     campos_nome: tuple[str, ...]
     sugestoes: tuple[str, ...] = field(default_factory=tuple)
+    dataserver_confirmado: bool = False
+    # Vêm antes do código, separados por "/" (ex.: local de estoque "1/01.001" = filial 1).
+    campos_prefixo: tuple[str, ...] = field(default_factory=tuple)
+    descricao: str = ""
 
     def para_dict(self) -> dict[str, Any]:
         return {
@@ -45,6 +54,8 @@ class TipoCadastro:
             "dataserver": self.dataserver,
             "campo_chave": self.campo_chave,
             "sugestoes": list(self.sugestoes),
+            "dataserver_confirmado": self.dataserver_confirmado,
+            "descricao": self.descricao,
         }
 
 
@@ -79,6 +90,58 @@ TIPOS: dict[str, TipoCadastro] = {
             sugestoes=(
                 "A pagar", "A receber", "Boleto", "Duplicata", "Adiantamento", "Imposto / tributo",
                 "Cartão", "Cheque", "Folha / RH", "Nota de débito / crédito",
+            ),
+        ),
+        TipoCadastro(
+            chave="tributos",
+            titulo="Tributos",
+            singular="tributo",
+            modulo="fiscal",
+            tabela="",
+            dataserver="FisTributoData",
+            dataserver_confirmado=True,
+            campo_chave="",  # a chave da tabela não foi conferida: usa o "id" do GET
+            campos_codigo=("CODTRIBUTO", "CODTRB", "IDTRIBUTO"),
+            campos_nome=("DESCRICAO", "NOME"),
+            descricao="Cadastro de tributos da Gestão Fiscal",
+            sugestoes=(
+                "Federal", "Estadual", "Municipal", "ICMS", "ICMS-ST", "IPI", "PIS", "COFINS", "ISS",
+                "IRRF", "INSS", "CSLL", "Retenção na fonte", "Reforma tributária (IBS/CBS)",
+            ),
+        ),
+        TipoCadastro(
+            chave="locais-estoque",
+            titulo="Locais de estoque",
+            singular="local de estoque",
+            modulo="materiais",
+            tabela="TLOC",
+            dataserver="EstLOCData",
+            dataserver_confirmado=True,
+            campo_chave="CODCOLIGADA,CODFILIAL,CODLOC",
+            campos_codigo=("CODLOC",),
+            campos_prefixo=("CODFILIAL",),
+            campos_nome=("NOME", "DESCRICAO"),
+            descricao="Locais de estoque, por filial",
+            sugestoes=(
+                "Almoxarifado", "Matéria-prima", "Produto acabado", "Em processo", "Terceiros",
+                "Consignado", "Avariado / quarentena", "Expedição", "Loja / ponto de venda",
+            ),
+        ),
+        TipoCadastro(
+            chave="grupos-patrimonio",
+            titulo="Grupos de patrimônio",
+            singular="grupo de patrimônio",
+            modulo="patrimonio",
+            tabela="",
+            dataserver="PatGrupoPatrimonioData",
+            dataserver_confirmado=True,
+            campo_chave="",  # a chave da tabela não foi conferida: usa o "id" do GET
+            campos_codigo=("CODGRUPOPATRIMONIO", "CODGRUPO", "IDGRUPOPATRIMONIO"),
+            campos_nome=("DESCRICAO", "NOME"),
+            descricao="Grupos patrimoniais (classificação dos bens)",
+            sugestoes=(
+                "Máquinas e equipamentos", "Veículos", "Móveis e utensílios", "Imóveis / edificações",
+                "Terrenos", "Informática", "Intangível / software", "Benfeitorias", "Ferramentas",
             ),
         ),
     )
@@ -127,7 +190,11 @@ def _primeiro(registro: dict, campos: tuple[str, ...]) -> str:
 
 
 def codigo_de(tipo: TipoCadastro, registro: dict) -> str:
-    return _primeiro(registro, tipo.campos_codigo) or _primeiro(registro, ("id",))
+    codigo = _primeiro(registro, tipo.campos_codigo)
+    if not codigo:
+        return _primeiro(registro, ("id",))
+    prefixo = [_primeiro(registro, (c,)) for c in tipo.campos_prefixo]
+    return "/".join([p for p in prefixo if p] + [codigo])
 
 
 def nome_de(tipo: TipoCadastro, registro: dict) -> str:
