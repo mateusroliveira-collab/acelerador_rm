@@ -339,3 +339,74 @@ export function decodificarJson(bytes: Uint8Array): string {
 export async function lerArquivoJson(arquivo: Blob): Promise<string> {
   return decodificarJson(new Uint8Array(await arquivo.arrayBuffer()));
 }
+
+/** Valor da chave só pelos campos (sem cair no "id"). "" se faltar algum campo. */
+export function chaveDosCampos(reg: Registro, campoChave: string): string {
+  const campos = camposDaChave(campoChave);
+  if (!campos.length) return "";
+  const valores = campos.map((c) => reg[c]);
+  if (!valores.every((v) => v !== null && v !== undefined && String(v).trim() !== "")) return "";
+  return valores.map((v) => String(v).trim()).join(SEPARADOR_CHAVE);
+}
+
+function pesoDoCampo(campo: string): number {
+  const c = campo.toUpperCase();
+  if (c === "CODCOLIGADA") return 0;
+  if (c.startsWith("COD")) return 1;
+  if (c.startsWith("ID")) return 2;
+  if (c.startsWith("NUM")) return 3;
+  return 4;
+}
+
+/**
+ * Descobre o(s) campo(s) chave pelo "id" que o GET do RM devolve: "1$_$ICMS" com
+ * CODCOLIGADA=1 e CODTRIBUTO="ICMS" -> "CODCOLIGADA,CODTRIBUTO". Vale para todos os
+ * registros com id (cada parte do id tem de bater com o mesmo campo em todos).
+ * "" quando não há id ou não dá para saber.
+ */
+export function descobrirCampoChave(registros: Registro[]): string {
+  const comId = registros
+    .filter((r) => typeof r.id === "string" || typeof r.id === "number")
+    .slice(0, 500);
+  if (!comId.length) return "";
+  const tamanho = String(comId[0].id).split(SEPARADOR_CHAVE).length;
+  let candidatos: string[][] | null = null;
+  for (const r of comId) {
+    const partes = String(r.id).split(SEPARADOR_CHAVE).map((p) => p.trim());
+    if (partes.length !== tamanho || partes.some((p) => p === "")) return "";
+    const porParte = partes.map((p) =>
+      Object.entries(r)
+        .filter(([k, v]) => k !== "id" && k !== "parent_id" && (typeof v === "string" || typeof v === "number"))
+        .filter(([, v]) => String(v).trim() === p)
+        .map(([k]) => k)
+    );
+    candidatos = candidatos === null ? porParte : candidatos.map((lista, i) => lista.filter((c) => porParte[i].includes(c)));
+  }
+  const escolhidos: string[] = [];
+  for (const lista of candidatos ?? []) {
+    const livres = lista.filter((c) => !escolhidos.includes(c));
+    if (!livres.length) return "";
+    escolhidos.push([...livres].sort((a, b) => pesoDoCampo(a) - pesoDoCampo(b))[0]);
+  }
+  return escolhidos.join(",");
+}
+
+/**
+ * Quantos registros têm "id" do GET diferente da chave montada pelo campo chave
+ * (sinal de campo chave errado: a consulta "já existe?" não acharia o registro).
+ */
+export function chaveNaoBateComId(registros: Registro[], campoChave: string): { total: number; exemplo?: { id: string; chave: string } } {
+  if (!camposDaChave(campoChave).length) return { total: 0 };
+  let total = 0;
+  let exemplo: { id: string; chave: string } | undefined;
+  for (const r of registros) {
+    if (typeof r.id !== "string" && typeof r.id !== "number") continue;
+    const id = String(r.id).trim();
+    const chave = chaveDosCampos(r, campoChave);
+    if (chave !== id) {
+      total++;
+      exemplo ??= { id, chave };
+    }
+  }
+  return { total, exemplo };
+}

@@ -21,7 +21,9 @@ import {
   Registro,
   chaveDoRegistro,
   chaveNaUrl,
+  chaveNaoBateComId,
   daColigada,
+  descobrirCampoChave,
   descricaoDoRegistro,
   extrairRegistros,
   lerArquivoJson,
@@ -84,6 +86,8 @@ type ResultadoLote = {
   itens: ItemLote[];
   segundos: number;
   interrompido: boolean;
+  campoChave: string; // o que foi usado na consulta "já existe?"
+  seExistir: SeExistir | null;
 };
 
 type Progresso = { feitos: number; total: number; rotulo: string };
@@ -347,6 +351,13 @@ export function PostmanRm({
     }
   }, [corpoAdiado]);
   const registros = leitura.registros;
+  // Campo chave vazio: descobre pelo "id" que o GET do RM devolve (ex.: 1$_$ICMS -> CODCOLIGADA,CODTRIBUTO).
+  const chaveDescoberta = useMemo(() => descobrirCampoChave(registros), [registros]);
+  const campoChaveEnvio = campoChave.trim() || chaveDescoberta;
+  const chaveErrada = useMemo(
+    () => (campoChave.trim() ? chaveNaoBateComId(registros, campoChave) : { total: 0 }),
+    [registros, campoChave]
+  );
 
   // Mudou a quantidade de registros: seleciona todos de novo.
   useEffect(() => {
@@ -726,6 +737,10 @@ export function PostmanRm({
     return campoSenha && campoSenha in r ? { ...r, [campoSenha]: "••••••" } : r;
   }
 
+  const duplicados = (lote?.itens ?? []).filter(
+    (it) => !it.ok && /0007|chave duplicada/i.test(`${it.erro ?? ""} ${JSON.stringify(it.resposta ?? "")}`)
+  ).length;
+
   async function enviarLote() {
     if (leitura.erro) return setErro(leitura.erro);
     if (enviar.length === 0) return setErro("Nenhum registro selecionado no corpo.");
@@ -741,7 +756,11 @@ export function PostmanRm({
     }
     if (!dataserver.trim() && caminhoManual === null) return setErro("Informe o DataServer.");
     const precisaChave = metodo === "PUT" || (seExistir !== "erro" && !conectorAntigo);
-    if (precisaChave && !campoChave.trim()) return setErro("Informe o campo chave.");
+    if (precisaChave && !campoChaveEnvio)
+      return setErro(
+        "Informe o campo chave (ex.: CODCOLIGADA,CODTRIBUTO): com ele o site confere se o registro já existe. " +
+          "Os registros não trazem o \"id\" do GET para descobrir sozinho."
+      );
     const acao = metodo === "POST" ? "Incluir" : "Alterar";
     const extra =
       metodo === "POST" && !conectorAntigo && seExistir !== "erro"
@@ -765,7 +784,7 @@ export function PostmanRm({
           caminho,
           registros: parte.map(({ r }) => prepararEnvio(r)),
           campos_so_inclusao: camposSoInclusao.length ? camposSoInclusao : undefined,
-          campo_chave: campoChave.trim() || null,
+          campo_chave: campoChaveEnvio || null,
           parar_no_erro: pararNoErro,
           se_existir: metodo === "POST" && !conectorAntigo ? seExistir : undefined,
           paralelo: PARALELO,
@@ -792,6 +811,8 @@ export function PostmanRm({
       itens,
       segundos: (performance.now() - inicio) / 1000,
       interrompido,
+      campoChave: campoChaveEnvio,
+      seExistir: metodo === "POST" && !conectorAntigo ? seExistir : null,
     });
     // O que deu certo sai da seleção: o próximo clique manda só o resto.
     const certos = new Set(itens.filter((x) => x.ok).map((x) => x.indice - 1));
@@ -1294,9 +1315,31 @@ export function PostmanRm({
             <input
               value={campoChave}
               onChange={(e) => setCampoChave(e.target.value)}
-              placeholder="ex.: CODCOLIGADA,CODEVENTO"
+              placeholder={chaveDescoberta ? `vazio = ${chaveDescoberta} (pelo id)` : "ex.: CODCOLIGADA,CODEVENTO"}
               className={`${campo} font-mono text-xs`}
             />
+            {!campoChave.trim() && chaveDescoberta && (
+              <span className="text-[11px] text-muted">
+                Descoberto pelo &quot;id&quot; do GET: <span className="font-mono">{chaveDescoberta}</span>.{" "}
+                <button type="button" onClick={() => setCampoChave(chaveDescoberta)} className="underline">
+                  Usar
+                </button>
+              </span>
+            )}
+            {chaveErrada.total > 0 && chaveErrada.exemplo && (
+              <span className="text-[11px] text-amber-700 dark:text-amber-300">
+                Não bate com o id do RM em {chaveErrada.total} registro(s) (id {chaveErrada.exemplo.id}, chave{" "}
+                {chaveErrada.exemplo.chave || "vazia"}): o &quot;já existe?&quot; não acharia o registro.
+                {chaveDescoberta && chaveDescoberta !== campoChave.trim() && (
+                  <>
+                    {" "}
+                    <button type="button" onClick={() => setCampoChave(chaveDescoberta)} className="underline">
+                      Usar {chaveDescoberta}
+                    </button>
+                  </>
+                )}
+              </span>
+            )}
           </label>
           {(metodo === "GET" || metodo === "DELETE") && (
             <label className="flex flex-col gap-1">
@@ -1725,6 +1768,18 @@ export function PostmanRm({
                 <Aviso tipo="atencao" className="mt-2">
                   O envio parou antes do fim ({lote.itens.length} de {lote.total}). O que deu certo saiu da seleção: clique de
                   novo para mandar o restante.
+                </Aviso>
+              )}
+              {duplicados > 0 && (
+                <Aviso tipo="atencao" className="mt-2">
+                  {duplicados} registro(s) com &quot;Chave duplicada&quot;.{" "}
+                  {lote.seExistir === "erro"
+                    ? "Em Opções de envio está \"enviar POST mesmo assim\": troque para \"pular\" ou \"alterar\"."
+                    : lote.campoChave
+                      ? `O site consultou pela chave ${lote.campoChave} e não achou o registro, mas o RM tem um igual: ` +
+                        "o campo chave não é o da tabela (confira o \"id\" que o GET devolve) ou a duplicidade é num " +
+                        "índice único (outro campo, ou um item das tabelas filhas, já existe nesta base)."
+                      : "Informe o campo chave para o site conferir antes se o registro já existe."}
                 </Aviso>
               )}
               {!lote.interrompido && selecionados.size > 0 && lote.sucesso > 0 && (

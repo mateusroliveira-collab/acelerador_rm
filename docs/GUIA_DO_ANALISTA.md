@@ -183,6 +183,10 @@ envio**.
 O RM recusou por uma restrição do banco. Causas comuns:
 1. **"Chave duplicada": o usuário já existe** (ex.: `mestre`) e foi enviado como inclusão. O envio
    pela tela consulta antes e **pula** quem já existe (ou **altera**, em *Opções de envio*).
+   Essa consulta usa o **Campo(s) chave**. Vazio (tributos, grupos de patrimônio, séries), a tela
+   descobre os campos pelo `id` que o GET devolve (`1$_$ICMS` → `CODCOLIGADA,CODTRIBUTO`) e mostra
+   abaixo do campo. Se o campo chave digitado não bater com esse `id`, aparece um aviso com o botão
+   **Usar**: com a chave errada a consulta não acha o registro e o POST volta "Chave duplicada".
 2. **"non-null": faltou um campo que a inclusão exige.** Num RM real, o usuário novo só foi gravado
    com `SENHA`, `OBRIGAALTERARSENHA` e `ACESSONET` em `T`/`F`, `NUMLOGININVALIDO` e
    `ULTIMACOLIGADA`. A tela já manda todos: a senha vem da coluna `SENHA` da planilha ou, se vazia, da
@@ -430,6 +434,7 @@ inexistente na base ou campo obrigatório faltando).
 | "Você não está autorizado a utilizar esta funcionalidade do sistema" | Coligada (filtro ou `CODCOLIGADA`) em que o usuário não tem permissão | Confira o número da coligada; se estiver certo, peça a permissão do perfil nela |
 | "Conector desatualizado" / "não manda cabeçalhos" | O conector aberto na máquina é anterior ao do site (o site atualiza sozinho; o `conector_rm.py` não) | Baixe pelo botão do aviso, salve na mesma pasta, feche a janela preta do conector antigo e abra de novo |
 | Erro no GET de locais de estoque, tributos ou outro DataServer por coligada, que funciona no Postman | Falta o contexto da coligada (o Postman manda o cabeçalho `CODCOLIGADA`) | Aba **Cabeçalhos**: `CODCOLIGADA: 1` (conector 2.2 ou mais) |
+| [0007] Chave duplicada mesmo com "pular" | O campo chave não é o da tabela (a consulta "já existe?" não acha) ou a duplicidade é num índice único / tabela filha | Deixe o campo chave vazio para usar o descoberto pelo `id`, ou clique em **Usar** no aviso abaixo dele |
 | [0007] Falha ao ativar restrições | Já existe, código ligado inexistente na base ou campo obrigatório | Use "se já existir: pular/alterar"; confira contas, fórmulas, coligada |
 
 Segurança: o conector só escuta na própria máquina (`127.0.0.1`), exige o código de pareamento, só
