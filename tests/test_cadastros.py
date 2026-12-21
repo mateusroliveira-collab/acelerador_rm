@@ -56,10 +56,8 @@ def test_tipos_novos_com_o_dataserver_informado():
         assert tipos[chave]["dataserver_confirmado"] is True
         assert tipos[chave]["sugestoes"]
     assert tipos["series"]["dataserver_confirmado"] is False
-    # DataServers por coligada: o contexto vai no cabeçalho CODCOLIGADA, como no Postman
-    for chave in esperado:
-        assert tipos[chave]["cabecalhos"] == "CODCOLIGADA: 1"
-    assert tipos["series"]["cabecalhos"] == ""
+    # Filtro de coligada da tela de envio: começa na 1 em todas as bibliotecas
+    assert all(t["coligada"] == "1" for t in tipos.values())
     assert tipos["locais-estoque"]["campo_chave"] == "CODCOLIGADA,CODFILIAL,CODLOC"
     # Sem a chave conferida: o envio usa o "id" do GET
     assert tipos["tributos"]["campo_chave"] == "" and tipos["grupos-patrimonio"]["campo_chave"] == ""
@@ -172,3 +170,21 @@ def test_tributo_e_grupo_de_patrimonio_usam_o_codigo_ou_o_id():
     assert r.json()["adicionados"][0]["codigo"] == "0001"
     modulos = {m["chave"]: m["bibliotecas"] for m in client.get("/api/modulos").json()}
     assert modulos["patrimonio"]["grupos-patrimonio"] == 1 and modulos["fiscal"]["tributos"] == 2
+
+
+def test_filtro_de_coligada_na_biblioteca():
+    regs = [
+        {"CODCOLIGADA": 1, "CODTRIBUTO": "ICMSCOL1", "DESCRICAO": "ICMS coligada 1"},
+        {"CODCOLIGADA": 3, "CODTRIBUTO": "ICMSCOL3", "DESCRICAO": "ICMS coligada 3"},
+        {"CODCOLIGADA": 3, "CODTRIBUTO": "ISSCOL3", "DESCRICAO": "ISS coligada 3"},
+        {"CODTRIBUTO": "SEMCOL", "DESCRICAO": "Sem coligada"},
+    ]
+    assert _enviar("tributos", regs).status_code == 200
+    base = client.get("/api/cadastros/tributos/listar", params={"q": "coligada"}).json()
+    contagem = {c["coligada"]: c["total"] for c in base["coligadas"]}
+    assert contagem[1] == 1 and contagem[3] == 2 and contagem[None] == 1
+    so3 = client.get("/api/cadastros/tributos/listar", params={"q": "coligada", "coligada": "3"}).json()
+    assert so3["total"] == 2 and {r["codigo"] for r in so3["registros"]} == {"ICMSCOL3", "ISSCOL3"}
+    sem = client.get("/api/cadastros/tributos/listar", params={"q": "coligada", "coligada": "__sem__"}).json()
+    assert [r["codigo"] for r in sem["registros"]] == ["SEMCOL"]
+    assert client.get("/api/cadastros/tributos/listar", params={"coligada": "x"}).status_code == 400

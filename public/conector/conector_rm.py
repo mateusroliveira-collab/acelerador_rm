@@ -72,12 +72,14 @@ from dataclasses import dataclass, field
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-VERSAO = "2.2.0"
+VERSAO = "2.3.0"
 PORTA_PADRAO = 8765
 PREFIXOS_PERMITIDOS = ("/rmsrestdataserver/", "/api/")
 METODOS = ("GET", "POST", "PUT", "DELETE")
 MAX_CORPO_ENTRADA = 5_000_000  # bytes que a tela pode mandar numa chamada
-MAX_CORPO_RESPOSTA = 2_000_000  # bytes da resposta do RM devolvidos à tela
+# Bytes da resposta do RM devolvidos à tela (só trafega na máquina: conector -> navegador). Até a
+# 2.2 eram 2 MB e um GET grande (ex.: tributos de uma base inteira) chegava cortado, sem registros.
+MAX_CORPO_RESPOSTA = 50_000_000
 MAX_REGISTROS_LOTE = 500
 PARALELO_PADRAO = 4  # chamadas simultâneas ao RM num lote (sem sobrecarregar o servidor)
 PARALELO_MAXIMO = 8

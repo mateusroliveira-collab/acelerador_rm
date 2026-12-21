@@ -43,9 +43,9 @@ class TipoCadastro:
     # Vêm antes do código, separados por "/" (ex.: local de estoque "1/01.001" = filial 1).
     campos_prefixo: tuple[str, ...] = field(default_factory=tuple)
     descricao: str = ""
-    # Cabeçalhos a mais para o RM, um por linha. DataServers por coligada pedem o contexto
-    # (CODCOLIGADA), como no Postman: sem ele o RM recusa a consulta.
-    cabecalhos: str = ""
+    # Coligada inicial do filtro da tela de envio: vai no cabeçalho CODCOLIGADA (contexto que os
+    # DataServers por coligada exigem, como no Postman) e a consulta traz só os registros dela.
+    coligada: str = "1"
 
     def para_dict(self) -> dict[str, Any]:
         return {
@@ -59,7 +59,7 @@ class TipoCadastro:
             "sugestoes": list(self.sugestoes),
             "dataserver_confirmado": self.dataserver_confirmado,
             "descricao": self.descricao,
-            "cabecalhos": self.cabecalhos,
+            "coligada": self.coligada,
         }
 
 
@@ -104,7 +104,6 @@ TIPOS: dict[str, TipoCadastro] = {
             tabela="",
             dataserver="FisTributoData",
             dataserver_confirmado=True,
-            cabecalhos="CODCOLIGADA: 1",
             campo_chave="",  # a chave da tabela não foi conferida: usa o "id" do GET
             campos_codigo=("CODTRIBUTO", "CODTRB", "IDTRIBUTO"),
             campos_nome=("DESCRICAO", "NOME"),
@@ -122,7 +121,6 @@ TIPOS: dict[str, TipoCadastro] = {
             tabela="TLOC",
             dataserver="EstLOCData",
             dataserver_confirmado=True,
-            cabecalhos="CODCOLIGADA: 1",
             campo_chave="CODCOLIGADA,CODFILIAL,CODLOC",
             campos_codigo=("CODLOC",),
             campos_prefixo=("CODFILIAL",),
@@ -141,7 +139,6 @@ TIPOS: dict[str, TipoCadastro] = {
             tabela="",
             dataserver="PatGrupoPatrimonioData",
             dataserver_confirmado=True,
-            cabecalhos="CODCOLIGADA: 1",
             campo_chave="",  # a chave da tabela não foi conferida: usa o "id" do GET
             campos_codigo=("CODGRUPOPATRIMONIO", "CODGRUPO", "IDGRUPOPATRIMONIO"),
             campos_nome=("DESCRICAO", "NOME"),

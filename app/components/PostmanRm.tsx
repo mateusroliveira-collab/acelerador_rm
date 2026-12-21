@@ -21,8 +21,10 @@ import {
   Registro,
   chaveDoRegistro,
   chaveNaUrl,
+  daColigada,
   descricaoDoRegistro,
   extrairRegistros,
+  lerArquivoJson,
   lerRegistros,
   limparParaEnvio,
   mensagemDoRm,
@@ -90,6 +92,7 @@ const PREFIXO_DS = "/rmsrestdataserver/rest/";
 const TAMANHO_PACOTE = 25; // registros por chamada ao conector (mostra o progresso e permite parar)
 const PARALELO = 4; // o conector manda até 4 ao RM ao mesmo tempo
 const MAX_GET_COMPLETO = 300;
+const MAX_PREVIA = 200_000; // caracteres da resposta mostrados na tela (o resto continua disponível)
 const CHAVE_USUARIOS = "rm_usuarios_por_base"; // só o usuário, nunca a senha
 
 const ACAO: Record<string, string> = { incluido: "incluído", alterado: "alterado", pulado: "pulado (já existe)" };
@@ -195,6 +198,11 @@ export type PostmanRmProps = {
    * (EstLOCData, FisTributoData...) pedem o contexto da coligada nesse cabeçalho.
    */
   cabecalhosPadrao?: string;
+  /**
+   * Coligada do filtro (ex.: "1"): vai no cabeçalho CODCOLIGADA (contexto do RM) e o resultado
+   * do GET fica só com os registros dela. Vazio = sem filtro. Lembrado por tela.
+   */
+  coligadaPadrao?: string;
 };
 
 export function PostmanRm({
@@ -212,6 +220,7 @@ export function PostmanRm({
   numerar = true,
   guardarResposta,
   cabecalhosPadrao = "",
+  coligadaPadrao = "",
 }: PostmanRmProps) {
   // Conexão
   const [porta, setPorta] = useState(PORTA_PADRAO);
@@ -246,6 +255,8 @@ export function PostmanRm({
   const [corpo, setCorpo] = useState("");
   const [aba, setAba] = useState<"corpo" | "parametros" | "cabecalhos" | "opcoes">(metodoInicial === "GET" ? "parametros" : "corpo");
   const [cabecalhosTexto, setCabecalhosTexto] = useState(cabecalhosPadrao);
+  const [coligada, setColigada] = useState(coligadaPadrao);
+  const [filtrados, setFiltrados] = useState<{ total: number; ficaram: number } | null>(null);
   const [selecionados, setSelecionados] = useState<Set<number>>(new Set());
 
   // Opções de envio
@@ -293,6 +304,7 @@ export function PostmanRm({
         if (v?.dataserver && !dataserverFixo) setDataserver(v.dataserver);
         if (v?.campoChave) setCampoChave(v.campoChave);
         if (typeof v?.cabecalhos === "string") setCabecalhosTexto(v.cabecalhos);
+        if (typeof v?.coligada === "string") setColigada(v.coligada);
       } catch {
         /* preferência corrompida: ignora */
       }
@@ -303,11 +315,11 @@ export function PostmanRm({
   useEffect(() => {
     if (!lembrarComo) return;
     try {
-      localStorage.setItem(`postman_rm:${lembrarComo}`, JSON.stringify({ dataserver, campoChave, cabecalhos: cabecalhosTexto }));
+      localStorage.setItem(`postman_rm:${lembrarComo}`, JSON.stringify({ dataserver, campoChave, cabecalhos: cabecalhosTexto, coligada }));
     } catch {
       /* sem armazenamento */
     }
-  }, [lembrarComo, dataserver, campoChave, cabecalhosTexto]);
+  }, [lembrarComo, dataserver, campoChave, cabecalhosTexto, coligada]);
 
   // Lote novo vindo da tela (ex.: planilha revalidada): recomeça.
   useEffect(() => {
@@ -351,7 +363,15 @@ export function PostmanRm({
       !(status?.bases ?? []).some((b) => todos.some((x) => x.instalacao === r.instalacao && b.rm === x.endereco))
   );
   const conectorAntigo = status !== null && !versaoAtende(status.versao);
-  const cabecalhos = parsearCabecalhos(cabecalhosTexto);
+  // O campo Coligada manda no CODCOLIGADA (o da aba Cabeçalhos fica de lado).
+  const cabecalhosDaAba = parsearCabecalhos(cabecalhosTexto);
+  const coligadaNaAba = Object.keys(cabecalhosDaAba).some((k) => k.toUpperCase() === "CODCOLIGADA");
+  const cabecalhos: Record<string, string> = coligada.trim()
+    ? {
+        ...Object.fromEntries(Object.entries(cabecalhosDaAba).filter(([k]) => k.toUpperCase() !== "CODCOLIGADA")),
+        CODCOLIGADA: coligada.trim(),
+      }
+    : cabecalhosDaAba;
   const qtdCabecalhos = Object.keys(cabecalhos).length;
   const semCabecalhos = !!status && qtdCabecalhos > 0 && !versaoAtende(status.versao, "2.2.0");
   const desatualizado = !!status && !versaoAtende(status.versao, VERSAO_ATUAL);
@@ -609,12 +629,22 @@ export function PostmanRm({
 
   async function consultar() {
     setProgresso({ feitos: 0, total: 1, rotulo: "Consultando..." });
+    setFiltrados(null);
     try {
       const dados: RespostaRm = await chamarConector("/rm", {
         metodo: "GET",
         caminho,
         parametros: parsearParametros(parametros),
       });
+      // Filtro de coligada: fica só o que é da coligada escolhida (o RM pode devolver todas).
+      if (dados.ok && coligada.trim() && dados.corpo && typeof dados.corpo === "object") {
+        const lista = extrairRegistros(dados.corpo);
+        const ficam = lista.filter((r) => daColigada(r, coligada));
+        if (ficam.length !== lista.length) {
+          dados.corpo = { messages: [], length: ficam.length, data: ficam };
+          setFiltrados({ total: lista.length, ficaram: ficam.length });
+        }
+      }
       if (dados.ok && trazerCompleto && !chave.trim()) {
         const lista = extrairRegistros(dados.corpo);
         if (lista.length > MAX_GET_COMPLETO) {
@@ -784,7 +814,7 @@ export function PostmanRm({
     let lidos = 0;
     for (const f of json) {
       try {
-        const regs = lerRegistros(await f.text());
+        const regs = lerRegistros(await lerArquivoJson(f));
         if (!regs.length) vazios.push(f.name);
         else lidos++;
         novos.push(...regs);
@@ -858,6 +888,12 @@ export function PostmanRm({
   }
 
   const { campo, rotulo, botaoSecundario: botaoSec } = estilo;
+  // Resposta grande (até 50 MB): o texto é montado uma vez por resposta, não a cada digitação.
+  const textoCompleto = useMemo(
+    () => (resposta?.corpo !== undefined ? textoResposta(semCampoSenha(resposta.corpo, campoSenha)) : ""),
+    [resposta, campoSenha],
+  );
+  const textoPrevia = textoCompleto.length > MAX_PREVIA ? `${textoCompleto.slice(0, MAX_PREVIA)}\n...` : textoCompleto;
   const podeExecutar =
     !!status && !!usuario.trim() && !!senha && !ocupado && (!!dataserver.trim() || caminhoManual !== null);
   const previa = enviar[0] ? JSON.stringify(mascararSenha(prepararEnvio(enviar[0].r)), null, 2) : "";
@@ -1239,7 +1275,7 @@ export function PostmanRm({
           )}
         </div>
 
-        <div className="mt-3 grid gap-3 sm:grid-cols-3">
+        <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <label className="flex flex-col gap-1">
             <span className={rotulo}>DataServer</span>
             <input
@@ -1276,7 +1312,29 @@ export function PostmanRm({
               />
             </label>
           )}
+          <label className="flex flex-col gap-1">
+            <span className={rotulo}>Coligada (filtro)</span>
+            <input
+              value={coligada}
+              onChange={(e) => setColigada(e.target.value.replace(/\D/g, "").slice(0, 5))}
+              inputMode="numeric"
+              placeholder="todas"
+              className={`${campo} font-mono text-xs`}
+              aria-describedby="ajuda-coligada"
+            />
+          </label>
         </div>
+        <p id="ajuda-coligada" className="mt-1 text-xs text-muted">
+          {coligada.trim() ? (
+            <>
+              Só a coligada <strong>{coligada}</strong>: vai no cabeçalho <code>CODCOLIGADA</code> e a consulta traz só os
+              registros dela (cadastros sem coligada, como usuários, não são afetados). No envio, cada registro vai com a
+              própria coligada.
+            </>
+          ) : (
+            <>Coligada vazia: sem filtro. Para DataServers por coligada (locais de estoque, tributos...), informe a coligada.</>
+          )}
+        </p>
 
         {/* Abas */}
         <div className="mt-5 flex gap-1 border-b border-line text-xs" role="tablist">
@@ -1393,6 +1451,19 @@ export function PostmanRm({
               </div>
             )}
 
+            {coligada.trim() && registros.some((r) => !daColigada(r, coligada)) && (
+              <div className="mt-2 flex flex-wrap items-center gap-2 rounded-lg border border-amber-300/60 bg-amber-50 px-3 py-2 text-xs text-amber-900 dark:bg-amber-950/30 dark:text-amber-200">
+                {registros.filter((r) => !daColigada(r, coligada)).length} registro(s) do corpo são de outra coligada (filtro:{" "}
+                {coligada}).
+                <button
+                  onClick={() => setSelecionados(new Set(registros.flatMap((r, i) => (daColigada(r, coligada) ? [i] : []))))}
+                  className={botaoSec}
+                >
+                  Selecionar só os da coligada {coligada}
+                </button>
+              </div>
+            )}
+
             {registros.length > 0 && (
               <AjustesCorpo
                 registros={registros}
@@ -1454,6 +1525,11 @@ export function PostmanRm({
               dão erro sem ele. No envio em massa ele acompanha a coligada de cada registro. <code>Alias</code> escolhe a
               base do RM quando o servidor tem mais de uma (ex.: <code>CorporeRM</code>).
             </p>
+            {coligada.trim() && coligadaNaAba && (
+              <p className="text-amber-700 dark:text-amber-300">
+                O <code>CODCOLIGADA</code> desta aba não é usado: vale o campo <strong>Coligada (filtro)</strong> ({coligada}).
+              </p>
+            )}
             {semCabecalhos && (
               <Aviso tipo="atencao">
                 O conector aberto ({status?.versao}) não manda cabeçalhos: atualize para o {VERSAO_ATUAL} (veja o aviso
@@ -1586,6 +1662,12 @@ export function PostmanRm({
                   </>
                 )}
               </div>
+              {filtrados && (
+                <p className="mt-2 text-xs text-muted">
+                  Filtro de coligada {coligada}: ficaram <strong className="text-ink">{filtrados.ficaram}</strong> de{" "}
+                  {filtrados.total} registro(s); os de outras coligadas ficaram de fora.
+                </p>
+              )}
               {guardado && (
                 <Aviso tipo={guardado.ok ? "sucesso" : "erro"} className="mt-2">
                   {guardado.texto}
@@ -1605,10 +1687,22 @@ export function PostmanRm({
               )}
               {resposta.corpo !== undefined && (
                 <pre className="mt-2 max-h-96 overflow-auto rounded-lg border border-line bg-paper p-3 font-mono text-xs text-ink">
-                  {textoResposta(semCampoSenha(resposta.corpo, campoSenha))}
+                  {textoPrevia}
                 </pre>
               )}
-              {resposta.truncado && <p className="mt-1 text-xs text-muted">Resposta grande: mostrando só o começo.</p>}
+              {textoCompleto.length > MAX_PREVIA && (
+                <p className="mt-1 text-xs text-muted">
+                  Resposta grande: a tela mostra só o começo, mas <em>Usar como corpo</em>, <em>Guardar</em> e{" "}
+                  <em>Baixar</em> levam tudo.
+                </p>
+              )}
+              {resposta.truncado && (
+                <Aviso tipo="atencao" className="mt-2">
+                  A resposta passou do limite do conector {status?.versao} e chegou cortada: sem registros para usar ou
+                  guardar. Atualize o conector para o {VERSAO_ATUAL} (aceita até 50 MB) ou traga menos registros (informe a
+                  coligada ou um filtro em Parâmetros).
+                </Aviso>
+              )}
             </div>
           )}
 

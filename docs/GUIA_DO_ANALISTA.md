@@ -372,6 +372,19 @@ Se algo der errado, a janela não fecha sozinha: mostra o erro e espera um Enter
 - **Trazer completo** (GET com tabelas filhas) busca vários registros ao mesmo tempo.
 - Ao fim do lote, a tela mostra sucesso, pulados, erros e o **tempo total**.
 
+### Coligada (filtro)
+Campo **Coligada (filtro)** na requisição, em todas as telas que usam a API:
+- vai no cabeçalho `CODCOLIGADA` (o contexto que DataServers por coligada exigem) e vale mais que o
+  `CODCOLIGADA` da aba Cabeçalhos;
+- o resultado do GET fica **só com os registros dessa coligada** (a tela diz quantos ficaram de fora).
+  Cadastros sem coligada, como usuários, não são afetados;
+- no *Corpo*, se houver registros de outra coligada, a tela oferece **Selecionar só os da coligada X**;
+- no envio, cada registro vai com a própria coligada.
+
+Vazio = sem filtro. As bibliotecas de cadastros começam com a coligada 1; a tela lembra o que você usar.
+Coligada em que o usuário não tem permissão dá *"Você não está autorizado a utilizar esta
+funcionalidade do sistema"*: confira o número.
+
 ### Cabeçalhos (aba "Cabeçalhos", conector 2.2)
 Como os *Headers* do Postman: um por linha, `nome: valor`. Vão em toda chamada ao RM (o usuário e a
 senha o conector põe sozinho; `Authorization`, `Host` e parecidos são recusados).
@@ -412,6 +425,9 @@ inexistente na base ou campo obrigatório faltando).
 | RM recusou a conexão / não encontrei o endereço | Porta errada, serviço parado ou VPN desligada | Confira `--rm`, a VPN e o serviço do RM |
 | HTTP 401 / 403 | Senha errada / usuário sem permissão no DataServer | Confira usuário e perfil de acesso no RM |
 | Login recusado (`[FE005] Usuário ou Senha inválidos`) com um usuário que existe | Teste feito em **outra base** (confira a base e o endereço na mensagem), usuário de outro ambiente, usuário só com login OIDC ou bloqueado | Escolha a base certa em *Testar na base* (ou *testar login* na linha da base); use um usuário com senha do RM desse ambiente |
+| "A resposta passou do limite do conector... chegou cortada" | Consulta grande (ex.: tributos de uma base inteira); até o conector 2.2 o limite era 2 MB | Atualize o conector (2.3 aceita até 50 MB) ou traga menos: **Coligada (filtro)** ou `filter` em Parâmetros |
+| "não é um JSON válido" ao subir um arquivo que abre normalmente | Arquivo salvo em UTF-16 (PowerShell `>`/`Out-File`) | A partir desta versão a tela lê UTF-8 e UTF-16; se persistir, abra no Notepad++ e confira se o JSON está completo |
+| "Você não está autorizado a utilizar esta funcionalidade do sistema" | Coligada (filtro ou `CODCOLIGADA`) em que o usuário não tem permissão | Confira o número da coligada; se estiver certo, peça a permissão do perfil nela |
 | "Conector desatualizado" / "não manda cabeçalhos" | O conector aberto na máquina é anterior ao do site (o site atualiza sozinho; o `conector_rm.py` não) | Baixe pelo botão do aviso, salve na mesma pasta, feche a janela preta do conector antigo e abra de novo |
 | Erro no GET de locais de estoque, tributos ou outro DataServer por coligada, que funciona no Postman | Falta o contexto da coligada (o Postman manda o cabeçalho `CODCOLIGADA`) | Aba **Cabeçalhos**: `CODCOLIGADA: 1` (conector 2.2 ou mais) |
 | [0007] Falha ao ativar restrições | Já existe, código ligado inexistente na base ou campo obrigatório | Use "se já existir: pular/alterar"; confira contas, fórmulas, coligada |
@@ -555,7 +571,8 @@ aparecem como `filial/local` (ex.: `1/01.001`), porque o mesmo código pode exis
 
 Todas as telas funcionam igual, em três passos:
 
-1. **Subir**: arraste um ou **vários** `.json` de uma vez (ou cole o JSON). Vale o que o GET do
+1. **Subir**: arraste um ou **vários** `.json` de uma vez (ou cole o JSON); escolher ou arrastar de
+   novo **soma** à lista (o × tira um arquivo). Arquivos em UTF-8 ou UTF-16 são lidos. Vale o que o GET do
    DataServer devolve (envelope com `data`), uma lista ou um registro só; arquivo grande vai em
    partes. Escolha antes a **classificação** dos registros enviados (ex.: *Estadual*, *ICMS*;
    *Almoxarifado*; *Veículos*), sugerida ou digitada. Antes de guardar saem os campos de auditoria
@@ -563,8 +580,8 @@ Todas as telas funcionam igual, em três passos:
    de novo não duplica.
    **Direto do RM:** no passo 3, faça o GET na base de origem e clique em **Guardar na biblioteca**
    no resultado: os registros entram com a classificação escolhida no passo 1, sem baixar e subir.
-2. **Encontrar e escolher**: pesquise por código, nome, descrição ou classificação, filtre pelas
-   etiquetas de classificação e marque os que precisa. **Classificar** muda as etiquetas e a descrição
+2. **Encontrar e escolher**: pesquise por código, nome, descrição ou classificação, filtre pela
+   **coligada** e pelas etiquetas de classificação e marque os que precisa. **Classificar** muda as etiquetas e a descrição
    de um registro; **Ver JSON** mostra o que vai ser enviado; **Baixar JSON** baixa os marcados.
 3. **Enviar ao RM em massa**: **Levar para o envio** põe os marcados no *Corpo* do Postman
    facilitado (o mesmo da seção 5). Antes de enviar, deixe o JSON no ponto da base de destino:

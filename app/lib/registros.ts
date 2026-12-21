@@ -310,3 +310,32 @@ export function emPartes(regs: Registro[], maxCaracteres = 3_000_000, maxRegistr
   if (atual.length) partes.push(atual);
   return partes;
 }
+
+/**
+ * O registro é da coligada? Registro sem CODCOLIGADA (cadastro global, ex.: usuário) passa em
+ * qualquer filtro; coligada vazia = sem filtro.
+ */
+export function daColigada(reg: Registro, coligada: string): boolean {
+  const c = coligada.trim();
+  if (!c || !("CODCOLIGADA" in reg) || reg.CODCOLIGADA === null || reg.CODCOLIGADA === "") return true;
+  return String(reg.CODCOLIGADA).trim() === c;
+}
+
+/**
+ * Texto de um arquivo .json, qualquer que seja a codificação: UTF-8 (com ou sem BOM) ou UTF-16
+ * (o que o PowerShell do Windows grava com ">" ou Out-File). Sem BOM e com cara de UTF-16
+ * (bytes zero alternados), lê como UTF-16 também.
+ */
+export function decodificarJson(bytes: Uint8Array): string {
+  const [a, b] = bytes;
+  let codificacao = "utf-8";
+  if (a === 0xff && b === 0xfe) codificacao = "utf-16le";
+  else if (a === 0xfe && b === 0xff) codificacao = "utf-16be";
+  else if (bytes.length >= 4 && bytes[1] === 0 && bytes[3] === 0 && a !== 0) codificacao = "utf-16le";
+  else if (bytes.length >= 4 && a === 0 && bytes[2] === 0 && b !== 0) codificacao = "utf-16be";
+  return new TextDecoder(codificacao).decode(bytes).replace(/^\uFEFF/, "");
+}
+
+export async function lerArquivoJson(arquivo: Blob): Promise<string> {
+  return decodificarJson(new Uint8Array(await arquivo.arrayBuffer()));
+}

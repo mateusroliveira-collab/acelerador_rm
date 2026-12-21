@@ -43,7 +43,10 @@ class _RmFalso(BaseHTTPRequestHandler):
             "auth": self.headers.get("Authorization"), "corpo": json.loads(corpo) if corpo else None,
             "coligada": self.headers.get("CODCOLIGADA"), "alias": self.headers.get("Alias"),
         })
-        if "/instavel" in self.path:
+        if "/grande" in self.path:  # resposta de ~3 MB: passava do limite antigo (2 MB)
+            status, resp = 200, {"messages": [], "data": [{"CODCOLIGADA": 1, "CODTRIBUTO": f"T{i}", "DESCRICAO": "x" * 280}
+                                                         for i in range(10_000)]}
+        elif "/instavel" in self.path:
             _RmFalso.instavel += 1
             status, resp = (503, {"message": "ocupado"}) if _RmFalso.instavel == 1 else (200, {"data": [{"ok": 1}]})
         elif "/lento" in self.path or (corpo and b'"lento"' in corpo):
@@ -807,3 +810,11 @@ def test_versao_do_conector_e_a_que_o_site_espera():
     # A tela avisa "conector desatualizado" comparando com VERSAO_ATUAL (app/lib/conector.ts).
     ts = (_ARQ.parent.parent.parent / "app" / "lib" / "conector.ts").read_text(encoding="utf-8")
     assert f'export const VERSAO_ATUAL = "{conector.VERSAO}";' in ts
+
+
+def test_resposta_grande_chega_inteira(ambiente):
+    _, base = ambiente
+    _, _, r = _chamar(base, "/rm", {"metodo": "GET", "caminho": "/rmsrestdataserver/rest/FisTributoData/grande",
+                                    "usuario": "mestre", "senha": SENHA})
+    assert r["ok"] and r["truncado"] is False
+    assert len(r["corpo"]["data"]) == 10_000

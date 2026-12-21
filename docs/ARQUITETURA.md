@@ -158,7 +158,7 @@ entrada em `TIPOS`, uma página de 5 linhas e uma linha em `CADASTROS_JSON` (`ap
 |---|---|---|
 | GET | `/tipos` | Os tipos de cadastro e a configuração de cada um |
 | POST | `/{tipo}/enviar` | `{arquivo, registros, classificacoes}` (até 2000 registros): tira auditoria e e-mails; registro igual não duplica |
-| GET | `/{tipo}/listar?q=&classificacao=` | Registros (sem o JSON), contagem por classificação; `classificacao=__sem__` = sem classificação; até 1000 |
+| GET | `/{tipo}/listar?q=&classificacao=&coligada=` | Registros (sem o JSON), contagem por classificação e por coligada; `__sem__` = sem classificação / sem coligada; até 1000 |
 | GET | `/{tipo}/registros?ids=1,2` | O JSON dos registros, na ordem pedida (corpo do envio em massa ou download) |
 | GET | `/{tipo}/{id}` | Resumo + JSON |
 | PATCH | `/{tipo}/{id}` | `{descricao, classificacoes}` |
@@ -239,7 +239,7 @@ repetido. Resposta 2xx com `messages[].type == "error"` conta como falha.
 | Credenciais | Chegam a cada chamada, vão em Basic Auth direto ao RM, nunca gravadas |
 | Log | Só método, caminho, status e tempo — sem usuário, senha ou corpo |
 | TLS | Verifica certificado; só aceita autoassinado com `--aceitar-certificado-autoassinado` (avisa na janela) |
-| Limites | Corpo de entrada 5 MB (upload de planilha pelo site servido: 20 MB), resposta 2 MB, lote 500 registros, 300 consultas em `/rm/varios`, timeout configurável |
+| Limites | Corpo de entrada 5 MB (upload de planilha pelo site servido: 20 MB), resposta 50 MB (2 MB até a 2.2), lote 500 registros, 300 consultas em `/rm/varios`, timeout configurável |
 | RM local | Lê só `HTTPPort` e `DefaultDB` dos `RM.Host*.exe.config` em `C:\totvs\*\RM.Net` (nunca string de conexão) |
 
 ### Pontos de atenção conhecidos

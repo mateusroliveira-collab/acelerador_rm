@@ -81,7 +81,7 @@ export type StatusConector = { versao: string; rm: string; bases: BaseRm[]; rm_l
  * Versão do conector_rm.py publicado com este site (igual a VERSAO em public/conector/conector_rm.py;
  * um teste confere). Conector aberto mais antigo que esta: a tela mostra o aviso para atualizar.
  */
-export const VERSAO_ATUAL = "2.2.0";
+export const VERSAO_ATUAL = "2.3.0";
 
 /** Versão mínima do conector para várias bases e "se já existir: pular/alterar". */
 export const VERSAO_MINIMA = "1.1.0";

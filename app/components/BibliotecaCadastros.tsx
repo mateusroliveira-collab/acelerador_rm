@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { baixarBlob } from "../lib/download";
 import { POR_CHAVE, type ChaveModulo } from "../lib/modulos";
-import { emPartes, lerRegistros, textoEnvelope, type Registro } from "../lib/registros";
+import { emPartes, lerArquivoJson, lerRegistros, textoEnvelope, type Registro } from "../lib/registros";
 import { PostmanRm } from "./PostmanRm";
 import { AreaArquivos, Aviso, BarraProgresso, PaginaFerramenta, Secao, Selo, erroDaApi, estilo } from "./ui";
 
@@ -26,7 +26,7 @@ export type TipoCadastro = {
   sugestoes: string[];
   dataserver_confirmado?: boolean;
   descricao?: string;
-  cabecalhos?: string;
+  coligada?: string;
 };
 
 type Item = {
@@ -40,6 +40,7 @@ type Item = {
   criado_em: string | null;
 };
 type Classificacao = { nome: string; total: number };
+type ContagemColigada = { coligada: number | null; total: number };
 type ResultadoEnvio = {
   arquivo: string;
   adicionados?: { codigo: string }[];
@@ -61,6 +62,8 @@ function somar(arquivo: string, partes: ResultadoEnvio[]): ResultadoEnvio {
 }
 
 const SEM = "__sem__";
+
+const chaveArquivo = (f: File) => `${f.name}|${f.size}|${f.lastModified}`;
 
 function dataCurta(iso: string | null) {
   if (!iso) return "";
@@ -144,6 +147,8 @@ export function BibliotecaCadastros({ tipo: chaveTipo }: { tipo: string }) {
   // Biblioteca
   const [busca, setBusca] = useState("");
   const [classe, setClasse] = useState("");
+  const [coligadaFiltro, setColigadaFiltro] = useState("");
+  const [coligadas, setColigadas] = useState<ContagemColigada[]>([]);
   const [itens, setItens] = useState<Item[]>([]);
   const [classes, setClasses] = useState<Classificacao[]>([]);
   const [semClasse, setSemClasse] = useState(0);
@@ -180,12 +185,15 @@ export function BibliotecaCadastros({ tipo: chaveTipo }: { tipo: string }) {
     const id = ++idBusca.current;
     setCarregando(true);
     try {
-      const r = await fetch(`/api/cadastros/${chaveTipo}/listar?${new URLSearchParams({ q: busca, classificacao: classe })}`);
+      const r = await fetch(
+        `/api/cadastros/${chaveTipo}/listar?${new URLSearchParams({ q: busca, classificacao: classe, coligada: coligadaFiltro })}`,
+      );
       if (!r.ok) throw new Error(await erroDaApi(r, "Não foi possível carregar a biblioteca."));
       const d = await r.json();
       if (id !== idBusca.current) return;
       setItens(d.registros ?? []);
       setClasses(d.classificacoes ?? []);
+      setColigadas(d.coligadas ?? []);
       setSemClasse(d.sem_classificacao ?? 0);
       setTotal(d.total ?? 0);
       setTotalGeral(d.total_geral ?? 0);
@@ -195,7 +203,7 @@ export function BibliotecaCadastros({ tipo: chaveTipo }: { tipo: string }) {
     } finally {
       if (id === idBusca.current) setCarregando(false);
     }
-  }, [chaveTipo, busca, classe]);
+  }, [chaveTipo, busca, classe, coligadaFiltro]);
 
   useEffect(() => {
     const t = setTimeout(carregar, 250);
@@ -243,7 +251,7 @@ export function BibliotecaCadastros({ tipo: chaveTipo }: { tipo: string }) {
 
   async function enviarTodos() {
     const fontes: { nome: string; ler: () => Promise<string> }[] = [
-      ...fila.map((f) => ({ nome: f.name, ler: () => f.text() })),
+      ...fila.map((f) => ({ nome: f.name, ler: () => lerArquivoJson(f) })),
       ...(colado.trim() ? [{ nome: "colado", ler: async () => colado }] : []),
     ];
     if (!fontes.length) return;
@@ -432,11 +440,19 @@ export function BibliotecaCadastros({ tipo: chaveTipo }: { tipo: string }) {
           </div>
           <AreaArquivos
             extensoes={[".json"]}
-            titulo={fila.length ? `${fila.length} arquivo(s) escolhido(s) -- clique para trocar` : "Arraste os arquivos .json aqui ou clique para escolher"}
+            titulo={
+              fila.length
+                ? `${fila.length} arquivo(s) na lista -- arraste ou clique para acrescentar mais`
+                : "Arraste os arquivos .json aqui ou clique para escolher (vários de uma vez)"
+            }
             dica="Um ou vários arquivos de uma vez; os grandes vão em partes"
             desabilitado={!!enviando}
             onArquivos={(aceitos, fora) => {
-              setFila(aceitos);
+              // Soma à lista (escolher de novo não apaga o que já estava); o mesmo arquivo não repete.
+              setFila((atual) => {
+                const vistos = new Set(atual.map(chaveArquivo));
+                return [...atual, ...aceitos.filter((f) => !vistos.has(chaveArquivo(f)) && vistos.add(chaveArquivo(f)))];
+              });
               setRecusados(fora);
               setResultados([]);
             }}
@@ -462,10 +478,27 @@ export function BibliotecaCadastros({ tipo: chaveTipo }: { tipo: string }) {
             <div className="mt-3 flex flex-wrap items-center gap-3">
               <ul className="flex min-w-0 flex-1 flex-wrap gap-1.5 text-xs">
                 {fila.map((f) => (
-                  <li key={f.name + f.size} className="rounded-full border border-line px-2 py-0.5 font-mono text-muted">
+                  <li
+                    key={chaveArquivo(f)}
+                    className="flex items-center gap-1 rounded-full border border-line py-0.5 pl-2 pr-1 font-mono text-muted"
+                  >
                     {f.name}
+                    <button
+                      onClick={() => setFila((atual) => atual.filter((x) => chaveArquivo(x) !== chaveArquivo(f)))}
+                      className="rounded-full px-1 hover:bg-red-100 hover:text-red-700 dark:hover:bg-red-950"
+                      aria-label={`Tirar ${f.name} da lista`}
+                    >
+                      ×
+                    </button>
                   </li>
                 ))}
+                {fila.length > 1 && (
+                  <li>
+                    <button onClick={() => setFila([])} className="px-1 text-muted underline hover:text-ink">
+                      limpar lista
+                    </button>
+                  </li>
+                )}
                 {colado.trim() && <li className="rounded-full border border-line px-2 py-0.5 text-muted">JSON colado</li>}
               </ul>
               <button onClick={enviarTodos} className={estilo.botao}>
@@ -522,6 +555,31 @@ export function BibliotecaCadastros({ tipo: chaveTipo }: { tipo: string }) {
             className={estilo.campo}
             aria-label={`Pesquisar ${plural}`}
           />
+          {(coligadas.length > 1 || coligadaFiltro) && (
+            <div className="mt-3 flex flex-wrap items-center gap-2" role="group" aria-label="Filtrar por coligada">
+              <span className={estilo.rotulo}>Coligada:</span>
+              {[
+                { valor: "", rotulo: "Todas", n: undefined as number | undefined },
+                ...coligadas.map((c) => ({
+                  valor: c.coligada === null ? SEM : String(c.coligada),
+                  rotulo: c.coligada === null ? "Sem coligada" : String(c.coligada),
+                  n: c.total,
+                })),
+              ].map((c) => (
+                <button
+                  key={c.valor || "todas"}
+                  onClick={() => setColigadaFiltro(c.valor)}
+                  aria-pressed={coligadaFiltro === c.valor}
+                  className={`rounded-full border px-3 py-1 text-xs transition ${
+                    coligadaFiltro === c.valor ? "border-brand bg-brand text-white" : "border-line bg-paper text-ink hover:border-brand"
+                  }`}
+                >
+                  {c.rotulo}
+                  {c.n !== undefined && <span className="opacity-70"> ({c.n})</span>}
+                </button>
+              ))}
+            </div>
+          )}
           {(classes.length > 0 || semClasse > 0) && (
             <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Filtrar por classificação">
               {[
@@ -734,7 +792,7 @@ export function BibliotecaCadastros({ tipo: chaveTipo }: { tipo: string }) {
                   lembrarComo={`cadastro-${tipo.chave}`}
                   nomeArquivo={tipo.chave}
                   guardarResposta={{ rotulo: "Guardar na biblioteca", guardar: guardarDoGet }}
-                  cabecalhosPadrao={tipo.cabecalhos ?? ""}
+                  coligadaPadrao={tipo.coligada ?? "1"}
                 />
               </>
             )}

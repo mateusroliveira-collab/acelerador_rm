@@ -145,11 +145,11 @@ def enviar(tipo: str, pedido: Envio, tarefas: BackgroundTasks):
 
 
 @router.get("/{tipo}/listar")
-def listar(tipo: str, tarefas: BackgroundTasks, q: str = "", classificacao: str = ""):
+def listar(tipo: str, tarefas: BackgroundTasks, q: str = "", classificacao: str = "", coligada: str = ""):
     """
     Registros guardados (sem o JSON), com pesquisa por código, nome e descrição (todas as
-    palavras, sem acento) e filtro por classificação. As contagens por classificação
-    respeitam a pesquisa.
+    palavras, sem acento) e filtros por classificação e por coligada (coligada=__sem__ = registro
+    sem CODCOLIGADA). As contagens por classificação e por coligada respeitam a pesquisa.
     """
     t = _tipo(tipo)
     tokens = normalizar(q.strip()[:200]).split()
@@ -167,6 +167,15 @@ def listar(tipo: str, tarefas: BackgroundTasks, q: str = "", classificacao: str 
         return all(tk in alvo for tk in tokens)
 
     pesquisados = [l for l in linhas if casa(l)]
+    coligadas = Counter(l.codcoligada for l in pesquisados)
+    if coligada == "__sem__":
+        pesquisados = [l for l in pesquisados if l.codcoligada is None]
+    elif coligada.strip():
+        try:
+            alvo = int(coligada)
+        except ValueError:
+            raise HTTPException(status_code=400, detail="Coligada inválida (use o número).")
+        pesquisados = [l for l in pesquisados if l.codcoligada == alvo]
     contagem = Counter(c for l in pesquisados for c in cj.ler_classificacoes(l.classificacoes))
     sem = sum(1 for l in pesquisados if not l.classificacoes)
     if classificacao == "__sem__":
@@ -182,6 +191,10 @@ def listar(tipo: str, tarefas: BackgroundTasks, q: str = "", classificacao: str 
         "total_geral": len(linhas),
         "classificacoes": [{"nome": n, "total": c} for n, c in sorted(contagem.items(), key=lambda x: x[0].lower())],
         "sem_classificacao": sem,
+        "coligadas": [
+            {"coligada": c, "total": n}
+            for c, n in sorted(coligadas.items(), key=lambda x: (x[0] is None, x[0] or 0))
+        ],
         "registros": [_resumo(l) for l in filtrados[:LIMITE_LISTA]],
     }
 
