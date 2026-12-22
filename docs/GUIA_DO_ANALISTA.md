@@ -404,7 +404,8 @@ cabeçalhos: a tela avisa para baixar o `conector_rm.py` novo.
 ### Opções de envio (aba "Opções de envio")
 - **Se já existir** (só POST): *pular* (padrão), *alterar* (manda PUT) ou *enviar POST mesmo assim*.
   A tela consulta cada registro pela chave antes.
-- **Enviar só o primeiro (teste)** vem marcado. O que dá certo sai da seleção: o próximo clique manda
+- **Incluir N registros** manda todos os selecionados de uma vez. Para conferir antes, use o botão
+  **Testar com 1** ao lado (manda só o primeiro). O que dá certo sai da seleção: o próximo clique manda
   só o restante.
 - **Não enviar campos vazios (null)** vem marcado (num PUT, `null` apaga o valor no RM). `id` e
   `parent_id` do GET não são enviados (o RM monta a chave pelos campos).
@@ -434,6 +435,7 @@ inexistente na base ou campo obrigatório faltando).
 | "Você não está autorizado a utilizar esta funcionalidade do sistema" | Coligada (filtro ou `CODCOLIGADA`) em que o usuário não tem permissão | Confira o número da coligada; se estiver certo, peça a permissão do perfil nela |
 | "Conector desatualizado" / "não manda cabeçalhos" | O conector aberto na máquina é anterior ao do site (o site atualiza sozinho; o `conector_rm.py` não) | Baixe pelo botão do aviso, salve na mesma pasta, feche a janela preta do conector antigo e abra de novo |
 | Erro no GET de locais de estoque, tributos ou outro DataServer por coligada, que funciona no Postman | Falta o contexto da coligada (o Postman manda o cabeçalho `CODCOLIGADA`) | Aba **Cabeçalhos**: `CODCOLIGADA: 1` (conector 2.2 ou mais) |
+| [0007] Column 'NIVELESTOQUE' não permite valores nulls (ou "campo X é obrigatório") | A base de destino exige um campo que o JSON não traz (ou traz null) — comum entre versões do RM | No resultado do envio, informe o valor em **Preencher nos que não têm** e inclua de novo. Para saber o valor, faça um GET de um registro que já existe nessa base |
 | [0007] Chave duplicada mesmo com "pular" | O campo chave não é o da tabela (a consulta "já existe?" não acha) ou a duplicidade é num índice único / tabela filha | Deixe o campo chave vazio para usar o descoberto pelo `id`, ou clique em **Usar** no aviso abaixo dele |
 | [0007] Falha ao ativar restrições | Já existe, código ligado inexistente na base ou campo obrigatório | Use "se já existir: pular/alterar"; confira contas, fórmulas, coligada |
 

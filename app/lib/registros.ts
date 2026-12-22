@@ -184,6 +184,30 @@ const EXPLICACOES: Record<string, string> = {
     "CODACESSO, conta contábil, fórmula, coligada); (3) faltou um campo obrigatório.",
 };
 
+/** "Column 'NIVELESTOQUE' não permite valores nulls" / "Cannot insert the value NULL into column 'X'" */
+const REGEX_NULO = /column\s+'(\w+)'\s+(?:não\s+permite|does\s+not\s+allow)|null\s+into\s+column\s+'(\w+)'/i;
+
+/** Campos que o RM disse faltar ("é obrigatório" ou "não permite null") numa resposta ou erro. */
+export function camposQueFaltaram(resposta: unknown): string[] {
+  const texto = typeof resposta === "string" ? resposta : JSON.stringify(resposta ?? "");
+  const achados = new Set<string>();
+  const re = new RegExp(`${REGEX_NULO.source}|campo\\s+(\\w+)\\s+é\\s+obrigat`, "gi");
+  for (const m of texto.matchAll(re)) {
+    const campo = m[1] ?? m[2] ?? m[3];
+    if (campo) achados.add(campo.toUpperCase());
+  }
+  return [...achados];
+}
+
+/** Preenche `campo` só nos registros em que ele falta (ausente, null ou vazio). */
+export function preencherOndeFalta(registros: Registro[], campo: string, texto: string, so?: Set<number>): Registro[] {
+  return registros.map((r, i) => {
+    if (so && !so.has(i)) return r;
+    const atual = r[campo];
+    return atual === undefined || atual === null || String(atual).trim() === "" ? definirCampo(r, campo, texto) : r;
+  });
+}
+
 /** Texto curto do que o RM respondeu, com a explicação dos códigos conhecidos. */
 export function mensagemDoRm(resposta: unknown): string {
   if (typeof resposta === "string") return resposta.slice(0, 400);
@@ -194,11 +218,12 @@ export function mensagemDoRm(resposta: unknown): string {
     .map((m) => {
       const texto = m.detail ?? m.message ?? "";
       // "O Campo SENHA é obrigatório!": o RM já disse o motivo -- a dica vai direto ao ponto.
-      const obrigatorio = /campo\s+(\w+)\s+é\s+obrigat/i.exec(texto);
-      const explicacao = obrigatorio
-        ? obrigatorio[1].toUpperCase() === "SENHA"
+      const nulo = REGEX_NULO.exec(texto);
+      const faltou = /campo\s+(\w+)\s+é\s+obrigat/i.exec(texto)?.[1] ?? nulo?.[1] ?? nulo?.[2];
+      const explicacao = faltou
+        ? faltou.toUpperCase() === "SENHA"
           ? "Informe a \"Senha inicial para usuários novos\" em Opções de envio (ou preencha SENHA no JSON)."
-          : `Preencha o campo ${obrigatorio[1]} no JSON.`
+          : `Esta base exige ${faltou} e o registro veio sem ele (ou null): preencha no JSON (no resultado do envio há um atalho para preencher em todos).`
         : m.code
           ? EXPLICACOES[m.code]
           : undefined;

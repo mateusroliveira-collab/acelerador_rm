@@ -21,6 +21,7 @@ import {
   Registro,
   chaveDoRegistro,
   chaveNaUrl,
+  camposQueFaltaram,
   chaveNaoBateComId,
   daColigada,
   descobrirCampoChave,
@@ -30,6 +31,7 @@ import {
   lerRegistros,
   limparParaEnvio,
   mensagemDoRm,
+  preencherOndeFalta,
   textoEnvelope,
   trocarColigada,
 } from "../lib/registros";
@@ -269,7 +271,6 @@ export function PostmanRm({
   const [manterId, setManterId] = useState(false);
   const [senhaInicial, setSenhaInicial] = useState(""); // só na memória desta aba
   const [pararNoErro, setPararNoErro] = useState(false);
-  const [soPrimeiro, setSoPrimeiro] = useState(true);
   const [trazerCompleto, setTrazerCompleto] = useState(false);
   const [coligadaNova, setColigadaNova] = useState("");
   const [tambemContas, setTambemContas] = useState(true);
@@ -284,6 +285,8 @@ export function PostmanRm({
   const [arrastando, setArrastando] = useState(false);
   const [guardando, setGuardando] = useState(false);
   const [guardado, setGuardado] = useState<{ ok: boolean; texto: string } | null>(null);
+  const [valoresFaltando, setValoresFaltando] = useState<Record<string, string>>({});
+  const [preenchido, setPreenchido] = useState<string | null>(null);
   const arquivoRef = useRef<HTMLInputElement>(null);
   const cancelarRef = useRef(false);
   const [parando, setParando] = useState(false);
@@ -334,7 +337,6 @@ export function PostmanRm({
     setAba("corpo");
     setLote(null);
     setResposta(null);
-    setSoPrimeiro(true);
   }, [registrosIniciais, metodoInicial]);
 
   useEffect(() => {
@@ -393,7 +395,7 @@ export function PostmanRm({
   const base = metodo === "GET" ? baseConsulta : baseEnvio;
   const enderecoBase = status?.bases.find((b) => b.nome === base)?.rm ?? status?.rm ?? "";
   const alvos = registros.map((r, i) => ({ r, i })).filter(({ i }) => selecionados.has(i));
-  const enviar = soPrimeiro ? alvos.slice(0, 1) : alvos;
+  const enviar = alvos;
   const opcoesLimpeza = { removerNulos, manterId, camposNaoEnviar };
   const ocupado = progresso !== null;
 
@@ -626,16 +628,17 @@ export function PostmanRm({
     setErro(`Algo responde na porta ${portaViva}, mas não aceitou este site (provável conector antigo). ${reabrir}`);
   }
 
-  async function executar() {
+  async function executar(soUm = false) {
     setErro(null);
     setResposta(null);
     setGuardado(null);
     setLote(null);
+    setPreenchido(null);
     cancelarRef.current = false;
     setParando(false);
     if (metodo === "GET") return consultar();
     if (metodo === "DELETE") return excluir();
-    return enviarLote();
+    return enviarLote(soUm);
   }
 
   async function consultar() {
@@ -741,7 +744,32 @@ export function PostmanRm({
     (it) => !it.ok && /0007|chave duplicada/i.test(`${it.erro ?? ""} ${JSON.stringify(it.resposta ?? "")}`)
   ).length;
 
-  async function enviarLote() {
+  // Campos que o RM disse faltar (ex.: NIVELESTOQUE não permite null), com quantos registros.
+  const faltando = useMemo(() => {
+    const conta = new Map<string, number>();
+    for (const it of lote?.itens ?? []) {
+      if (it.ok) continue;
+      for (const c of camposQueFaltaram(`${it.erro ?? ""} ${JSON.stringify(it.resposta ?? "")}`)) {
+        if (campoSenha && c === campoSenha.toUpperCase()) continue; // a senha tem o campo próprio
+        conta.set(c, (conta.get(c) ?? 0) + 1);
+      }
+    }
+    return [...conta.entries()];
+  }, [lote, campoSenha]);
+
+  function preencherFaltando(campoFalta: string) {
+    const valor = valoresFaltando[campoFalta] ?? "";
+    if (!valor.trim()) return;
+    // O RM devolve o nome em maiúsculas; usa a grafia que o JSON já tiver, se tiver.
+    const nome = registros.flatMap((r) => Object.keys(r)).find((k) => k.toUpperCase() === campoFalta) ?? campoFalta;
+    const antes = registros.filter((r, i) => selecionados.has(i) && (r[nome] === undefined || r[nome] === null || String(r[nome]).trim() === "")).length;
+    setCorpo(textoEnvelope(preencherOndeFalta(registros, nome, valor, selecionados)));
+    setPreenchido(`${nome} = ${valor} em ${antes} registro(s) selecionado(s) que não tinham. Clique em incluir de novo.`);
+  }
+
+  /** soUm: "Testar com 1" -- manda só o primeiro selecionado. */
+  async function enviarLote(soUm = false) {
+    const enviar = soUm ? alvos.slice(0, 1) : alvos;
     if (leitura.erro) return setErro(leitura.erro);
     if (enviar.length === 0) return setErro("Nenhum registro selecionado no corpo.");
     if (campoSenha && metodo === "POST") {
@@ -817,7 +845,6 @@ export function PostmanRm({
     // O que deu certo sai da seleção: o próximo clique manda só o resto.
     const certos = new Set(itens.filter((x) => x.ok).map((x) => x.indice - 1));
     setSelecionados((s) => new Set([...s].filter((i) => !certos.has(i))));
-    if (soPrimeiro && certos.size > 0) setSoPrimeiro(false);
   }
 
   /** Junta ao corpo os registros de vários arquivos .json (escolhidos ou arrastados). */
@@ -1278,13 +1305,25 @@ export function PostmanRm({
               {parando ? "Parando..." : "Parar"}
             </button>
           ) : (
-            <button
-              onClick={executar}
-              disabled={!podeExecutar}
-              className={metodo === "DELETE" ? estilo.botaoPerigo : estilo.botao}
-            >
-              {textoBotao}
-            </button>
+            <>
+              <button
+                onClick={() => executar()}
+                disabled={!podeExecutar}
+                className={metodo === "DELETE" ? estilo.botaoPerigo : estilo.botao}
+              >
+                {textoBotao}
+              </button>
+              {(metodo === "POST" || metodo === "PUT") && alvos.length > 1 && (
+                <button
+                  onClick={() => executar(true)}
+                  disabled={!podeExecutar}
+                  className={botaoSec}
+                  title="Manda só o primeiro selecionado, para conferir antes de mandar todos"
+                >
+                  Testar com 1
+                </button>
+              )}
+            </>
           )}
         </div>
         <div className="mt-1 flex flex-wrap gap-3 text-xs text-muted">
@@ -1598,10 +1637,6 @@ export function PostmanRm({
               </select>
             </label>
             <label className="flex items-center gap-2">
-              <input type="checkbox" checked={soPrimeiro} onChange={(e) => setSoPrimeiro(e.target.checked)} />
-              Enviar só o primeiro selecionado (teste)
-            </label>
-            <label className="flex items-center gap-2">
               <input type="checkbox" checked={pararNoErro} onChange={(e) => setPararNoErro(e.target.checked)} />
               Parar no primeiro erro (envia um por vez)
             </label>
@@ -1780,6 +1815,40 @@ export function PostmanRm({
                         "o campo chave não é o da tabela (confira o \"id\" que o GET devolve) ou a duplicidade é num " +
                         "índice único (outro campo, ou um item das tabelas filhas, já existe nesta base)."
                       : "Informe o campo chave para o site conferir antes se o registro já existe."}
+                </Aviso>
+              )}
+              {faltando.length > 0 && (
+                <Aviso tipo="atencao" className="mt-2">
+                  <p>
+                    Esta base exige campo(s) que os registros não trazem (ou trazem null). Preencha um valor e ele entra só
+                    nos registros selecionados que não têm o campo:
+                  </p>
+                  <div className="mt-2 grid gap-2">
+                    {faltando.map(([c, n]) => (
+                      <div key={c} className="flex flex-wrap items-center gap-2">
+                        <span className="font-mono">{c}</span>
+                        <span className="text-muted">({n} com erro)</span>
+                        <input
+                          value={valoresFaltando[c] ?? ""}
+                          onChange={(e) => setValoresFaltando((v) => ({ ...v, [c]: e.target.value }))}
+                          placeholder="valor"
+                          className={`${campo} w-32 py-1 font-mono text-xs`}
+                        />
+                        <button
+                          type="button"
+                          onClick={() => preencherFaltando(c)}
+                          disabled={!(valoresFaltando[c] ?? "").trim()}
+                          className={botaoSec}
+                        >
+                          Preencher nos que não têm
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                  <p className="mt-2 text-muted">
+                    Não sabe o valor? Faça um GET de um registro que já existe nesta base e veja o que ela usa no campo.
+                  </p>
+                  {preenchido && <p className="mt-1">{preenchido}</p>}
                 </Aviso>
               )}
               {!lote.interrompido && selecionados.size > 0 && lote.sucesso > 0 && (
