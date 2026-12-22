@@ -21,9 +21,11 @@ import {
   Registro,
   chaveDoRegistro,
   chaveNaUrl,
+  camposComValorInvalido,
   camposQueFaltaram,
   chaveNaoBateComId,
   daColigada,
+  definirCampo,
   descobrirCampoChave,
   descricaoDoRegistro,
   extrairRegistros,
@@ -32,8 +34,10 @@ import {
   limparParaEnvio,
   mensagemDoRm,
   preencherOndeFalta,
+  repetidosPelaChave,
   textoEnvelope,
   trocarColigada,
+  valoresDoCampo,
 } from "../lib/registros";
 import { AjustesCorpo } from "./AjustesCorpo";
 import { Aviso, BarraProgresso, Secao, Selo, estilo } from "./ui";
@@ -287,6 +291,8 @@ export function PostmanRm({
   const [guardado, setGuardado] = useState<{ ok: boolean; texto: string } | null>(null);
   const [valoresFaltando, setValoresFaltando] = useState<Record<string, string>>({});
   const [preenchido, setPreenchido] = useState<string | null>(null);
+  // Valores que a base de destino já usa num campo (para escolher um válido).
+  const [valoresBase, setValoresBase] = useState<Record<string, { valor: string; total: number }[] | string>>({});
   const arquivoRef = useRef<HTMLInputElement>(null);
   const cancelarRef = useRef(false);
   const [parando, setParando] = useState(false);
@@ -356,6 +362,10 @@ export function PostmanRm({
   // Campo chave vazio: descobre pelo "id" que o GET do RM devolve (ex.: 1$_$ICMS -> CODCOLIGADA,CODTRIBUTO).
   const chaveDescoberta = useMemo(() => descobrirCampoChave(registros), [registros]);
   const campoChaveEnvio = campoChave.trim() || chaveDescoberta;
+  const repetidos = useMemo(
+    () => (campoChaveEnvio ? repetidosPelaChave(registros, campoChaveEnvio, [...selecionados].sort((a, b) => a - b)) : []),
+    [registros, campoChaveEnvio, selecionados]
+  );
   const chaveErrada = useMemo(
     () => (campoChave.trim() ? chaveNaoBateComId(registros, campoChave) : { total: 0 }),
     [registros, campoChave]
@@ -634,6 +644,7 @@ export function PostmanRm({
     setGuardado(null);
     setLote(null);
     setPreenchido(null);
+    setValoresBase({});
     cancelarRef.current = false;
     setParando(false);
     if (metodo === "GET") return consultar();
@@ -741,30 +752,80 @@ export function PostmanRm({
   }
 
   const duplicados = (lote?.itens ?? []).filter(
-    (it) => !it.ok && /0007|chave duplicada/i.test(`${it.erro ?? ""} ${JSON.stringify(it.resposta ?? "")}`)
+    (it) => !it.ok && /chave duplicada|duplicate key|violation of primary key/i.test(`${it.erro ?? ""} ${JSON.stringify(it.resposta ?? "")}`)
   ).length;
 
-  // Campos que o RM disse faltar (ex.: NIVELESTOQUE não permite null), com quantos registros.
+  // Campos que o RM disse faltar (ex.: NIVELESTOQUE não permite null) ou com valor inválido, com quantos registros.
   const faltando = useMemo(() => {
-    const conta = new Map<string, number>();
+    const conhecidos = [...new Set(registros.flatMap((r) => Object.keys(r)))];
+    const conta = new Map<string, { n: number; modo: "faltou" | "invalido" }>();
     for (const it of lote?.itens ?? []) {
       if (it.ok) continue;
-      for (const c of camposQueFaltaram(`${it.erro ?? ""} ${JSON.stringify(it.resposta ?? "")}`)) {
+      const texto = `${it.erro ?? ""} ${JSON.stringify(it.resposta ?? "")}`;
+      const achados: [string, "faltou" | "invalido"][] = [
+        ...camposQueFaltaram(texto).map((c) => [c, "faltou"] as [string, "faltou"]),
+        ...camposComValorInvalido(texto, conhecidos).map((c) => [c.toUpperCase(), "invalido"] as [string, "invalido"]),
+      ];
+      for (const [c, modo] of achados) {
         if (campoSenha && c === campoSenha.toUpperCase()) continue; // a senha tem o campo próprio
-        conta.set(c, (conta.get(c) ?? 0) + 1);
+        const atual = conta.get(c);
+        conta.set(c, { n: (atual?.n ?? 0) + 1, modo: atual?.modo === "invalido" ? "invalido" : modo });
       }
     }
-    return [...conta.entries()];
-  }, [lote, campoSenha]);
+    return [...conta.entries()].map(([c, v]) => ({ campo: c, ...v }));
+  }, [lote, campoSenha, registros]);
 
-  function preencherFaltando(campoFalta: string) {
+  /** O RM devolve o nome em maiúsculas; usa a grafia que o JSON já tiver, se tiver. */
+  function nomeNoJson(campoRm: string) {
+    return registros.flatMap((r) => Object.keys(r)).find((k) => k.toUpperCase() === campoRm) ?? campoRm;
+  }
+
+  function preencherFaltando(campoFalta: string, modo: "faltou" | "invalido") {
     const valor = valoresFaltando[campoFalta] ?? "";
     if (!valor.trim()) return;
-    // O RM devolve o nome em maiúsculas; usa a grafia que o JSON já tiver, se tiver.
-    const nome = registros.flatMap((r) => Object.keys(r)).find((k) => k.toUpperCase() === campoFalta) ?? campoFalta;
+    const nome = nomeNoJson(campoFalta);
+    if (modo === "invalido") {
+      // Valor recusado: troca em todos os selecionados.
+      setCorpo(textoEnvelope(registros.map((r, i) => (selecionados.has(i) ? definirCampo(r, nome, valor) : r))));
+      setPreenchido(`${nome} = ${valor} nos ${selecionados.size} registro(s) selecionado(s). Clique em incluir de novo.`);
+      return;
+    }
     const antes = registros.filter((r, i) => selecionados.has(i) && (r[nome] === undefined || r[nome] === null || String(r[nome]).trim() === "")).length;
     setCorpo(textoEnvelope(preencherOndeFalta(registros, nome, valor, selecionados)));
     setPreenchido(`${nome} = ${valor} em ${antes} registro(s) selecionado(s) que não tinham. Clique em incluir de novo.`);
+  }
+
+  /** GET na base de destino: que valores ela usa nesse campo? */
+  async function verValoresDaBase(campoRm: string) {
+    const nome = nomeNoJson(campoRm);
+    setValoresBase((v) => ({ ...v, [campoRm]: "Consultando a base..." }));
+    try {
+      const dados: RespostaRm = await chamarConector("/rm", { metodo: "GET", caminho: raiz });
+      if (!dados.ok) throw new Error(mensagemDoRm(dados.corpo) || `O RM respondeu HTTP ${dados.status}.`);
+      let lista = extrairRegistros(dados.corpo).filter((r) => daColigada(r, coligada));
+      let valores = valoresDoCampo(lista, nome);
+      if (!valores.length && lista.length) {
+        // A lista pode não trazer o campo: busca alguns registros completos pela chave.
+        const chaves = lista.map((r) => chaveDoRegistro(r, campoChaveEnvio)).filter(Boolean).slice(0, 5);
+        const completos: Registro[] = [];
+        for (const k of chaves) {
+          const um: RespostaRm = await chamarConector("/rm", { metodo: "GET", caminho: `${raiz}/${chaveNaUrl(k)}` });
+          if (um.ok) completos.push(...extrairRegistros(um.corpo));
+        }
+        lista = completos;
+        valores = valoresDoCampo(lista, nome);
+      }
+      setValoresBase((v) => ({
+        ...v,
+        [campoRm]: valores.length
+          ? valores
+          : lista.length
+            ? `Os registros desta base não trazem ${nome} preenchido.`
+            : `Esta base ainda não tem nenhum registro${coligada.trim() ? ` na coligada ${coligada.trim()}` : ""} para comparar: cadastre um pelo RM e veja o valor.`,
+      }));
+    } catch (e) {
+      setValoresBase((v) => ({ ...v, [campoRm]: e instanceof Error ? e.message : "Não consegui consultar a base." }));
+    }
   }
 
   /** soUm: "Testar com 1" -- manda só o primeiro selecionado. */
@@ -1546,6 +1607,22 @@ export function PostmanRm({
               </div>
             )}
 
+            {registros.length > 0 && repetidos.length > 0 && (
+                <Aviso tipo="atencao" className="mt-3">
+                  {repetidos.length} registro(s) selecionado(s) repetem a chave de outro ({campoChaveEnvio}) -- o mesmo
+                  registro iria duas vezes e a segunda volta erro.{" "}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const fora = new Set(repetidos);
+                      setCorpo(textoEnvelope(registros.filter((_, i) => !fora.has(i))));
+                    }}
+                    className="underline"
+                  >
+                    Tirar os repetidos (fica o primeiro de cada chave)
+                  </button>
+                </Aviso>
+            )}
             {registros.length > 0 && (
               <AjustesCorpo
                 registros={registros}
@@ -1820,35 +1897,59 @@ export function PostmanRm({
               {faltando.length > 0 && (
                 <Aviso tipo="atencao" className="mt-2">
                   <p>
-                    Esta base exige campo(s) que os registros não trazem (ou trazem null). Preencha um valor e ele entra só
-                    nos registros selecionados que não têm o campo:
+                    Esta base exige campo(s) que os registros não trazem, ou recusou o valor que veio. Informe um valor
+                    aceito por ela; ele entra nos registros selecionados:
                   </p>
-                  <div className="mt-2 grid gap-2">
-                    {faltando.map(([c, n]) => (
-                      <div key={c} className="flex flex-wrap items-center gap-2">
-                        <span className="font-mono">{c}</span>
-                        <span className="text-muted">({n} com erro)</span>
-                        <input
-                          value={valoresFaltando[c] ?? ""}
-                          onChange={(e) => setValoresFaltando((v) => ({ ...v, [c]: e.target.value }))}
-                          placeholder="valor"
-                          className={`${campo} w-32 py-1 font-mono text-xs`}
-                        />
-                        <button
-                          type="button"
-                          onClick={() => preencherFaltando(c)}
-                          disabled={!(valoresFaltando[c] ?? "").trim()}
-                          className={botaoSec}
-                        >
-                          Preencher nos que não têm
-                        </button>
-                      </div>
-                    ))}
+                  <div className="mt-2 grid gap-3">
+                    {faltando.map(({ campo: c, n, modo }) => {
+                      const vb = valoresBase[c];
+                      return (
+                        <div key={c} className="grid gap-1">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="font-mono">{c}</span>
+                            <span className="text-muted">
+                              ({n} com erro: {modo === "invalido" ? "valor inválido" : "faltou o campo"})
+                            </span>
+                            <input
+                              value={valoresFaltando[c] ?? ""}
+                              onChange={(e) => setValoresFaltando((v) => ({ ...v, [c]: e.target.value }))}
+                              placeholder="valor"
+                              className={`${campo} w-32 py-1 font-mono text-xs`}
+                            />
+                            <button
+                              type="button"
+                              onClick={() => preencherFaltando(c, modo)}
+                              disabled={!(valoresFaltando[c] ?? "").trim()}
+                              className={botaoSec}
+                            >
+                              {modo === "invalido" ? "Trocar nos selecionados" : "Preencher nos que não têm"}
+                            </button>
+                            <button type="button" onClick={() => verValoresDaBase(c)} disabled={ocupado} className={botaoSec}>
+                              Ver valores desta base
+                            </button>
+                          </div>
+                          {typeof vb === "string" && <p className="text-muted">{vb}</p>}
+                          {Array.isArray(vb) && (
+                            <div className="flex flex-wrap items-center gap-1">
+                              <span className="text-muted">Usados em {base || "nesta base"}:</span>
+                              {vb.slice(0, 12).map(({ valor, total }) => (
+                                <button
+                                  key={valor}
+                                  type="button"
+                                  onClick={() => setValoresFaltando((v) => ({ ...v, [c]: valor }))}
+                                  className="rounded border border-line bg-paper px-2 py-0.5 font-mono hover:border-brand"
+                                  title={`${total} registro(s) com esse valor`}
+                                >
+                                  {valor} <span className="text-muted">×{total}</span>
+                                </button>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
                   </div>
-                  <p className="mt-2 text-muted">
-                    Não sabe o valor? Faça um GET de um registro que já existe nesta base e veja o que ela usa no campo.
-                  </p>
-                  {preenchido && <p className="mt-1">{preenchido}</p>}
+                  {preenchido && <p className="mt-2">{preenchido}</p>}
                 </Aviso>
               )}
               {!lote.interrompido && selecionados.size > 0 && lote.sucesso > 0 && (

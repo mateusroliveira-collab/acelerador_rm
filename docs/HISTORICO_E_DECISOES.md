@@ -114,7 +114,8 @@ que ainda falta validar. Atualizado em 09/12/2026. Os hashes entre parênteses s
 | **Filtro de coligada** em todas as telas da API (cabeçalho `CODCOLIGADA` + resultado do GET só com a coligada + seleção no corpo) e na lista das bibliotecas | `8cc595a` |
 | **Correções de envio de arquivos**: a lista da biblioteca soma em vez de trocar a cada escolha; arquivos em UTF-16 (PowerShell) são lidos; **conector 2.3** devolve respostas de até 50 MB (antes 2 MB, e a consulta grande chegava cortada, sem registros) | `8cc595a` |
 | **"Chave duplicada" nos tributos**: com o campo chave vazio o conector não usava o `id` do GET (e o `id` sai do corpo), então a consulta "já existe?" não rodava. Agora a tela descobre os campos chave pelo `id` (`1$_$ICMS` → `CODCOLIGADA,CODTRIBUTO`), avisa quando o campo digitado não bate com ele e explica o 0007 no resultado | `e2f2cc0` |
-| **Campo obrigatório que falta na base de destino** (ex.: `NIVELESTOQUE` nos locais de estoque): a tela lê o 0007 "não permite null" e oferece preencher o valor só nos registros que não têm. **Um clique inclui todos**: o "enviar só o primeiro" deixou de vir marcado e virou o botão *Testar com 1* | (este commit) |
+| **Campo obrigatório que falta na base de destino** (ex.: `NIVELESTOQUE` nos locais de estoque): a tela lê o 0007 "não permite null" e oferece preencher o valor só nos registros que não têm. **Um clique inclui todos**: o "enviar só o primeiro" deixou de vir marcado e virou o botão *Testar com 1* | `37c983b` |
+| **Valor inválido na base de destino** ("Valor inválido para o campo Nível de Estoque"): a tela acha a coluna pelo rótulo, busca na base os valores que ela já usa (**Ver valores desta base**) e troca nos selecionados. Aviso de **chave repetida no corpo**, com botão para tirar. O aviso de "Chave duplicada" só aparece com chave duplicada de fato (antes, qualquer 0007) | (este commit) |
 
 ## 2. Decisões
 

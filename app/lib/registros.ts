@@ -199,6 +199,60 @@ export function camposQueFaltaram(resposta: unknown): string[] {
   return [...achados];
 }
 
+function semAcento(texto: string) {
+  return texto.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+}
+
+/**
+ * "Valor inválido para o campo Nível de Estoque": o RM diz o rótulo, não a coluna. Acha a coluna
+ * entre `campos` pelo rótulo sem acento, espaço e "de/da/do" (Nível de Estoque -> NIVELESTOQUE).
+ */
+export function camposComValorInvalido(resposta: unknown, campos: string[]): string[] {
+  const texto = typeof resposta === "string" ? resposta : JSON.stringify(resposta ?? "");
+  const achados = new Set<string>();
+  for (const m of texto.matchAll(/valor\s+inv[aá]lido\s+para\s+o\s+campo\s+([A-Za-zÀ-ÿ0-9_ ]+)/gi)) {
+    const palavras = semAcento(m[1]).trim().split(/\s+/);
+    // O rótulo pode vir seguido de outro texto ("Nível de Estoque O RM recusou..."): tenta do mais longo ao mais curto.
+    for (let n = Math.min(palavras.length, 6); n >= 1; n--) {
+      const alvo = palavras
+        .slice(0, n)
+        .filter((w) => !["de", "da", "do", "das", "dos", "e"].includes(w.toLowerCase()))
+        .join("")
+        .toUpperCase();
+      const campo = alvo && campos.find((c) => c.toUpperCase() === alvo);
+      if (campo) {
+        achados.add(campo);
+        break;
+      }
+    }
+  }
+  return [...achados];
+}
+
+/** Valores que um campo tem nos registros, do mais usado ao menos (para escolher um válido). */
+export function valoresDoCampo(registros: Registro[], campo: string): { valor: string; total: number }[] {
+  const conta = new Map<string, number>();
+  for (const r of registros) {
+    const v = r[campo];
+    if (v === undefined || v === null || String(v).trim() === "" || typeof v === "object") continue;
+    conta.set(String(v), (conta.get(String(v)) ?? 0) + 1);
+  }
+  return [...conta.entries()].map(([valor, total]) => ({ valor, total })).sort((a, b) => b.total - a.total);
+}
+
+/** Índices (entre `indices`) cujo registro repete a chave de um anterior. */
+export function repetidosPelaChave(registros: Registro[], campoChave: string, indices: number[]): number[] {
+  const vistos = new Set<string>();
+  const repetidos: number[] = [];
+  for (const i of indices) {
+    const k = chaveDoRegistro(registros[i] ?? {}, campoChave);
+    if (!k) continue;
+    if (vistos.has(k)) repetidos.push(i);
+    else vistos.add(k);
+  }
+  return repetidos;
+}
+
 /** Preenche `campo` só nos registros em que ele falta (ausente, null ou vazio). */
 export function preencherOndeFalta(registros: Registro[], campo: string, texto: string, so?: Set<number>): Registro[] {
   return registros.map((r, i) => {
@@ -224,7 +278,9 @@ export function mensagemDoRm(resposta: unknown): string {
         ? faltou.toUpperCase() === "SENHA"
           ? "Informe a \"Senha inicial para usuários novos\" em Opções de envio (ou preencha SENHA no JSON)."
           : `Esta base exige ${faltou} e o registro veio sem ele (ou null): preencha no JSON (no resultado do envio há um atalho para preencher em todos).`
-        : m.code
+        : /valor\s+inv[aá]lido\s+para\s+o\s+campo/i.test(texto)
+          ? "Esta base não aceita o valor desse campo: veja o que ela usa num registro que já existe nela (no resultado do envio, \"Ver valores desta base\")."
+          : m.code
           ? EXPLICACOES[m.code]
           : undefined;
       return [m.code ? `[${m.code}] ${texto}` : texto, explicacao].filter(Boolean).join(" ");
