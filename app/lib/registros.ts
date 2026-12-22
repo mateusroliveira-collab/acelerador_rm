@@ -491,3 +491,35 @@ export function chaveNaoBateComId(registros: Registro[], campoChave: string): { 
   }
   return { total, exemplo };
 }
+
+const NUMERO_EM_TEXTO = /^-?\d+(\.\d+)?$/;
+
+/**
+ * Campos que vêm como número em uns registros e como número em texto em outros
+ * (ex.: "NIVELESTOQUE": 1 e "NIVELESTOQUE": "1"): o RM pode não converter o texto e
+ * tratar como null. Devolve o campo e quantos registros têm o valor em texto.
+ */
+export function camposComTipoMisto(registros: Registro[]): { campo: string; emTexto: number; emNumero: number }[] {
+  const conta = new Map<string, { emTexto: number; emNumero: number }>();
+  for (const r of registros) {
+    for (const [k, v] of Object.entries(r)) {
+      if (k === "id" || k === "parent_id") continue;
+      const c = conta.get(k) ?? { emTexto: 0, emNumero: 0 };
+      if (typeof v === "number") c.emNumero++;
+      else if (typeof v === "string" && NUMERO_EM_TEXTO.test(v.trim())) c.emTexto++;
+      else continue;
+      conta.set(k, c);
+    }
+  }
+  return [...conta.entries()]
+    .filter(([, c]) => c.emTexto > 0 && c.emNumero > 0)
+    .map(([campo, c]) => ({ campo, ...c }));
+}
+
+/** Troca o número em texto ("1") por número (1) no campo, em todos os registros. */
+export function converterParaNumero(registros: Registro[], campo: string): Registro[] {
+  return registros.map((r) => {
+    const v = r[campo];
+    return typeof v === "string" && NUMERO_EM_TEXTO.test(v.trim()) ? { ...r, [campo]: Number(v.trim()) } : r;
+  });
+}

@@ -21,9 +21,11 @@ import {
   Registro,
   chaveDoRegistro,
   chaveNaUrl,
+  camposComTipoMisto,
   camposComValorInvalido,
   camposQueFaltaram,
   chaveNaoBateComId,
+  converterParaNumero,
   daColigada,
   definirCampo,
   descobrirCampoChave,
@@ -362,6 +364,7 @@ export function PostmanRm({
   // Campo chave vazio: descobre pelo "id" que o GET do RM devolve (ex.: 1$_$ICMS -> CODCOLIGADA,CODTRIBUTO).
   const chaveDescoberta = useMemo(() => descobrirCampoChave(registros), [registros]);
   const campoChaveEnvio = campoChave.trim() || chaveDescoberta;
+  const tiposMistos = useMemo(() => camposComTipoMisto(registros), [registros]);
   const repetidos = useMemo(
     () => (campoChaveEnvio ? repetidosPelaChave(registros, campoChaveEnvio, [...selecionados].sort((a, b) => a - b)) : []),
     [registros, campoChaveEnvio, selecionados]
@@ -1607,6 +1610,24 @@ export function PostmanRm({
               </div>
             )}
 
+            {tiposMistos.length > 0 && (
+              <Aviso tipo="atencao" className="mt-3">
+                {tiposMistos.map(({ campo: c, emTexto, emNumero }) => (
+                  <p key={c}>
+                    <span className="font-mono">{c}</span> vem como texto (ex.: &quot;1&quot;) em {emTexto} registro(s) e como
+                    número em {emNumero}: o RM pode não entender o texto e tratar como vazio (&quot;não permite valores
+                    nulls&quot;).{" "}
+                    <button
+                      type="button"
+                      onClick={() => setCorpo(textoEnvelope(converterParaNumero(registros, c)))}
+                      className="underline"
+                    >
+                      Converter para número
+                    </button>
+                  </p>
+                ))}
+              </Aviso>
+            )}
             {registros.length > 0 && repetidos.length > 0 && (
                 <Aviso tipo="atencao" className="mt-3">
                   {repetidos.length} registro(s) selecionado(s) repetem a chave de outro ({campoChaveEnvio}) -- o mesmo
