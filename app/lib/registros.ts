@@ -262,6 +262,28 @@ export function preencherOndeFalta(registros: Registro[], campo: string, texto: 
   });
 }
 
+/** Todos os textos de uma resposta (em qualquer campo ou nível), um por linha. */
+function textosDe(valor: unknown, saida: string[] = []): string[] {
+  if (typeof valor === "string") saida.push(valor);
+  else if (Array.isArray(valor)) valor.forEach((v) => textosDe(v, saida));
+  else if (ehObjeto(valor)) Object.values(valor).forEach((v) => textosDe(v, saida));
+  return saida;
+}
+
+/**
+ * Violação de chave estrangeira: o SQL Server diz a restrição e a tabela ligada
+ * ('...FOREIGN KEY constraint "FKTLOC_GFILIAL"... table "dbo.GFILIAL", column 'CODFILIAL'),
+ * em inglês ou português. O RM às vezes repassa isso num campo da resposta.
+ */
+export function ligacaoQueFaltou(resposta: unknown): { restricao?: string; tabela?: string; coluna?: string } | null {
+  const texto = textosDe(resposta).join("\n");
+  const m =
+    /FOREIGN\s+KEY(?:\s+constraint)?\s+"([^"]+)"[\s\S]*?(?:table|tabela)\s+"([^"]+)"(?:,\s*(?:column|coluna)\s+'([^']+)')?/i.exec(texto);
+  if (m) return { restricao: m[1], tabela: m[2].replace(/^dbo\./i, ""), coluna: m[3] };
+  const nome = /\b(FK[A-Z0-9_]+)\b/i.exec(texto);
+  return nome ? { restricao: nome[1] } : null;
+}
+
 /** Texto curto do que o RM respondeu, com a explicação dos códigos conhecidos. */
 export function mensagemDoRm(resposta: unknown): string {
   if (typeof resposta === "string") return resposta.slice(0, 400);
@@ -286,7 +308,11 @@ export function mensagemDoRm(resposta: unknown): string {
       return [m.code ? `[${m.code}] ${texto}` : texto, explicacao].filter(Boolean).join(" ");
     })
     .filter(Boolean);
-  if (partes.length) return partes.join(" | ").slice(0, 900);
+  const fk = ligacaoQueFaltou(resposta);
+  const textoFk = fk
+    ? `Ligação que falhou: ${fk.tabela ? `não existe o registro ligado em ${fk.tabela}${fk.coluna ? ` (campo ${fk.coluna})` : ""}` : ""}${fk.restricao ? `${fk.tabela ? ", " : ""}restrição ${fk.restricao}` : ""}.`
+    : "";
+  if (partes.length) return [textoFk, partes.join(" | ")].filter(Boolean).join(" ").slice(0, 1200);
   const direto = (resposta.message ?? resposta.Message ?? resposta.detail ?? resposta.mensagem) as string | undefined;
   return typeof direto === "string" ? direto.slice(0, 400) : "";
 }

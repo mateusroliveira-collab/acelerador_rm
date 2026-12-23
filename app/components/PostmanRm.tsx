@@ -2000,6 +2000,18 @@ export function PostmanRm({
                           {it.ok
                             ? ACAO[it.acao ?? ""] ?? "OK"
                             : [it.erro, it.como_corrigir, mensagemDoRm(it.resposta), it.dica].filter(Boolean).join(" — ")}
+                          {!it.ok && it.resposta !== undefined && it.resposta !== null && (
+                            <details className="mt-1 text-ink">
+                              <summary className="cursor-pointer text-[11px] text-muted">ver resposta do RM</summary>
+                              <pre className="mt-1 max-h-48 overflow-auto whitespace-pre-wrap break-all rounded bg-paper p-2 font-mono text-[11px]">
+                                {(typeof it.resposta === "string" ? it.resposta : JSON.stringify(
+                                  it.resposta,
+                                  (k, v) => (campoSenha && k.toUpperCase() === campoSenha.toUpperCase() ? "••••••" : v),
+                                  2
+                                )).slice(0, 5000)}
+                              </pre>
+                            </details>
+                          )}
                         </td>
                       </tr>
                     ))}
