@@ -3,10 +3,11 @@
 import { useMemo, useRef, useState } from "react";
 import { baixarBlob } from "../lib/download";
 import { decodificarJson } from "../lib/registros";
-import { XmlMovimento, avisosDaCarga, fluxoParaDepois, lerXmlMovimento, ordenarXmls } from "../lib/xmlMovimento";
+import { XmlMovimento, avisosDaCarga, fluxoParaDepois, grupoDoCodigo, lerXmlMovimento, ordenarXmls } from "../lib/xmlMovimento";
 import { Aviso, estilo } from "./ui";
 
 type Lido = XmlMovimento & { chave: string; texto: string };
+type Situacao = { tipo: "ok" | "ja" | "erro"; texto: string };
 
 const chaveArquivo = (f: File) => `${f.name}|${f.size}|${f.lastModified}`;
 
@@ -19,15 +20,19 @@ function nomeNaOrdem(posicao: number, x: XmlMovimento) {
 /**
  * Carga em lote de XMLs de tipo de movimento: o analista sobe os arquivos em qualquer ordem
  * e a tela mostra a ordem de importação no RM (pelo código), com avisos e o download de cada
- * XML higienizado. Nada é guardado: os arquivos ficam só nesta aba.
+ * XML higienizado. "Adicionar ao Dicionário" guarda todos na biblioteca compartilhada, cada um
+ * no grupo do seu código (1.1.01 -> 1.1); o mesmo XML de novo não duplica.
  */
-export function CargaXmlsMovimento() {
+export function CargaXmlsMovimento({ onAdicionados }: { onAdicionados?: () => void }) {
   const [lidos, setLidos] = useState<Lido[]>([]);
   const [lendo, setLendo] = useState(false);
   const [arrastando, setArrastando] = useState(false);
   const [baixando, setBaixando] = useState<string | null>(null);
   const [erro, setErro] = useState<string | null>(null);
   const [copiado, setCopiado] = useState(false);
+  const [situacoes, setSituacoes] = useState<Record<string, Situacao>>({});
+  const [adicionando, setAdicionando] = useState<{ feitos: number; total: number } | null>(null);
+  const [resumo, setResumo] = useState<string | null>(null);
   const entradaRef = useRef<HTMLInputElement>(null);
 
   const ordenados = useMemo(() => ordenarXmls(lidos) as Lido[], [lidos]);
@@ -80,6 +85,47 @@ export function CargaXmlsMovimento() {
     }
   }
 
+  /** Guarda todos no Dicionário de XMLs, um por um, no grupo do código. */
+  async function adicionarAoDicionario() {
+    const alvos = ordenados.filter((x) => !x.erro && situacoes[x.chave]?.tipo !== "ok" && situacoes[x.chave]?.tipo !== "ja");
+    if (!alvos.length) return;
+    if (!window.confirm(`Adicionar ${alvos.length} XML(s) ao Dicionário de XMLs (biblioteca de todo o time)?\n\nCada um vai para o grupo do seu código (ex.: 1.1.01 -> grupo 1.1). O que já estiver lá não duplica.`)) return;
+    setErro(null);
+    setResumo(null);
+    let novos = 0;
+    let ja = 0;
+    let falhas = 0;
+    for (let i = 0; i < alvos.length; i++) {
+      const x = alvos[i];
+      setAdicionando({ feitos: i, total: alvos.length });
+      const grupo = grupoDoCodigo(x.codigo);
+      let situacao: Situacao;
+      if (!grupo) {
+        situacao = { tipo: "erro", texto: "Sem código de movimento: não dá para saber o grupo." };
+      } else {
+        try {
+          const corpo = new FormData();
+          corpo.append("arquivo", new File([x.texto], x.arquivo, { type: "application/xml" }));
+          const r = await fetch(`/api/xml/enviar?${new URLSearchParams({ grupo })}`, { method: "POST", body: corpo });
+          const dados = await r.json().catch(() => null);
+          if (!r.ok) throw new Error(dados?.detail || `HTTP ${r.status}`);
+          situacao = dados?.ja_existia
+            ? { tipo: "ja", texto: `Já estava no Dicionário (grupo ${grupo}).` }
+            : { tipo: "ok", texto: `Adicionado ao Dicionário (grupo ${grupo}).` };
+        } catch (e) {
+          situacao = { tipo: "erro", texto: `Não foi para o Dicionário: ${e instanceof Error ? e.message : "erro ao enviar"}` };
+        }
+      }
+      if (situacao.tipo === "ok") novos++;
+      else if (situacao.tipo === "ja") ja++;
+      else falhas++;
+      setSituacoes((s) => ({ ...s, [x.chave]: situacao }));
+    }
+    setAdicionando(null);
+    setResumo(`${novos} adicionado(s) ao Dicionário${ja ? `, ${ja} já estava(m) lá` : ""}${falhas ? `, ${falhas} com erro (veja na lista)` : ""}.`);
+    if (novos) onAdicionados?.();
+  }
+
   async function copiarLista() {
     const linhas = ordenados.map((x, i) =>
       [i + 1, x.codigo || "(sem código)", x.nome, x.arquivo, x.seguePara.join(", ")].join("\t")
@@ -94,7 +140,9 @@ export function CargaXmlsMovimento() {
       <h2 className="font-display text-sm font-bold text-ink">Carga em lote: ordem de importação dos XMLs</h2>
       <p className="mt-1 text-xs text-muted">
         Suba os XMLs de tipo de movimento em qualquer ordem: a lista sai ordenada pelo código (1.1.01, 1.1.02, ...,
-        4.1.xx), na ordem para importar no RM. Cada XML baixa higienizado, com a posição no nome. Nada é guardado.
+        4.1.xx), na ordem para importar no RM. Cada XML baixa higienizado, com a posição no nome.{" "}
+        <strong className="text-ink">Adicionar ao Dicionário</strong> guarda todos na biblioteca, cada um no grupo do seu
+        código; até lá, nada é guardado.
       </p>
 
       <div
@@ -140,13 +188,37 @@ export function CargaXmlsMovimento() {
               {ordenados.length} XML(s)
               {avisos.length > 0 && <span className="text-amber-700 dark:text-amber-300"> · {avisos.length} aviso(s)</span>}
             </span>
+            <button
+              type="button"
+              onClick={adicionarAoDicionario}
+              disabled={adicionando !== null || ordenados.every((x) => x.erro || ["ok", "ja"].includes(situacoes[x.chave]?.tipo ?? ""))}
+              className={estilo.botao}
+            >
+              {adicionando
+                ? `Adicionando ${adicionando.feitos + 1} de ${adicionando.total}...`
+                : `Adicionar ao Dicionário (${ordenados.filter((x) => !x.erro && !["ok", "ja"].includes(situacoes[x.chave]?.tipo ?? "")).length})`}
+            </button>
             <button type="button" onClick={copiarLista} className={estilo.botaoSecundario}>
               {copiado ? "Copiado!" : "Copiar a lista"}
             </button>
-            <button type="button" onClick={() => setLidos([])} className={estilo.botaoSecundario}>
+            <button
+              type="button"
+              onClick={() => {
+                setLidos([]);
+                setSituacoes({});
+                setResumo(null);
+              }}
+              disabled={adicionando !== null}
+              className={estilo.botaoSecundario}
+            >
               Limpar a lista
             </button>
           </div>
+          {resumo && (
+            <Aviso tipo={resumo.includes("com erro") ? "atencao" : "sucesso"} className="mt-2">
+              {resumo}
+            </Aviso>
+          )}
           {paraDepois > 0 && (
             <p className="mt-2 text-xs text-muted">
               {paraDepois} movimento(s) seguem no fluxo para um código que vem depois na lista (o normal no RM, ex.: 1.1.01 →
@@ -173,6 +245,19 @@ export function CargaXmlsMovimento() {
                     <td className="px-2 py-2">
                       <p className="text-ink">{x.nome || "—"}</p>
                       <p className="text-[11px] text-muted">{x.arquivo}</p>
+                      {situacoes[x.chave] && (
+                        <p
+                          className={`text-[11px] ${
+                            situacoes[x.chave].tipo === "erro"
+                              ? "text-red-700 dark:text-red-300"
+                              : situacoes[x.chave].tipo === "ok"
+                                ? "text-emerald-700 dark:text-emerald-300"
+                                : "text-muted"
+                          }`}
+                        >
+                          {situacoes[x.chave].texto}
+                        </p>
+                      )}
                       {(avisosPorArquivo.get(x.arquivo) ?? []).map((t) => (
                         <p key={t} className="text-[11px] text-amber-700 dark:text-amber-300">
                           {t}

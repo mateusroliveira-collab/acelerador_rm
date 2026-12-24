@@ -432,7 +432,7 @@ Ele some das buscas de todo mundo. (A exclusão é registrada e pode ser desfeit
         </div>
 
         {/* Carga em lote: vários XMLs em qualquer ordem -> ordem de importação no RM */}
-        <CargaXmlsMovimento />
+        <CargaXmlsMovimento onAdicionados={() => grupoSelecionado && buscarArquivos()} />
 
         {/* Ponte com o Interpretador de MIT 41 -- opcional, sugere o
             grupo com base nos campos extraídos, sem decidir sozinho */}

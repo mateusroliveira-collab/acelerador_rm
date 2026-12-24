@@ -111,14 +111,17 @@ O que dá para fazer:
   o matcher).
 - **Limpar um XML seu** (avulso): higieniza e devolve na hora, sem salvar nada.
 - **Carga em lote: ordem de importação**: suba vários XMLs de tipo de movimento em qualquer ordem
-  (escolher ou arrastar, quantas vezes quiser; nada é guardado). A lista sai ordenada pelo código
+  (escolher ou arrastar, quantas vezes quiser). A lista sai ordenada pelo código
   do movimento lido do XML (`1.1.01`, `1.1.02`, ..., `1.1.10`, ..., `4.1.xx`), com o nome e para quais
   movimentos cada um segue no fluxo. **Baixar limpo** em cada linha devolve o XML higienizado com a
   posição no nome (`001 - 1.1.01 - Requisição de Material_LIMPO.xml`), para a pasta ficar na ordem de
   importar no RM. Avisos: código repetido no lote, XML sem código (usa o do nome do arquivo) e fluxo
   para um movimento que não está no lote. Seguir para um código maior é o normal no RM; se ao
   importar o RM recusar o vínculo com um movimento que ainda não existe, importe o de destino antes.
-  **Copiar a lista** leva a ordem para uma planilha.
+  **Copiar a lista** leva a ordem para uma planilha. **Adicionar ao Dicionário** guarda todos na
+  biblioteca de uma vez, cada um no grupo do seu código (`1.1.01` → grupo 1.1), e cada linha mostra
+  se entrou, se já estava lá ou o erro. O mesmo XML no mesmo grupo não duplica (vale também para o
+  *Contribuir com a base*). Até clicar, nada é guardado.
 - **Nome amigável e descrição**: cada XML mostra um nome em português legível (o nome técnico
   continua visível). **Descrever** permite corrigir o nome e escrever para que serve o movimento;
   vale para todo o time. Apagar o campo volta ao nome automático.

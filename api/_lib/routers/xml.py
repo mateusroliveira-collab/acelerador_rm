@@ -343,7 +343,11 @@ async def limpar_xml_avulso(tarefas: BackgroundTasks, arquivo: UploadFile = File
 
 @router.post("/enviar")
 async def enviar_xml_personalizado(grupo: str, arquivo: UploadFile = File(...)):
-    """Recebe um XML de referência do usuário e guarda higienizado no banco."""
+    """
+    Recebe um XML de referência do usuário e guarda higienizado no banco. O mesmo
+    conteúdo no mesmo grupo (não excluído) não duplica: devolve o id que já existe,
+    com "ja_existia": true.
+    """
     if not config.grupo_existe(grupo):
         raise HTTPException(status_code=404, detail=f"Grupo '{grupo}' não encontrado.")
 
@@ -363,6 +367,18 @@ async def enviar_xml_personalizado(grupo: str, arquivo: UploadFile = File(...)):
 
     db = SessionLocal()
     try:
+        # O mesmo XML de novo no mesmo grupo (ex.: a carga em lote repetida) não duplica.
+        existente = (
+            db.query(XmlPersonalizado.id)
+            .filter(
+                XmlPersonalizado.grupo == grupo,
+                XmlPersonalizado.conteudo_original == conteudo_original,
+                XmlPersonalizado.excluido.isnot(True),
+            )
+            .first()
+        )
+        if existente:
+            return {"id": existente.id, "arquivo": arquivo.filename, "campos_zerados": campos_zerados, "ja_existia": True}
         registro = XmlPersonalizado(
             grupo=grupo,
             nome_arquivo=arquivo.filename or "sem_nome.xml",
@@ -382,7 +398,7 @@ async def enviar_xml_personalizado(grupo: str, arquivo: UploadFile = File(...)):
     except Exception:
         pass
 
-    return {"id": novo_id, "arquivo": arquivo.filename, "campos_zerados": campos_zerados}
+    return {"id": novo_id, "arquivo": arquivo.filename, "campos_zerados": campos_zerados, "ja_existia": False}
 
 
 @router.get("/baixar-personalizado/{xml_id}")

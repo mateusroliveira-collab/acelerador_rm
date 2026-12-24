@@ -120,3 +120,16 @@ def test_cadastro_de_descricao_entra_na_busca():
     assert client.put("/api/xml/cadastro", json={"grupo": "2.2", "arquivo": "../../x.xml"}).status_code == 404
     assert client.put("/api/xml/cadastro", json={"id": 999999}).status_code == 404
     assert client.put("/api/xml/cadastro", json={}).status_code == 400
+
+
+def test_mesmo_xml_no_mesmo_grupo_nao_duplica():
+    xml = b"<?xml version='1.0'?><a><b>repetido</b></a>"
+    r1 = client.post("/api/xml/enviar", params={"grupo": "1.2"}, files={"arquivo": ("rep.xml", xml)}).json()
+    r2 = client.post("/api/xml/enviar", params={"grupo": "1.2"}, files={"arquivo": ("rep_copia.xml", xml)}).json()
+    assert r1["ja_existia"] is False and r2["ja_existia"] is True and r2["id"] == r1["id"]
+    # Em outro grupo é outro registro; excluído não conta como existente.
+    r3 = client.post("/api/xml/enviar", params={"grupo": "2.1"}, files={"arquivo": ("rep.xml", xml)}).json()
+    assert r3["ja_existia"] is False and r3["id"] != r1["id"]
+    assert client.delete(f"/api/xml/personalizado/{r1['id']}").status_code == 200
+    r4 = client.post("/api/xml/enviar", params={"grupo": "1.2"}, files={"arquivo": ("rep.xml", xml)}).json()
+    assert r4["ja_existia"] is False and r4["id"] != r1["id"]

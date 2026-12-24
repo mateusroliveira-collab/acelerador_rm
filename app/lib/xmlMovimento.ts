@@ -123,3 +123,9 @@ export function fluxoParaDepois(ordenados: XmlMovimento[]): number {
   });
   return ordenados.filter((x, i) => x.seguePara.some((c) => (posicao.get(c) ?? -1) > i)).length;
 }
+
+/** Grupo do Dicionário de XMLs pelo código do movimento: "1.1.01" -> "1.1". "" se não der. */
+export function grupoDoCodigo(codigo: string): string {
+  const m = /^(\d+)\.(\d+)\./.exec(codigo.trim());
+  return m ? `${Number(m[1])}.${Number(m[2])}` : "";
+}
