@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { CargaXmlsMovimento } from "../components/CargaXmlsMovimento";
 import { FiltroModulos } from "../components/modulos";
 import { PaginaFerramenta, erroDaApi, estilo } from "../components/ui";
 import { baixarBlob, nomeLimpo } from "../lib/download";
@@ -429,6 +430,9 @@ Ele some das buscas de todo mundo. (A exclusão é registrada e pode ser desfeit
             )}
           </div>
         </div>
+
+        {/* Carga em lote: vários XMLs em qualquer ordem -> ordem de importação no RM */}
+        <CargaXmlsMovimento />
 
         {/* Ponte com o Interpretador de MIT 41 -- opcional, sugere o
             grupo com base nos campos extraídos, sem decidir sozinho */}
