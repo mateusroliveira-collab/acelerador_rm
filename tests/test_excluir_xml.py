@@ -133,3 +133,27 @@ def test_mesmo_xml_no_mesmo_grupo_nao_duplica():
     assert client.delete(f"/api/xml/personalizado/{r1['id']}").status_code == 200
     r4 = client.post("/api/xml/enviar", params={"grupo": "1.2"}, files={"arquivo": ("rep.xml", xml)}).json()
     assert r4["ja_existia"] is False and r4["id"] != r1["id"]
+
+
+def test_grupo_que_nao_existe_e_criado_no_envio():
+    xml = b"<?xml version='1.0'?><a><b>uso e consumo</b></a>"
+    assert "5.2" not in [g["codigo"] for g in client.get("/api/xml/grupos").json()]
+    r = client.post("/api/xml/enviar", params={"grupo": "5.2"}, files={"arquivo": ("5202-Baixa para Uso e Consumo.xml", xml)})
+    assert r.status_code == 200 and r.json()["grupo_criado"] is True
+    grupos = {g["codigo"]: g for g in client.get("/api/xml/grupos").json()}
+    assert grupos["5.2"]["fixo"] is False and grupos["5.2"]["label"] == "Movimentos do tipo 5.2"
+    assert grupos["5.2"]["modulos"] == grupos["1.1"]["modulos"]  # tipo de movimento: Compras, Estoque e Faturamento
+    assert grupos["1.1"]["fixo"] is True
+    assert [a["nome"] for a in client.get("/api/xml/buscar", params={"grupo": "5.2"}).json()["arquivos"]] == [
+        "5202-Baixa para Uso e Consumo.xml"
+    ]
+    assert client.get("/api/xml/pesquisar", params={"q": "uso consumo"}).json()["total"] >= 1
+    # Outro XML no mesmo grupo: não cria de novo.
+    r2 = client.post("/api/xml/enviar", params={"grupo": "5.2"}, files={"arquivo": ("5203.xml", b"<a>outro</a>")})
+    assert r2.json()["grupo_criado"] is False
+
+
+def test_grupo_invalido_continua_recusado():
+    r = client.post("/api/xml/enviar", params={"grupo": "abc"}, files={"arquivo": ("x.xml", XML)})
+    assert r.status_code == 404
+    assert client.get("/api/xml/buscar", params={"grupo": "9.9"}).status_code == 404

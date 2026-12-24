@@ -188,6 +188,7 @@ módulo e contagens.
 |---|---|
 | `registro_uso` | Ferramenta, ação, detalhes (JSON: contagens, termos de busca, nomes de arquivo), sucesso, data |
 | `xml_personalizado` | XMLs contribuídos: original, higienizado, campos zerados, `excluido`/`excluido_em` |
+| `grupo_xml` | Grupos do Dicionário de XMLs criados no envio (ex.: `5.2`), além dos fixos de `config.GRUPOS`; código e nome |
 | `cliente` | Código, nome, ativo e `config` (JSON por módulo, ex.: `codigos_acesso`) |
 | `parametro_personalizado` | XMLs de parâmetros enviados: código (ex.: 04.01), nome, conteúdo original, total de parâmetros, hash, `modulos`, `categoria`, `descricao`, `excluido`/`excluido_em` |
 | `formula_totvs` | Uma linha por fórmula: coligada, aplicação, código, título, texto, dependências, `item_xml` (item original), hash do conteúdo, arquivo de origem, `modulos`, `descricao`, `excluido`/`excluido_em` |

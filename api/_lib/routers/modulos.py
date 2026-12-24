@@ -8,6 +8,7 @@ from collections import Counter
 from fastapi import APIRouter
 
 from .. import config
+from .. import grupos_xml
 from .. import modulos as mod
 from .. import parametros_gerais as pg
 from ..db import SessionLocal
@@ -32,8 +33,9 @@ def _contagens() -> dict[str, Counter]:
                 ParametroPersonalizado.excluido.isnot(True)
             ):
                 parametros.update(mod.ler_lista(l.modulos) or mod.do_parametro(l.codigo))
+            validos = set(grupos_xml.todos())
             for (grupo,) in db.query(XmlPersonalizado.grupo).filter(XmlPersonalizado.excluido.isnot(True)):
-                if config.grupo_existe(grupo):
+                if grupo in validos:
                     xmls.update(mod.do_grupo_xml(grupo))
             for (tipo,) in db.query(CadastroJson.tipo).filter(CadastroJson.excluido.isnot(True)):
                 if tipo in cadastros:

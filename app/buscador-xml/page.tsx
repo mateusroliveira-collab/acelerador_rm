@@ -125,8 +125,8 @@ export default function BuscadorXmlPage() {
     );
   }
 
-  useEffect(() => {
-    fetch("/api/xml/grupos")
+  const carregarGrupos = useCallback(() => {
+    fetch("/api/xml/grupos", { cache: "no-store" })
       .then((r) => {
         if (!r.ok) throw new Error();
         return r.json();
@@ -141,6 +141,10 @@ export default function BuscadorXmlPage() {
         setErro("Não foi possível carregar os grupos de movimento.")
       );
   }, []);
+
+  useEffect(() => {
+    carregarGrupos();
+  }, [carregarGrupos]);
 
   // Incrementado a cada busca disparada: só a resposta da busca MAIS
   // RECENTE pode atualizar a lista. Sem isso, digitando rápido, uma
@@ -432,7 +436,12 @@ Ele some das buscas de todo mundo. (A exclusão é registrada e pode ser desfeit
         </div>
 
         {/* Carga em lote: vários XMLs em qualquer ordem -> ordem de importação no RM */}
-        <CargaXmlsMovimento onAdicionados={() => grupoSelecionado && buscarArquivos()} />
+        <CargaXmlsMovimento
+          onAdicionados={() => {
+            carregarGrupos(); // a carga pode ter criado grupos (ex.: 5.2)
+            if (grupoSelecionado) buscarArquivos();
+          }}
+        />
 
         {/* Ponte com o Interpretador de MIT 41 -- opcional, sugere o
             grupo com base nos campos extraídos, sem decidir sozinho */}

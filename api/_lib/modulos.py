@@ -101,7 +101,11 @@ def da_formula(aplicacao: str | None) -> list[str]:
 
 
 def do_grupo_xml(grupo: str | None) -> list[str]:
-    return list(GRUPO_MOVIMENTO.get((grupo or "")[:1], ()))
+    """Todo grupo de tipo de movimento (1.1, 5.2...) é de Compras, Estoque e Faturamento."""
+    inicio = (grupo or "")[:1]
+    if not inicio.isdigit():
+        return []
+    return list(GRUPO_MOVIMENTO.get(inicio, _MATERIAIS))
 
 
 def ler_lista(texto: str | None) -> list[str]:
@@ -119,9 +123,9 @@ def grupos_xml(modulo: str | None) -> set[str] | None:
     if not modulo:
         return None
     modulo = normalizar(modulo)
-    from . import config  # evita import circular na carga dos módulos
+    from . import grupos_xml  # evita import circular na carga dos módulos
 
-    return {g for g in config.GRUPOS if modulo in do_grupo_xml(g)}
+    return {g for g in grupos_xml.todos() if modulo in do_grupo_xml(g)}
 
 
 def todos() -> list[dict]:

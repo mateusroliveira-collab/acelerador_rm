@@ -53,6 +53,21 @@ class XmlPersonalizado(Base):
     excluido_em = Column(DateTime, nullable=True)
 
 
+class GrupoXml(Base):
+    """
+    Grupo de movimento do Dicionário de XMLs criado pelos analistas (ex.: 5.2), quando um
+    XML enviado tem um código cujo grupo não está entre os fixos de config.GRUPOS. Os fixos
+    continuam no código (têm pasta em data/xml_base/); estes só existem no banco.
+    """
+
+    __tablename__ = "grupo_xml"
+
+    codigo = Column(String(10), primary_key=True)
+    label = Column(String(120))
+    descricao = Column(Text, nullable=True)
+    criado_em = Column(DateTime, default=datetime.utcnow)
+
+
 class FormulaTotvs(Base):
     """
     Uma fórmula do RM (GFORMULA) vinda de um arquivo .TotvsFormula enviado por um analista.

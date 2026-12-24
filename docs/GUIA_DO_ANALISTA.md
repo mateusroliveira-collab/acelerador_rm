@@ -86,7 +86,9 @@ Cuidados:
 ## 2. Dicionário de XMLs
 
 **Tela:** `/buscador-xml` · **Base:** ~130 XMLs de tipos de movimento em 6 grupos (1.1 a 4.1).
-Todos os grupos pertencem ao módulo Compras, Estoque e Faturamento.
+Todos os grupos pertencem ao módulo Compras, Estoque e Faturamento. Quando chega um XML de um grupo
+que o dicionário não tem (ex.: `5.2.02` → grupo **5.2**), o grupo é **criado** com o nome
+"Movimentos do tipo 5.2" e passa a aparecer nas abas, na pesquisa e na contagem do módulo.
 
 | Grupo | O que é |
 |---|---|
@@ -119,7 +121,8 @@ O que dá para fazer:
   para um movimento que não está no lote. Seguir para um código maior é o normal no RM; se ao
   importar o RM recusar o vínculo com um movimento que ainda não existe, importe o de destino antes.
   **Copiar a lista** leva a ordem para uma planilha. **Adicionar ao Dicionário** guarda todos na
-  biblioteca de uma vez, cada um no grupo do seu código (`1.1.01` → grupo 1.1), e cada linha mostra
+  biblioteca de uma vez, cada um no grupo do seu código (`1.1.01` → grupo 1.1; grupo que não existe,
+  como o 5.2, é criado), e cada linha mostra
   se entrou, se já estava lá ou o erro. O mesmo XML no mesmo grupo não duplica (vale também para o
   *Contribuir com a base*). Até clicar, nada é guardado.
 - **Nome amigável e descrição**: cada XML mostra um nome em português legível (o nome técnico

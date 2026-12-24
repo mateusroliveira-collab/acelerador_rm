@@ -21,7 +21,8 @@ function nomeNaOrdem(posicao: number, x: XmlMovimento) {
  * Carga em lote de XMLs de tipo de movimento: o analista sobe os arquivos em qualquer ordem
  * e a tela mostra a ordem de importação no RM (pelo código), com avisos e o download de cada
  * XML higienizado. "Adicionar ao Dicionário" guarda todos na biblioteca compartilhada, cada um
- * no grupo do seu código (1.1.01 -> 1.1); o mesmo XML de novo não duplica.
+ * no grupo do seu código (1.1.01 -> 1.1); grupo que o dicionário não tem (ex.: 5.2) é criado;
+ * o mesmo XML de novo não duplica.
  */
 export function CargaXmlsMovimento({ onAdicionados }: { onAdicionados?: () => void }) {
   const [lidos, setLidos] = useState<Lido[]>([]);
@@ -95,6 +96,7 @@ export function CargaXmlsMovimento({ onAdicionados }: { onAdicionados?: () => vo
     let novos = 0;
     let ja = 0;
     let falhas = 0;
+    const criados: string[] = [];
     for (let i = 0; i < alvos.length; i++) {
       const x = alvos[i];
       setAdicionando({ feitos: i, total: alvos.length });
@@ -111,7 +113,8 @@ export function CargaXmlsMovimento({ onAdicionados }: { onAdicionados?: () => vo
           if (!r.ok) throw new Error(dados?.detail || `HTTP ${r.status}`);
           situacao = dados?.ja_existia
             ? { tipo: "ja", texto: `Já estava no Dicionário (grupo ${grupo}).` }
-            : { tipo: "ok", texto: `Adicionado ao Dicionário (grupo ${grupo}).` };
+            : { tipo: "ok", texto: `Adicionado ao Dicionário (grupo ${grupo}${dados?.grupo_criado ? ", grupo novo criado" : ""}).` };
+          if (dados?.grupo_criado) criados.push(grupo);
         } catch (e) {
           situacao = { tipo: "erro", texto: `Não foi para o Dicionário: ${e instanceof Error ? e.message : "erro ao enviar"}` };
         }
@@ -122,8 +125,11 @@ export function CargaXmlsMovimento({ onAdicionados }: { onAdicionados?: () => vo
       setSituacoes((s) => ({ ...s, [x.chave]: situacao }));
     }
     setAdicionando(null);
-    setResumo(`${novos} adicionado(s) ao Dicionário${ja ? `, ${ja} já estava(m) lá` : ""}${falhas ? `, ${falhas} com erro (veja na lista)` : ""}.`);
-    if (novos) onAdicionados?.();
+    setResumo(
+      `${novos} adicionado(s) ao Dicionário${ja ? `, ${ja} já estava(m) lá` : ""}${falhas ? `, ${falhas} com erro (veja na lista)` : ""}.` +
+        (criados.length ? ` Grupo(s) novo(s) criado(s): ${criados.join(", ")}.` : "")
+    );
+    if (novos || ja) onAdicionados?.();
   }
 
   async function copiarLista() {

@@ -15,7 +15,7 @@ from urllib.parse import quote
 from fastapi import APIRouter, BackgroundTasks, HTTPException, Response, UploadFile, File
 from pydantic import BaseModel
 
-from .. import anotacoes, config
+from .. import anotacoes, config, grupos_xml
 from .. import modulos as mod
 from ..xml_cleaner import limpar_xml
 from ..mit41.parser import parsear_mit41, separar_movimentos
@@ -346,9 +346,10 @@ async def enviar_xml_personalizado(grupo: str, arquivo: UploadFile = File(...)):
     """
     Recebe um XML de referência do usuário e guarda higienizado no banco. O mesmo
     conteúdo no mesmo grupo (não excluído) não duplica: devolve o id que já existe,
-    com "ja_existia": true.
+    com "ja_existia": true. Grupo que o dicionário não tem, mas é um código de grupo
+    (ex.: 5.2), é criado ("grupo_criado": true).
     """
-    if not config.grupo_existe(grupo):
+    if not grupos_xml.existe(grupo) and not grupos_xml.RE_GRUPO.match(grupo or ""):
         raise HTTPException(status_code=404, detail=f"Grupo '{grupo}' não encontrado.")
 
     conteudo_bytes = await arquivo.read()
@@ -364,6 +365,8 @@ async def enviar_xml_personalizado(grupo: str, arquivo: UploadFile = File(...)):
         raise HTTPException(status_code=400, detail=_MSG_LIMITE)
 
     xml_limpo, campos_zerados = limpar_xml(conteudo_original)
+    # Grupo que o dicionário ainda não tem (ex.: 5.2): cria, depois de validar o arquivo.
+    grupo_criado = grupos_xml.criar_se_novo(grupo)
 
     db = SessionLocal()
     try:
@@ -378,7 +381,10 @@ async def enviar_xml_personalizado(grupo: str, arquivo: UploadFile = File(...)):
             .first()
         )
         if existente:
-            return {"id": existente.id, "arquivo": arquivo.filename, "campos_zerados": campos_zerados, "ja_existia": True}
+            return {
+                "id": existente.id, "arquivo": arquivo.filename, "campos_zerados": campos_zerados,
+                "ja_existia": True, "grupo_criado": grupo_criado,
+            }
         registro = XmlPersonalizado(
             grupo=grupo,
             nome_arquivo=arquivo.filename or "sem_nome.xml",
@@ -398,7 +404,10 @@ async def enviar_xml_personalizado(grupo: str, arquivo: UploadFile = File(...)):
     except Exception:
         pass
 
-    return {"id": novo_id, "arquivo": arquivo.filename, "campos_zerados": campos_zerados, "ja_existia": False}
+    return {
+        "id": novo_id, "arquivo": arquivo.filename, "campos_zerados": campos_zerados,
+        "ja_existia": False, "grupo_criado": grupo_criado,
+    }
 
 
 @router.get("/baixar-personalizado/{xml_id}")
@@ -490,18 +499,18 @@ def excluir_xml_personalizado(xml_id: int):
 
 @router.get("/grupos")
 def listar_grupos(response: Response):
-    """Devolve a lista de grupos de movimento disponíveis."""
-    # Lista fixa (só muda com deploy, que renova o cache da Vercel): o edge
-    # responde sem acordar a função Python.
-    response.headers["Cache-Control"] = "public, max-age=300, s-maxage=3600, stale-while-revalidate=86400"
+    """Devolve os grupos de movimento: os fixos e os criados pelos analistas (fixo=false)."""
+    # Os analistas criam grupos ao enviar XMLs: a lista não pode ficar em cache.
+    response.headers["Cache-Control"] = "no-store"
     return [
         {
             "codigo": codigo,
             "label": info["label"],
             "descricao": info.get("descricao"),
             "modulos": mod.do_grupo_xml(codigo),
+            "fixo": info["fixo"],
         }
-        for codigo, info in config.GRUPOS.items()
+        for codigo, info in grupos_xml.todos().items()
     ]
 
 
@@ -526,10 +535,11 @@ def pesquisar_global(tarefas: BackgroundTasks, q: str = "", modulo: str = ""):
             linhas = db.query(
                 XmlPersonalizado.id, XmlPersonalizado.grupo, XmlPersonalizado.nome_arquivo
             ).filter(XmlPersonalizado.excluido.isnot(True)).all()
+            validos = set(grupos_xml.todos())
             personalizados = [
                 ItemXml(grupo=l.grupo, nome=l.nome_arquivo or "", personalizado=True, id=l.id)
                 for l in linhas
-                if config.grupo_existe(l.grupo)
+                if l.grupo in validos
             ]
         finally:
             db.close()
@@ -562,22 +572,23 @@ def pesquisar_global(tarefas: BackgroundTasks, q: str = "", modulo: str = ""):
 @router.get("/buscar")
 def buscar_arquivos(tarefas: BackgroundTasks, grupo: str, busca: str = ""):
     """Lista os XMLs de um grupo, filtrando opcionalmente por nome."""
-    if not config.grupo_existe(grupo):
+    if not grupos_xml.existe(grupo):
         raise HTTPException(status_code=404, detail=f"Grupo '{grupo}' não encontrado.")
 
-    pasta = config.pasta_do_grupo(grupo)
-    if not pasta.exists():
-        raise HTTPException(
-            status_code=404,
-            detail=f"Pasta do grupo '{grupo}' não existe no servidor.",
-        )
-
     termo = busca.strip().lower()
-    arquivos_pasta = sorted(
-        f.name
-        for f in pasta.iterdir()
-        if f.suffix.lower() == ".xml" and termo in f.stem.lower()
-    )
+    arquivos_pasta: list[str] = []
+    if config.grupo_existe(grupo):  # grupo fixo: tem a pasta da base; os criados só têm o banco
+        pasta = config.pasta_do_grupo(grupo)
+        if not pasta.exists():
+            raise HTTPException(
+                status_code=404,
+                detail=f"Pasta do grupo '{grupo}' não existe no servidor.",
+            )
+        arquivos_pasta = sorted(
+            f.name
+            for f in pasta.iterdir()
+            if f.suffix.lower() == ".xml" and termo in f.stem.lower()
+        )
 
     personalizados = []
     try:
